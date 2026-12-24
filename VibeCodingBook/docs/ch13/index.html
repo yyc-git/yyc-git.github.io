@@ -1,232 +1,229 @@
-<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch13" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第13章 从多人联网游戏中提出网络框架 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch13 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第13章  从多人联网游戏中提出网络框架 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch13","name":"第13章  从多人联网游戏中提出网络框架","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.1831fa4d.js defer></script><script src=/VibeCodingBook/assets/js/main.7bb57cdc.js defer></script></head><body><svg style="display: none;"><defs>
+<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch13" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第13章 构建自动修复 Bug 工作流 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch13 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第13章  构建自动修复 Bug 工作流 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-24 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-24 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch13","name":"第13章  构建自动修复 Bug 工作流","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.60690b26.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
 <symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
-<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding 案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发骨骼转换工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从零开发多人联网游戏案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current=page href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动修复 Bug 工作流案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch15><span class=linkLabel_WmDU>第15章  构建自动写博文工作流案例</span></a></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第13章  从多人联网游戏中提出网络框架</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
-<p>第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）
-标题来源：<code>contents/目录/目录_2026_12_24_修订版.md</code>（1/2/3 级标题<strong>逐字照抄</strong>，编号后空两格，标题末尾无标点）
-内容来源：<code>contents/第一遍/2026-10-10-案例章大纲.md</code> 第 1182<del>1352 行
-结构口径：按样章第 9 章骨架重排——13.1 为需求类四小节，13.2</del>13.4 为主题节五小节，13.5/13.6 为章末两节
-素材增量：见 笔记/章节笔记/2026-12-21-素材增量索引（10-10至12-21）.md 与 2026-12-21-技能与机制变更.md</p>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><link rel=preload as=image href=/VibeCodingBook/img/logo.png /><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><div class=navbar__logo><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--light_NVdE"/><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"/></div><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发多人联网游戏</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current=page href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  构建自动修复 Bug 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动写博文工作流</span></a></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第13章  构建自动修复 Bug 工作流</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
+<p>第一遍草稿 · 2026-12-24 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）
+标题来源：<code>contents/目录/目录_2026_12_24_修订版.md</code>（1/2 级标题逐字照抄，编号后空两格，标题末尾无标点；3 级标题按样章（第 9 章）骨架统一为五段式）
+内容来源：新增章节（2026-12-24 兄弟追加）—— 素材来自线上报错与自动修复流水线的实际记录（见章末「本章素材来源」）
+结构：按样章（第 9 章）骨架重组——章首导读 + 学习/技能目标，正文五节，每节「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」，章末小结 + 本章 TODO
+定位：<strong>教读者照着搭</strong>自己的工作流——重点是「怎么建、怎么驱动、怎么判断成了」，不是实现细节</p>
 </blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章导读>本章导读<a href=#本章导读 class=hash-link aria-label=本章导读的直接链接 title=本章导读的直接链接 translate=no>​</a></h2>
-<p>同一个网络层被写第二遍、第三遍，就是重复造轮子的开始；但框架不能凭空设计，只能从真实项目里长出来。</p>
-<p>本章是全书唯一的「从既有项目中提炼可复用框架」章：先有第 12 章的多人游戏，才把它的公共网络能力抽出来、定契约、删旧接口，走完 Phase 0-5 的提炼与迁移全流程。</p>
-<p>读完本章应能理解：框架级抽象的胜负手不是代码量，而是契约、决策记录与分期迁移。</p>
+<p>玩家在线上遇到报错，留下的往往只有一段堆栈；从「看见报错」到「修好上线、帖子关闭」，中间的复现、定位、修复、测试、部署每一步都要人来做，重复且慢。本章要回答的问题是：能否把「线上报错 → 落库 → 自动发帖 → 调用自动修复工作流 → 上线 → 关帖」做成一条可以自己跑到底的流水线，人只在关键的地方做判断。本章不追求「全自动」，而是教读者按同一套思路，在自己的项目里搭一条<strong>能自动跑、失败会报出来、随时能停下来</strong>的同类工作流。</p>
+<p>全章按「案例背景与整体流程 → 线上报错的采集与上下文落库 → 报错自动发布为 Bug 帖子 → 调用自动修复工作流完成修复 → 工作流的稳定运行与边界」五节展开，每节沿「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」同一条线索推进。</p>
 <p><strong>表 13-1  本章学习路线图</strong></p>
-<table><thead><tr><th>阶段<th>目标<th>难度<tbody><tr><td>需求与边界<td>说清游戏里网络层的痛点，划出「提炼什么、不提炼什么」<td>★★<tr><td>设计与契约<td>定框架分层与模块接口规格，先契约后实现<td>★★★<tr><td>实现与迁移<td>逐模块实现、删旧接口、集成与性能验证<td>★★★<tr><td>固化与演进<td>把决策与问题固化为决策记录与技能<td>★★★</table>
+<table><thead><tr><th>阶段<th>目标<th>难度<tbody><tr><td>案例背景与整体流程<td>看清一条自动修复工作流由哪几段拼成、人管哪几步<td>★★<tr><td>线上报错的采集与落库<td>让报错带齐上下文进库，成为可处理的一条记录<td>★★★<tr><td>报错自动发布为 Bug 帖子<td>用定时任务把报错变成论坛里可跟踪的帖子<td>★★★<tr><td>调用自动修复工作流<td>让智能体按开发流程把 bug 修完并通过审核上线<td>★★★★<tr><td>稳定运行与边界<td>让工作流不静默停摆、不引入回归、该停时停得住<td>★★★★</table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=学习目标>学习目标<a href=#学习目标 class=hash-link aria-label=学习目标的直接链接 title=学习目标的直接链接 translate=no>​</a></h2>
-<p>（1）能从既有项目中识别重复的网络逻辑，并划出框架提炼的目标与边界。</p>
-<p>（2）理解「先定契约、再写实现」：规格（Specs）+ 架构决策记录（Architecture Decision Record，ADR）先行。</p>
-<p>（3）掌握结构性重构的方法：分阶段迁移（Phase 0-5）、删旧接口前的引用清点、每阶段独立复验。</p>
-<p>（4）能识别智能体在长迁移任务中的失效（参考设计误用、口头答应未落地、清点被截断）并纠偏。</p>
+<p>（1）理解自动修复工作流的分段结构：报错采集 → 上下文落库 → 帖子发布 → 自动修复 → 上线与回写。</p>
+<p>（2）掌握「让智能体按既定流程做事」的驱动方式：每个阶段调用现成的开发流程，不自造第二套流程。</p>
+<p>（3）认识自动修复的风险边界：为什么会引入回归、为什么必须能停、停下来以后人怎么接。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=技能目标>技能目标<a href=#技能目标 class=hash-link aria-label=技能目标的直接链接 title=技能目标的直接链接 translate=no>​</a></h2>
-<p>（1）能为一个待提炼的公共模块写出目标/边界清单与接口契约。</p>
-<p>（2）能把一次跨模块迁移拆成可独立验收的分期清单，并逐批回归。</p>
-<p>（3）能把提炼过程中的决策沉淀为一条 ADR 与一段可复用的技能（Skill）。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=131--需求分析>13.1  需求分析<a href=#131--需求分析 class=hash-link aria-label="13.1  需求分析的直接链接" title="13.1  需求分析的直接链接" translate=no>​</a></h2>
-<p>本节从「多人游戏里网络相关代码散落、难以复用」切入，讲提炼框架的需求与边界（对应 6.1.1 需求分析与规格）。</p>
+<p>（1）能在自己的项目里搭出一段「报错进库」的采集与上下文落库链路，并说清每条记录必须带哪些字段。</p>
+<p>（2）能写出一个定时任务，把新报错去重后发布为可跟踪的帖子。</p>
+<p>（3）能为自动修复的每一步设定判断关（什么情况才允许继续），并给出让工作流可停、可查、可恢复的做法。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=131--案例背景与整体流程>13.1  案例背景与整体流程<a href=#131--案例背景与整体流程 class=hash-link aria-label="13.1  案例背景与整体流程的直接链接" title="13.1  案例背景与整体流程的直接链接" translate=no>​</a></h2>
+<p>讲清这条工作流的整体形态与每一段的作用，以及为什么把它拆成「采集 → 落库 → 发帖 → 修 → 回写」而不是一个大脚本。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1311--背景与动机>13.1.1  背景与动机<a href=#1311--背景与动机 class=hash-link aria-label="13.1.1  背景与动机的直接链接" title="13.1.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>第 12 章的游戏把连接管理、消息分发以及房间与对局的状态逻辑分散写在多个包里，同类需求每出现一次就要在几处同步修改；房间服务与对局服务先后被拉出来做网络层抽象，正是这种重复的代价。同一个网络层被写第二遍、第三遍，就是重复造轮子的开始；而框架不能凭空设计，只能从真实项目里长出来。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：重复实现的对照清单、每处重复导致的返工实例、参考「房间 + 模式定义 + 客户端接口」三件套重设计的动机]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「网络逻辑散落现状图」]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明）、变更记录（房间服务网络层抽象与重设计、服务端网络库封装）、issue（网络层封装：自建服务端与通信库选型）]</li>
+<li class=""><strong>要点</strong>：线上报错从「玩家发现」到「修好上线」要经过复现、定位、修复、测试、部署多步，每一步都靠人盯，容易出现「报了没人管」「修了没上线」「上线没关帖」。这条流水线的动机，是把这串重复动作交给一条能自动推进的链路，人只保留判断与确认。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：这条链路在真实项目里的起点（玩家反馈只带一段报错）与三个常见断点（没人管、修了没上线、上线没关帖）]</li>
+<li class=""><strong>图示</strong>：图 13-1 自动修复工作流全景图（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案）、记忆时间线（自动修复上线过程）、技能（自动修复流程）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1312--效果与功能>13.1.2  效果与功能<a href=#1312--效果与功能 class=hash-link aria-label="13.1.2  效果与功能的直接链接" title="13.1.2  效果与功能的直接链接" translate=no>​</a></h3>
-<p>提炼完成后的网络框架是一组公共能力：连接管理、消息分发、房间与匹配语义，以及统一的请求管线；上层项目只依赖框架接口，不直接感知网络层。框架的目标与边界在动手之前就写成清单，口径是「公共能力进框架、游戏业务不进框架」，由 AI 列出、人逐条确认。</p>
 <ul>
-<li class=""><strong>目标与边界</strong>：明确「提炼什么、不提炼什么」——只抽公共能力（连接、消息、房间），不把游戏业务塞进框架；边界清单反过来决定模块划分，目标清单决定迁移分期。<!-- -->
-<ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：哪些能力被划在框架外、边界如何反推出模块划分、目标清单与迁移分期如何对应]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「目标 / 边界清单对照表」]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：文档（迁移五阶段方案）、变更记录（网络层抽取、前端管线增强）、issue（框架前端重构代码审核）]</li>
-</ul>
-</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>要点</strong>：整条工作流提供四段能力——① 报错进入时带齐上下文并落库；② 未处理的报错由定时任务自动发布为论坛帖子；③ 帖子对应的缺陷由自动修复工作流按阶段推进（方案 → 实现 → 审核 → 上线 → 部署后验证）；④ 修复上线后回写状态并关帖。人仍在「方案是否成立、审核是否通过、上线确认」这几处做判断。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：四段能力各给一句话的「读者照做后能得到什么」，并配一张功能与分工表（哪一段机器做、哪一段人确认）]</li>
+<li class=""><strong>图示</strong>：表 13-2 四段能力与人工介入点对照表（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案）、技能（自动修复流程、自动修复运维）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1313--哪些功能在电子资料中可查>13.1.3  哪些功能在电子资料中可查<a href=#1313--哪些功能在电子资料中可查 class=hash-link aria-label="13.1.3  哪些功能在电子资料中可查的直接链接" title="13.1.3  哪些功能在电子资料中可查的直接链接" translate=no>​</a></h3>
-<p>提炼过程的早期探索——三套请求管线合一、房间服务网络逻辑抽象、框架与房间服务的集成架构重设计、服务端网络库封装、前端管线增强与迁移——在正文中只作为背景出现，其改动记录整理在随书电子资料中，读者可按需查阅。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：按改动族给出电子资料清单与查阅指引]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「改动族与电子资料条目对照表」]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（网络层迁移、管线增强、房间服务抽象与重设计、网络库封装、框架抽取）、issue（网络层封装、前端重构代码审核）]</li>
+<li class=""><strong>要点</strong>：本案例涉及的报错采集方式、库表字段、帖子模板、调度与状态机、判断关清单，都能在随书电子资料中找到对应记录与原始代码；正文只讲搭建的步骤与判断依据，细节实现交给读者自己的智能体。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：电子资料里能查到的条目分类（方案、判定规则、脚本、变化记录）与对应的「读者可跳过的深度」]</li>
+<li class=""><strong>图示</strong>：无（以文字清单为主）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复系列）、记忆时间线（自动修复上线与停用）、技能（自动修复流程与运维）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1314--哪些功能接下来展示为什么选它们>13.1.4  哪些功能接下来展示，为什么选它们<a href=#1314--哪些功能接下来展示为什么选它们 class=hash-link aria-label="13.1.4  哪些功能接下来展示，为什么选它们的直接链接" title="13.1.4  哪些功能接下来展示，为什么选它们的直接链接" translate=no>​</a></h3>
-<p>本章接下来深入展示三段过程。13.2 框架设计：先定契约再写实现，展示分层、依赖方向与核心模块的行为规格。13.3 实现与测试：逐模块按规格实现、删掉旧接口，展示分期迁移中的破坏面与独立复验。13.4 持续改进：把决策与问题固化为决策记录与技能，并给出「删除旧结构」的三则实证。</p>
-<p>选择这三段的理由是：它们分别对应提炼框架的三道关口——契约先行、迁移收口、经验沉淀。走到框架层，代码量的多少不再决定成败，这三件事才决定框架能否被别的项目接过去。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三段过程的选取理由与阅读路线建议]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「正文三段与三道关口对应关系」示意]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明、迁移五阶段方案）、issue（重构全流程、删除旧接口阶段）]</li>
+<li class=""><strong>要点</strong>：接下来按三段展开——报错采集与上下文落库、报错自动发帖、调用自动修复工作流完成修复，最后单独用一节讲稳定运行与边界。选这三段的理由是它们对应工作流的三次「交接」：人 → 机器的交接（报错入库）、机器 → 论坛的交接（发帖）、机器 → 机器的交接（自动修复）。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：每段「为什么必须单独成节」的边界句，说明与其他章（第 5 章工作流、第 6 章测试体系、第 8 章成熟项目）的分工]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案）]</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=132--框架设计>13.2  框架设计<a href=#132--框架设计 class=hash-link aria-label="13.2  框架设计的直接链接" title="13.2  框架设计的直接链接" translate=no>​</a></h2>
-<p>本节讲总体架构与核心模块设计，强调「先定契约、再写实现」（对应 6.1.1 需求分析与规格、6.3.1 决策记录）。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=132--线上报错的采集与上下文落库>13.2  线上报错的采集与上下文落库<a href=#132--线上报错的采集与上下文落库 class=hash-link aria-label="13.2  线上报错的采集与上下文落库的直接链接" title="13.2  线上报错的采集与上下文落库的直接链接" translate=no>​</a></h2>
+<p>讲这条工作流的第一段：怎样让线上报错变成一条带齐上下文、可被程序处理的记录。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1321--背景与动机>13.2.1  背景与动机<a href=#1321--背景与动机 class=hash-link aria-label="13.2.1  背景与动机的直接链接" title="13.2.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>框架一旦被多个上层项目依赖，接口的改动代价远高于实现，因此设计阶段的目标不是尽快写出代码，而是把分层、依赖方向与行为契约先固定下来。AI 给出的架构草案往往层数偏多、抽象偏重，需要人做减法，只保留支撑公共能力所必需的部分。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：AI 草案里被删掉的层与类及理由、Phase 0-5 每阶段的产出与验收物]</li>
-<li class=""><strong>图示</strong>：图 13-1 从游戏中提炼框架的全流程图（Phase 0-5）（TODO [需新制]）</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明）、代码路径（框架包根目录）、issue（重构全流程，每阶段含验收、反思与保存）]</li>
+<li class=""><strong>要点</strong>：只拿到一段堆栈往往定位不了问题——缺版本、平台、玩家当时的操作、出现频率。第一段要解决的就是「报错来的时候带什么、落到哪里、后续凭什么去重」。缺了上下文，后面的自动修复只能猜。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一条可用的报错记录必须带的最小字段清单（指纹、堆栈、版本、环境、出现次数、状态）与缺字段的后果]</li>
+<li class=""><strong>图示</strong>：表 13-3 报错记录最小字段表（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（报错上报与入库）、技能（自动修复流程）、记忆时间线（报错落库过程）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1322--完整实战对话>13.2.2  完整实战对话<a href=#1322--完整实战对话 class=hash-link aria-label="13.2.2  完整实战对话的直接链接" title="13.2.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 4 条：</p>
-<ol>
-<li class="">总体架构：给出框架分层与依赖方向，并约定上层项目不直接感知网络层；人对 AI 草案做减法，避免过度设计。</li>
-<li class="">分期约定：把提炼与迁移划成 Phase 0-5，每一阶段单独验收、单独保存，阶段之间可独立回归。</li>
-<li class="">核心模块契约：连接、消息、房间等模块先写接口与行为规格，实现与测试都由规格派生。</li>
-<li class="">并发语义写进规格：抢位一类并发场景以比较并交换（Compare-And-Swap，CAS）的契约表述固定下来，避免实现自行发挥。</li>
-</ol>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一个模块从规格到测试用例的对应关系、并发抢位用 CAS 的契约表述、规格文件如何随实现同步]</li>
-<li class=""><strong>图示</strong>：图 13-2 框架分层与依赖图（TODO [需新制，基于框架模块说明]）</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明）、代码路径（框架包源码与测试目录）、issue（重构全流程、匹配服务阶段系列、匹配服务行为规格）]</li>
+<li class=""><strong>要点</strong>：这一节要让读者看到人是怎么驱动智能体把这一段搭出来的：先定「报错要带什么」，再定「落到哪张表、字段怎么设」，最后定「同一类报错怎么认出来是同一个问题（指纹）」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三轮对话（提需求 → 补字段 → 定去重口径）与每轮的一句话结论]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（报错上报与入库）、记忆时间线（报错落库过程）]</li>
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
-<blockquote>
-<p><strong>知识拓展</strong>：契约优先——接口、行为与测试基准先写成规格，实现与测试都由它派生。</p>
-</blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1323--小结>13.2.3  小结<a href=#1323--小结 class=hash-link aria-label="13.2.3  小结的直接链接" title="13.2.3  小结的直接链接" translate=no>​</a></h3>
-<p>一句话：框架的设计产物不是代码，而是分层、依赖方向与每个模块的接口契约。</p>
 <ul>
-<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
-<li class=""><strong>图示</strong>：无独立图表（表号待第二遍统一）</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明）、issue（重构全流程）]</li>
+<li class=""><strong>要点</strong>：采集层的判据是「一条记录能不能让另一个人（或智能体）在不问作者的情况下复现并开始定位」；判据不成立就补字段，而不是先往下做。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与一条判据句]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（报错上报与入库）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1324--成果展示>13.2.4  成果展示<a href=#1324--成果展示 class=hash-link aria-label="13.2.4  成果展示的直接链接" title="13.2.4  成果展示的直接链接" translate=no>​</a></h3>
-<p>这一节交付的是分层依赖图、Phase 0-5 的分期清单，以及各核心模块的接口契约（表 13-2）。契约同时充当后续测试的基准，规格与测试用例一一对应。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：契约表的字段与一份完整示例]</li>
-<li class=""><strong>图示</strong>：表 13-2 框架 API 契约（Specs）示例（TODO [需新制]）</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：代码路径（框架包源码与测试目录）、文档（框架模块说明）、issue（匹配服务行为规格）]</li>
+<li class=""><strong>要点</strong>：这一段做完，得到的是：线上报错进来后自动入一条记录，记录带指纹与上下文，同一类报错不会重复入库，状态可查（新报 / 已处理）。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一条真实记录的样子（字段 + 示例值，需脱敏）+ 去重效果]</li>
+<li class=""><strong>图示</strong>：图 13-2 报错采集与落库链路图（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（报错上报与入库）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1325--总结>13.2.5  总结<a href=#1325--总结 class=hash-link aria-label="13.2.5  总结的直接链接" title="13.2.5  总结的直接链接" translate=no>​</a></h3>
-<p>迁移判据：当一个模块要被两处以上复用，先写契约再写实现；契约不稳定的部分不应进入框架。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：常见问题；本节流程回顾图（按样章 §9.2.5 体例）]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「框架设计流程回顾」流程图]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明、迁移五阶段方案）]</li>
+<li class=""><strong>要点</strong>：采集层的价值不在「收集」，而在「把不完整的问题变成可处理的问题」。这一步做扎实，后面的发帖与自动修复才有原料。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句过渡，引出下一节「报错怎么自动变成帖子」]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（报错上报与入库）]</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=133--实现与测试>13.3  实现与测试<a href=#133--实现与测试 class=hash-link aria-label="13.3  实现与测试的直接链接" title="13.3  实现与测试的直接链接" translate=no>​</a></h2>
-<p>本节讲核心模块实现、集成测试与性能验证，突出框架级抽象的独立复验与回归。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=133--报错自动发布为-bug-帖子>13.3  报错自动发布为 Bug 帖子<a href=#133--报错自动发布为-bug-帖子 class=hash-link aria-label="13.3  报错自动发布为 Bug 帖子的直接链接" title="13.3  报错自动发布为 Bug 帖子的直接链接" translate=no>​</a></h2>
+<p>讲第二段：用一个定时任务把库里未处理的报错变成论坛里可跟踪的帖子。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1331--背景与动机>13.3.1  背景与动机<a href=#1331--背景与动机 class=hash-link aria-label="13.3.1  背景与动机的直接链接" title="13.3.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>设计定稿之后，实现阶段的风险不在算法，而在「迁移是否覆盖完整」：新接口上线、旧接口摘除，破坏面往往超出预估。逐模块按规格实现、分期迁移、每期独立复验，是控制这一风险的基本手段。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：实现顺序为何按模块而非按包；每期的验收物与退出门禁]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「分期迁移与独立复验」示意]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明）、issue（重构全流程、前端迁移阶段）]</li>
+<li class=""><strong>要点</strong>：报错进了库，但没有人盯着库；改成让论坛里出现一条条 Bug 帖子，问题才有地方被跟踪、被讨论、被关闭。这一步用定时任务来做更稳：定时轮询未处理的报错 → 生成帖子 → 发布 → 回写状态。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：为什么用定时任务而不是实时推送（可重入、失败可重试、易观察）+ 轮询周期怎么定]</li>
+<li class=""><strong>图示</strong>：图 13-3 报错到帖子的定时发布流程（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（Bug 帖子自动发布）、技能（自动修复流程）、记忆时间线（发帖定时任务）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1332--完整实战对话>13.3.2  完整实战对话<a href=#1332--完整实战对话 class=hash-link aria-label="13.3.2  完整实战对话的直接链接" title="13.3.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 4 条：</p>
-<ol>
-<li class="">逐模块按规格实现：实现以规格为准，规格与实现不一致时先判别谁对，再改其中一方。</li>
-<li class="">参考设计误用：智能体最典型的幻觉是把外部框架的用法套错，纠正手段是拿规格逐条对齐行为。</li>
-<li class="">删旧接口前的引用清点：清点必须覆盖全部引用来源，被截断的清点会留下迁移遗漏（口头答应却未落地）。</li>
-<li class="">集成与性能验证：框架与上层项目联调跑集成测试，删旧接口后的回归按分期逐批收口；构建产物名失配一类工程细节也在这一环节暴露。</li>
-</ol>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：参考设计误用的具体形态与识别方式、删旧接口的破坏面与修复清单、迁移分期遗漏的典型形态、性能验证方法、构建产物名失配类工程细节]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「规格—实现—测试对齐」示意与「删旧接口的破坏面与修复范围」示意]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（网络库封装、框架迁移、网络层重构、网络延迟）、issue（匹配服务阶段系列、删除旧接口、阶段修复系列）、代码路径（框架包测试目录）、记忆时间线（构建排查）]</li>
+<li class=""><strong>要点</strong>：这一节展示人怎么把「报错变成帖子」这件事讲清楚：帖子里写什么（标题、报错摘要、上下文、怎么复现）、发到哪里、发完怎么回去标记已发。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三轮对话（怎么定帖子结构 → 怎么防止重复发 → 怎么把状态写回去）与每轮结论]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（Bug 帖子自动发布）、记忆时间线（发帖定时任务）]</li>
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1333--小结>13.3.3  小结<a href=#1333--小结 class=hash-link aria-label="13.3.3  小结的直接链接" title="13.3.3  小结的直接链接" translate=no>​</a></h3>
-<p>一句话：删旧结构比加新代码更危险，所以迁移要分期、清点要覆盖全部来源、每期要独立复验。</p>
 <ul>
-<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
-<li class=""><strong>图示</strong>：无独立图表（表号待第二遍统一）</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：issue（删除旧接口、阶段修复系列）、文档（框架模块说明）]</li>
+<li class=""><strong>要点</strong>：发帖层的判据是「同一个报错只会发一条帖子，且帖子本身能让另一个人看懂并开始处理」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与判据句]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（Bug 帖子自动发布）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1334--成果展示>13.3.4  成果展示<a href=#1334--成果展示 class=hash-link aria-label="13.3.4  成果展示的直接链接" title="13.3.4  成果展示的直接链接" translate=no>​</a></h3>
-<p>这一节交付的是接入框架后的上层项目、逐期验收记录，以及一份可复用的迁移分阶段清单（表 13-3）。删旧接口之后，上层项目不再直接依赖网络库。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：迁移分阶段清单的逐期条目与验收结论]</li>
-<li class=""><strong>图示</strong>：表 13-3 迁移分阶段清单（TODO [需新制]）</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：代码路径（框架包测试目录）、issue（删除旧接口、阶段修复系列）、变更记录（框架迁移、网络层迁移）]</li>
+<li class=""><strong>要点</strong>：这一段做完，论坛里会出现一条条带上下文的 Bug 帖子，帖子与库里的报错记录一一对应，状态可回写。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一条真实 Bug 帖子的样子（脱敏）+ 与库记录的状态对应关系]</li>
+<li class=""><strong>图示</strong>：图 13-4 帖子与库记录对应关系（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（Bug 帖子自动发布）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1335--总结>13.3.5  总结<a href=#1335--总结 class=hash-link aria-label="13.3.5  总结的直接链接" title="13.3.5  总结的直接链接" translate=no>​</a></h3>
-<p>迁移判据：删旧接口之前必须先做全量引用清点，清点未完不应开始删除；每一期都要能单独回退。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：常见问题；本节流程回顾图（按样章 §9.2.5 体例）]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「实现与测试流程回顾」流程图]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：issue（删除旧接口）、记忆时间线（构建排查）]</li>
+<li class=""><strong>要点</strong>：发帖层把「库里的一条记录」变成「团队看得见的一条任务」。到这里，工作流的前两段完成，接下来要解决的是「谁来修」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句过渡，引出下一节「调用自动修复工作流」]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（Bug 帖子自动发布）]</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=134--持续改进>13.4  持续改进<a href=#134--持续改进 class=hash-link aria-label="13.4  持续改进的直接链接" title="13.4  持续改进的直接链接" translate=no>​</a></h2>
-<p>本节把提炼过程中的决策与问题固化为 ADR 与技能，并总结「框架会随时间演进」的维护方法。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=134--调用自动修复工作流完成修复>13.4  调用自动修复工作流完成修复<a href=#134--调用自动修复工作流完成修复 class=hash-link aria-label="13.4  调用自动修复工作流完成修复的直接链接" title="13.4  调用自动修复工作流完成修复的直接链接" translate=no>​</a></h2>
+<p>讲第三段：让智能体按既定的开发流程，把帖子对应的缺陷走完「方案 → 实现 → 审核 → 上线 → 部署后验证」。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1341--背景与动机>13.4.1  背景与动机<a href=#1341--背景与动机 class=hash-link aria-label="13.4.1  背景与动机的直接链接" title="13.4.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>框架的生命周期长于单次任务，决策若不落纸，下一轮就只能反复重问；做法若不固化，同类失效就会重复出现。因此持续改进的对象有两类：决策写成架构决策记录，做法固化成技能，框架才能随项目演进。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：哪些决策值得写成 ADR、技能固化的触发条件]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「决策—技能—框架演进」关系示意]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：决策记录（框架相关架构决策记录）、文档（迁移五阶段方案）、变更记录（框架迁移、网络层迁移）、记忆时间线（长任务期）、素材增量（抽包边界规则化、系统级重写作对照）]</li>
+<li class=""><strong>要点</strong>：修一个 bug 的步骤每次都一样：先复现与定位，再出方案，再实现与测试，再审核，再上线，最后部署后验证有没有真的修好。把这套步骤写成固定流程并交给智能体，人只在几个判断点介入，这就是「自动修复工作流」。关键纪律是：<strong>每一段都调用既有的开发流程，不自造第二套流程</strong>。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：为什么必须「流程只有一份」（两套流程会互相打架）+ 各阶段对应的既有流程名称与调用关系（阶段 → 职责 → 谁来做）]</li>
+<li class=""><strong>图示</strong>：表 13-4 自动修复各阶段与判断关（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案、机制复盘）、技能（自动修复流程）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1342--完整实战对话>13.4.2  完整实战对话<a href=#1342--完整实战对话 class=hash-link aria-label="13.4.2  完整实战对话的直接链接" title="13.4.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 5 条：</p>
-<ol>
-<li class="">长任务拆分：单个会话过长会触发上下文溢出与成本失控，长迁移按阶段分会话，每段带前提交接。</li>
-<li class="">清点被截断的教训：删除一个模块的引用必须覆盖四源——直接引用、包内相对引用、包名引用、配置与路径映射；清点结果禁止用截断方式取。</li>
-<li class="">模块级变量迁入状态：逐项判 MOVE 或 KEEP，分批判定、逐批独立复验，每批留检查点。</li>
-<li class="">工装不进提交：为迁移临时搭的路径映射工装只在本机生效，验证方式是其改动在提交中为空。</li>
-<li class="">边界规则化与重写取舍：抽包时把边界收成一条唯一禁令（不得依赖上层前端包，其余依赖放开）；系统级重写（可扩展到多人联网的单机重写）与本章「从既有项目抽公共层」方向不同，只作对照、标注待确认。</li>
-</ol>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：ADR 模板与一份范例、技能固化产物、清点被截断的教训、MOVE/KEEP 判定规则与分批独立复验、工装不进提交的验证方式]</li>
-<li class=""><strong>图示</strong>：图 13-3 删旧接口 / 迁移的分阶段示意（含桶文件四源清点）（TODO [需新制]）</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：决策记录（框架相关架构决策记录）、文档（迁移五阶段方案）、变更记录（框架迁移、网络层迁移）、记忆时间线（长任务期）、重构记录（移除桶文件、模块级变量迁入状态）、素材增量（抽包边界规则化、系统级重写作对照）]</li>
+<li class=""><strong>要点</strong>：这一节展示人怎么把「自动修复」讲给智能体听：驱动方式是「先定流程与判断关，再让它按流程跑」，而不是「让它自己看着办」。要讲清判断关：什么情况才允许进入下一阶段、什么情况必须停下来等人。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：四轮对话（定阶段与判断关 → 定「每个阶段调哪个既有流程」→ 定「什么算修好了」→ 定「什么情况停下等人」）与每轮结论]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案、机制复盘）、技能（自动修复流程）]</li>
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
-<blockquote>
-<p><strong>课堂互动</strong>：请读者就自己的项目做一次「同类引用的四源清点」——直接引用、包内相对引用、包名引用、配置与路径映射，缺一路就会漏改。</p>
-</blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1343--小结>13.4.3  小结<a href=#1343--小结 class=hash-link aria-label="13.4.3  小结的直接链接" title="13.4.3  小结的直接链接" translate=no>​</a></h3>
-<p>一句话：把决策写成 ADR、把做法固化成技能，抽象提纯的经验才不会随会话结束而消失。</p>
 <ul>
-<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
-<li class=""><strong>图示</strong>：无独立图表（表号待第二遍统一）</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：决策记录（框架相关架构决策记录）、文档（迁移五阶段方案）]</li>
+<li class=""><strong>要点</strong>：自动修复这一层的判据是「它真的修好了」而不是「它说它修好了」——要有能跑出退出码的验证，并且有独立审核；自报通过不算通过。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与判据句]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案）、技能（自动修复流程）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1344--成果展示>13.4.4  成果展示<a href=#1344--成果展示 class=hash-link aria-label="13.4.4  成果展示的直接链接" title="13.4.4  成果展示的直接链接" translate=no>​</a></h3>
-<p>这一节沉淀的是三类可复用物：框架相关 ADR（含一份范例）、技能固化产物、以及模块级变量迁入状态的 MOVE/KEEP 判定表（表 13-4）。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三类产物各取一条完整示例]</li>
-<li class=""><strong>图示</strong>：表 13-4 模块级变量迁入 state 的 MOVE/KEEP 判定表（TODO [需新制]）</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：决策记录（框架相关架构决策记录）、变更记录（框架迁移）、重构记录（模块级变量迁入状态）]</li>
+<li class=""><strong>要点</strong>：这一段做完，流程能对一条帖子自动推进到「已上线」并按结果回写；每条被修的缺陷留下可查的阶段记录与验证证据。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一条缺陷从帖子到关闭的全过程记录（阶段、产物、判断关结果、脱敏）+ 与帖子状态的对应]</li>
+<li class=""><strong>图示</strong>：图 13-5 一条缺陷的全流程状态图（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案、端到端验收）、记忆时间线（自动修复上线过程）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1345--总结>13.4.5  总结<a href=#1345--总结 class=hash-link aria-label="13.4.5  总结的直接链接" title="13.4.5  总结的直接链接" translate=no>​</a></h3>
-<p>迁移判据：同类改动第二次出现时，先判断是缺清单、缺技能还是缺工具，再决定写哪一种沉淀物。抽包边界可收成一条唯一禁令（不得依赖上层前端包，其余依赖放开）；系统级重写与抽公共层方向不同，只作对照。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：常见问题；本节流程回顾图（按样章 §9.5.5 体例）]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「持续改进流程回顾」流程图]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：文档（迁移五阶段方案）、决策记录（框架相关架构决策记录）]</li>
+<li class=""><strong>要点</strong>：到这一段，工作流的三次交接都走通了。但「能自动跑」和「可以一直跑」是两件事——下一节讲让它稳着跑的那些事。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句过渡，引出「稳定运行与边界」]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案）]</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=135--本章小结>13.5  本章小结<a href=#135--本章小结 class=hash-link aria-label="13.5  本章小结的直接链接" title="13.5  本章小结的直接链接" translate=no>​</a></h2>
-<p>本章从第 12 章的多人游戏里提炼出一个可复用的网络框架，走完了需求分析 → 框架设计 → 实现与测试 → 持续改进。回头看，可以带走的是「框架级抽象靠什么赢」这一条判断线。</p>
-<p><strong>本章讲解了哪些知识点</strong></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=135--工作流的稳定运行与边界>13.5  工作流的稳定运行与边界<a href=#135--工作流的稳定运行与边界 class=hash-link aria-label="13.5  工作流的稳定运行与边界的直接链接" title="13.5  工作流的稳定运行与边界的直接链接" translate=no>​</a></h2>
+<p>讲这条工作流真正的难点：不静默停摆、不引入回归、该停的时候停得住。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1351--背景与动机>13.5.1  背景与动机<a href=#1351--背景与动机 class=hash-link aria-label="13.5.1  背景与动机的直接链接" title="13.5.1  背景与动机的直接链接" translate=no>​</a></h3>
 <ul>
-<li class="">先有实战、再抽象：框架是从第 12 章的游戏里提炼出来的，不是从零设计的。</li>
-<li class="">框架级抽象靠契约先行：规格 + ADR 写下来，才能派生测试、约束实现、支撑分期迁移。</li>
-<li class="">删旧结构比加新代码更危险：清点要全（四源）、迁移要分期、每期要独立复验。</li>
+<li class=""><strong>要点</strong>：自动修复跑起来以后，暴露了三类问题：① 流程自己坏了却没人知道（静默停摆）；② 自动修出来的改动引入新的回归；③ 状态卡住时人一动手改状态，反而和流程打架。这一节讲的不是「怎么让它更自动」，而是「怎么让它可信、可停、可恢复」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三类问题的具体形态（假成功、回归、状态被覆盖）+ 每条对应的处置原则（能停、能回滚、能查）]</li>
+<li class=""><strong>图示</strong>：图 13-6 稳定运行的三道护栏（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线复盘、机制复盘）、记忆时间线（自动修复停用与人工轮）、技能（自动修复运维）]</li>
 </ul>
-<p>TODO [第二遍：按样章 §9.6 口径，把「本章讲解了哪些知识点」扩写为完整段落]</p>
-<p><strong>3句方法论金句</strong></p>
-<p>（1）「从写代码变成了判断代码。」TODO [第二遍：补本章对应说明]
-（2）「你是主厨，不是一般厨师。」TODO [第二遍：补本章对应说明]
-（3）「AI 是发动机，方向盘在驾驶员手里。」TODO [第二遍：补本章对应说明]</p>
-<p><strong>核心工作流回顾</strong></p>
-<p>重复实现的清点 → 目标与边界 → 契约先行（规格 + ADR）→ 分期迁移 → 删旧接口 → 决策与做法沉淀。TODO [第二遍：补核心工作流回顾段落与流程图，对应样章 §9.2.5 体例]</p>
-<p><strong>本章电子资料</strong></p>
-<p>提炼过程的早期探索与各阶段改动记录整理在随书电子资料中，正文只作背景引用。TODO [电子资料位置：条目名与索引口径待补]</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=136--课后练习>13.6  课后练习<a href=#136--课后练习 class=hash-link aria-label="13.6  课后练习的直接链接" title="13.6  课后练习的直接链接" translate=no>​</a></h2>
-<ol>
-<li class="">从读者自己的项目里找出重复代码，抽出一个可复用模块：先写 API 契约（Specs）与一条 ADR，列出目标与边界，再写分期迁移清单，按批迁移并回归。</li>
-</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1352--完整实战对话>13.5.2  完整实战对话<a href=#1352--完整实战对话 class=hash-link aria-label="13.5.2  完整实战对话的直接链接" title="13.5.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：这一节展示人怎么和智能体一起把边界收紧：先定「保守修复」的硬规则（最小改动、改动面上限、热路径必带性能判据、复审不可省、引入回归整批回退），再定「停与恢复」的开关，最后把「自动修复停下来以后转人工轮」这件事讲明白。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三轮对话（出现回归后怎么定硬规则 → 怎么让它停下来 → 停下来以后人工轮怎么接）与每轮结论]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线复盘、机制复盘）、记忆时间线（自动修复停用与人工轮）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1353--小结>13.5.3  小结<a href=#1353--小结 class=hash-link aria-label="13.5.3  小结的直接链接" title="13.5.3  小结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：稳定运行的判据不是「它跑了多久没出错」，而是「出错时能不能被看见、能不能停、能不能回退」。自动化程度越高，越要有明确的停止条件。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与判据句]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线复盘、机制复盘）、技能（自动修复运维）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1354--成果展示>13.5.4  成果展示<a href=#1354--成果展示 class=hash-link aria-label="13.5.4  成果展示的直接链接" title="13.5.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：这一段做完，工作流有了三道护栏：能自检停摆并报出来；有保守修复的硬规则与回退路径；有可控的停用开关与人工接手方式。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三条护栏各自的判据与验证方式（脱敏）+ 一次真实「停下来转人工」的记录]</li>
+<li class=""><strong>图示</strong>：表 13-5 三道护栏与判据（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线复盘、机制复盘）、记忆时间线（自动修复停用与人工轮）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1355--总结>13.5.5  总结<a href=#1355--总结 class=hash-link aria-label="13.5.5  总结的直接链接" title="13.5.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：这一节的结论是把「自动化」和「可控」放在同一条线上：自动修复不是让人走开，而是让人只在最需要判断的地方出现。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句收束，把读者从「搭一条工作流」拉到「怎么判断一条工作流能不能长期跑」]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线复盘）]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=136--本章小结>13.6  本章小结<a href=#136--本章小结 class=hash-link aria-label="13.6  本章小结的直接链接" title="13.6  本章小结的直接链接" translate=no>​</a></h2>
+<ul>
+<li class=""><strong>要点</strong>：本章讲了一条「线上报错 → 上下文落库 → 自动发帖 → 自动修复 → 上线回写」的工作流，四段交接各有判据；最后用「稳定运行与边界」把自动化与可控放在一起。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：四块（本章讲解了哪些知识点 / 3 句方法论金句（TODO [从 6 句金句库选，选不到留 TODO]）/ 核心工作流回顾 / 本章电子资料）]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：全章（自动修复系列记录）]</li>
+</ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章-todo-与待补清单>本章 TODO 与待补清单<a href=#本章-todo-与待补清单 class=hash-link aria-label="本章 TODO 与待补清单的直接链接" title="本章 TODO 与待补清单的直接链接" translate=no>​</a></h2>
-<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>现约 9.6k 字 → 第二遍扩写（开源书，不卡页数）<td>第一遍只给结构<tr><td style=text-align:center>2<td>13.1~13.4<td>已确认<td>13.1~13.4 已由重构流程与素材补齐（无需补）<td>大纲 §五 第 1 条（🟡 已补齐）<tr><td style=text-align:center>3<td>全章<td>已确认<td>章名已定为「从多人联网游戏中提出网络框架」，语义为提炼而非从零造框架<td>大纲 §五 第 2 条<tr><td style=text-align:center>4<td>13.4<td>待兄弟确认<td>前端通用重构三则（移除桶文件 / 模块级变量迁入 state / 路径映射工装不进提交）属前端通用重构，非网络框架本体；是留在本章作「删旧结构」印证，还是移入第 8 章<td>大纲 §五 第 3 条<tr><td style=text-align:center>5<td>全章<td>待兄弟确认<td>框架包源码可引用程度（书中只引用、不收录；正文不出现包路径）<td>大纲 §五 第 4 条<tr><td style=text-align:center>6<td>13.2、13.3<td>待兄弟确认<td>Phase 0-5 的分期命名与正文呈现详略<td>大纲 §五 第 5 条<tr><td style=text-align:center>7<td>13.1.2、13.2.2、13.3.2、13.4.2<td>案例<td>各节「AI 交互展示」按样章 §9.2.2「第 X 轮对话」体例补多轮对话<td>大纲 §二 必备要素 4；案例章要求<tr><td style=text-align:center>8<td>13.1.2、13.2.2、13.3.2<td>素材缺口<td>对话原文锚点（痛点清点、目标边界确认、参考设计误用的纠偏轮次）缺失，仅有 changes/issue 摘要<td>无对话素材<tr><td style=text-align:center>9<td>13.1.1、13.1.3、13.2.2、13.3.2<td>图表<td>「网络逻辑散落现状图」「目标/边界对照表」「改动族与电子资料对照表」「规格—实现—测试对齐」「删旧接口破坏面」五张示意图待新制<td>大纲 §四 未列，正文缺图<tr><td style=text-align:center>10<td>13.2.1、13.2.2、13.4.2、13.2.4、13.3.4、13.4.4<td>图表<td>图 13-1 全流程图、图 13-2 分层依赖图、图 13-3 迁移分阶段示意、表 13-2 契约示例、表 13-3 迁移清单、表 13-4 MOVE/KEEP 判定表待新制<td>大纲 §四 图表规划（需新制）<tr><td style=text-align:center>11<td>13.2.4、13.3.2<td>素材锚点<td>规格（Specs）文件与测试用例的对应关系需回原仓库取样，正文只引用不收录<td>大纲 §五 第 4 条延伸<tr><td style=text-align:center>12<td>13.4.2、13.4.4<td>素材锚点<td>需要一份 ADR 范例与技能固化产物条目；「移除桶文件」「模块级变量迁入状态」的案例证据需脱敏后落为方法例<td>大纲 §三 13.4 内容级素材<tr><td style=text-align:center>13<td>全章<td>图表<td>表号顺延待第二遍统一：学习路线图占用表 13-1，大纲图表规划的表 13-1/14-2/14-3 顺延为表 13-2/14-3/14-4；其余新增示意图暂不编号<td>模板约定（表 X-1 为学习路线图）<tr><td style=text-align:center>14<td>全章<td>素材锚点<td>本章素材清单（changes / issue / 记忆时间线来源名）需在第二遍逐条落到正文对应小节<td>案例章要求第 10 条<tr><td style=text-align:center>15<td>13.1.3<td>待兄弟确认<td>电子资料清单的范围口径：早期提取类 changes（管线增强、房间服务抽象与重设计、网络库封装）是否全部列入<td>大纲 §五 第 4 条延伸<tr><td style=text-align:center>16<td>13.1~13.4 各节「总结」<td>素材缺口<td>各节「总结」的常见问题（迁移判据之外的失效表现与应对）尚未成文<td>无对应素材<tr><td style=text-align:center>17<td>13.2.4、13.3.4、13.4.4<td>图表<td>成果展示所需的契约示例表、清单表与 ADR 范例待补<td>无现成表格素材<tr><td style=text-align:center>18<td>13.2.3、13.3.3、13.4.3、13.2.5、13.3.5、13.4.5<td>图表<td>各节「小结」知识要点表与「总结」流程回顾图按样章 §9.2.3／§9.2.5 体例新制<td>结构口径要求（主题节五小节）<tr><td style=text-align:center>19<td>13.4.1、13.4.2<td>素材增量<td>抽包边界规则化（唯一禁令：不得依赖上层前端包，其余依赖放开）待第二遍回查原文并泛化为可迁移规则<td>素材增量索引 §五 E（第 13 章）<tr><td style=text-align:center>20<td>13.4.2<td>待兄弟确认<td>系统级重写（可扩展到多人联网的单机重写）与本章「抽公共层」方向不同，只能作对照；是否入书待确认<td>素材增量索引 §五 E（第 13 章）<tr><td style=text-align:center>21<td>13.5、13.2.3~13.4.3<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）与各主题节「本节知识要点」表待第二遍补齐<td>样章 §9.6、§9.2.3 体例<tr><td style=text-align:center>22<td>章末<td>素材来源<td>「本章素材来源」段已补（泛化，不带真实日期 / 编号），第二遍按条目回填正文锚点<td>案例章要求第 10 条（原 TODO 13）</table>
-<p><strong>本章素材来源（泛化，不带真实日期 / 编号）</strong></p>
+<p><strong>表 14-X  本章 TODO 与待补清单</strong></p>
+<p>（表号顺延待第二遍统一：章首第一张表为表 13-1 学习路线图，正文表格按本节规划顺延为表 13-2~表 13-5；章末本表编号第二遍统一排定。）</p>
+<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>第一遍只给结构（摘要级），第二遍扩写（开源书，不卡页数）<td>第一遍只给结构<tr><td style=text-align:center>2<td>13.2.2、13.3.2、13.4.2、13.5.2<td>案例<td>各节「完整实战对话」的 AI 交互展示待第二遍按样章 §9.2.2「第 X 轮对话」体例补<td>模板写作约定第 10 条<tr><td style=text-align:center>3<td>全章<td>素材缺口<td>素材锚点仅到「来源类别」一级，第二遍需回查原始记录并落成最小实例（脱敏）<td>新增章节无大纲<tr><td style=text-align:center>4<td>13.2、13.3、13.4、13.5<td>图表<td>图 13-1<del>14-6、表 13-2</del>14-5 待新制<td>本节图表规划<tr><td style=text-align:center>5<td>13.1.4、13.2.1、13.4.1<td>待兄弟确认<td>与第 5 章（工作流）、第 6 章（测试体系）、第 8 章（成熟项目案例）的边界句需第二遍核定，避免跨章重复主讲<td>跨章去重口径<tr><td style=text-align:center>6<td>13.6<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）待第二遍补齐；各主题节「本节知识要点」表待第二遍补<td>样章 §9.6、§9.2.3 体例<tr><td style=text-align:center>7<td>章末 表 14-X<td>图表<td>章首表 13-1 已被学习路线图占用，正文表号按规划顺延，章末本表编号第二遍统一排定<td>表号口径（学习路线图固定占表 X-1）<tr><td style=text-align:center>8<td>全章<td>待兄弟确认<td>新增章节：3 级标题由最新目录新定（五段式），第二遍写作前需再核一遍目录与草稿逐字一致<td>目录修订（12-24）</table>
+<p><strong>本章素材来源（仅来源名，不带日期与编号）</strong></p>
 <ul>
-<li class="">变更记录：网络层迁移、房间服务网络层抽象与重设计、服务端网络库封装、网络层抽取、前端管线增强、框架迁移、网络层重构、网络延迟、发布产物名失配修复</li>
-<li class="">issue：网络层封装与通信库选型、框架前端重构代码审核、重构全流程（Phase 0-5）、删除旧接口、各阶段修复系列、匹配服务行为规格、匹配服务阶段系列</li>
-<li class="">记忆时间线：长任务期、构建排查</li>
-<li class="">方案与决策记录：框架模块说明、迁移五阶段方案、框架相关架构决策记录</li>
-<li class="">重构记录：移除桶文件（四源清点）、模块级变量迁入状态（分批判定与逐批复验）</li>
-<li class="">代码路径：框架包根目录、源码与测试目录</li>
-</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label=文件选项卡><a class="pagination-nav__link pagination-nav__link--prev" href=/VibeCodingBook/docs/ch12><div class=pagination-nav__sublabel>上一页</div><div class=pagination-nav__label>第12章  从零开发多人联网游戏案例</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/VibeCodingBook/docs/ch14><div class=pagination-nav__sublabel>下一页</div><div class=pagination-nav__label>第14章  构建自动修复 Bug 工作流案例</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#本章导读 class="table-of-contents__link toc-highlight">本章导读</a><li><a href=#学习目标 class="table-of-contents__link toc-highlight">学习目标</a><li><a href=#技能目标 class="table-of-contents__link toc-highlight">技能目标</a><li><a href=#131--需求分析 class="table-of-contents__link toc-highlight">13.1  需求分析</a><ul><li><a href=#1311--背景与动机 class="table-of-contents__link toc-highlight">13.1.1  背景与动机</a><li><a href=#1312--效果与功能 class="table-of-contents__link toc-highlight">13.1.2  效果与功能</a><li><a href=#1313--哪些功能在电子资料中可查 class="table-of-contents__link toc-highlight">13.1.3  哪些功能在电子资料中可查</a><li><a href=#1314--哪些功能接下来展示为什么选它们 class="table-of-contents__link toc-highlight">13.1.4  哪些功能接下来展示，为什么选它们</a></ul><li><a href=#132--框架设计 class="table-of-contents__link toc-highlight">13.2  框架设计</a><ul><li><a href=#1321--背景与动机 class="table-of-contents__link toc-highlight">13.2.1  背景与动机</a><li><a href=#1322--完整实战对话 class="table-of-contents__link toc-highlight">13.2.2  完整实战对话</a><li><a href=#1323--小结 class="table-of-contents__link toc-highlight">13.2.3  小结</a><li><a href=#1324--成果展示 class="table-of-contents__link toc-highlight">13.2.4  成果展示</a><li><a href=#1325--总结 class="table-of-contents__link toc-highlight">13.2.5  总结</a></ul><li><a href=#133--实现与测试 class="table-of-contents__link toc-highlight">13.3  实现与测试</a><ul><li><a href=#1331--背景与动机 class="table-of-contents__link toc-highlight">13.3.1  背景与动机</a><li><a href=#1332--完整实战对话 class="table-of-contents__link toc-highlight">13.3.2  完整实战对话</a><li><a href=#1333--小结 class="table-of-contents__link toc-highlight">13.3.3  小结</a><li><a href=#1334--成果展示 class="table-of-contents__link toc-highlight">13.3.4  成果展示</a><li><a href=#1335--总结 class="table-of-contents__link toc-highlight">13.3.5  总结</a></ul><li><a href=#134--持续改进 class="table-of-contents__link toc-highlight">13.4  持续改进</a><ul><li><a href=#1341--背景与动机 class="table-of-contents__link toc-highlight">13.4.1  背景与动机</a><li><a href=#1342--完整实战对话 class="table-of-contents__link toc-highlight">13.4.2  完整实战对话</a><li><a href=#1343--小结 class="table-of-contents__link toc-highlight">13.4.3  小结</a><li><a href=#1344--成果展示 class="table-of-contents__link toc-highlight">13.4.4  成果展示</a><li><a href=#1345--总结 class="table-of-contents__link toc-highlight">13.4.5  总结</a></ul><li><a href=#135--本章小结 class="table-of-contents__link toc-highlight">13.5  本章小结</a><li><a href=#136--课后练习 class="table-of-contents__link toc-highlight">13.6  课后练习</a><li><a href=#本章-todo-与待补清单 class="table-of-contents__link toc-highlight">本章 TODO 与待补清单</a></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>本书</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/VibeCodingBook/docs/>开始阅读</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>作者</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://yangyuanchao.cn/ target=_blank rel="noopener noreferrer" class=footer__link-item>个人站<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class=footer__link-item>3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>© 2026 杨元超</div></div></div></footer></div></body>
+<li class="">变更记录：自动修复流水线方案、自动修复流水线复盘、自动修复机制复盘、端到端自动修复验收、报错上报与入库、Bug 帖子自动发布</li>
+<li class="">记忆时间线：自动修复上线过程、自动修复停用与人工轮</li>
+<li class="">技能：自动修复流程、自动修复运维</li>
+<li class="">论坛：Bug 帖子发布与关闭回写记录</li>
+</ul>
+<blockquote>
+<p>TODO [写法：按样章模板写、教读者照搭自己的工作流；叙述标清角色（人 / 调度智能体 / 代码智能体）。]</p>
+</blockquote>
+<blockquote>
+<p>TODO [本章电子资料：章末要列出该电子资料仓库（GitHub 仓库）应放哪些内容（代码 / 规则 / 技能 / 配置 / 示例）。]</p>
+</blockquote></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label=文件选项卡><a class="pagination-nav__link pagination-nav__link--prev" href=/VibeCodingBook/docs/ch12><div class=pagination-nav__sublabel>上一页</div><div class=pagination-nav__label>第12章  从多人联网游戏中提出网络框架</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/VibeCodingBook/docs/ch14><div class=pagination-nav__sublabel>下一页</div><div class=pagination-nav__label>第14章  构建自动写博文工作流</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#本章导读 class="table-of-contents__link toc-highlight">本章导读</a><li><a href=#学习目标 class="table-of-contents__link toc-highlight">学习目标</a><li><a href=#技能目标 class="table-of-contents__link toc-highlight">技能目标</a><li><a href=#131--案例背景与整体流程 class="table-of-contents__link toc-highlight">13.1  案例背景与整体流程</a><ul><li><a href=#1311--背景与动机 class="table-of-contents__link toc-highlight">13.1.1  背景与动机</a><li><a href=#1312--效果与功能 class="table-of-contents__link toc-highlight">13.1.2  效果与功能</a><li><a href=#1313--哪些功能在电子资料中可查 class="table-of-contents__link toc-highlight">13.1.3  哪些功能在电子资料中可查</a><li><a href=#1314--哪些功能接下来展示为什么选它们 class="table-of-contents__link toc-highlight">13.1.4  哪些功能接下来展示，为什么选它们</a></ul><li><a href=#132--线上报错的采集与上下文落库 class="table-of-contents__link toc-highlight">13.2  线上报错的采集与上下文落库</a><ul><li><a href=#1321--背景与动机 class="table-of-contents__link toc-highlight">13.2.1  背景与动机</a><li><a href=#1322--完整实战对话 class="table-of-contents__link toc-highlight">13.2.2  完整实战对话</a><li><a href=#1323--小结 class="table-of-contents__link toc-highlight">13.2.3  小结</a><li><a href=#1324--成果展示 class="table-of-contents__link toc-highlight">13.2.4  成果展示</a><li><a href=#1325--总结 class="table-of-contents__link toc-highlight">13.2.5  总结</a></ul><li><a href=#133--报错自动发布为-bug-帖子 class="table-of-contents__link toc-highlight">13.3  报错自动发布为 Bug 帖子</a><ul><li><a href=#1331--背景与动机 class="table-of-contents__link toc-highlight">13.3.1  背景与动机</a><li><a href=#1332--完整实战对话 class="table-of-contents__link toc-highlight">13.3.2  完整实战对话</a><li><a href=#1333--小结 class="table-of-contents__link toc-highlight">13.3.3  小结</a><li><a href=#1334--成果展示 class="table-of-contents__link toc-highlight">13.3.4  成果展示</a><li><a href=#1335--总结 class="table-of-contents__link toc-highlight">13.3.5  总结</a></ul><li><a href=#134--调用自动修复工作流完成修复 class="table-of-contents__link toc-highlight">13.4  调用自动修复工作流完成修复</a><ul><li><a href=#1341--背景与动机 class="table-of-contents__link toc-highlight">13.4.1  背景与动机</a><li><a href=#1342--完整实战对话 class="table-of-contents__link toc-highlight">13.4.2  完整实战对话</a><li><a href=#1343--小结 class="table-of-contents__link toc-highlight">13.4.3  小结</a><li><a href=#1344--成果展示 class="table-of-contents__link toc-highlight">13.4.4  成果展示</a><li><a href=#1345--总结 class="table-of-contents__link toc-highlight">13.4.5  总结</a></ul><li><a href=#135--工作流的稳定运行与边界 class="table-of-contents__link toc-highlight">13.5  工作流的稳定运行与边界</a><ul><li><a href=#1351--背景与动机 class="table-of-contents__link toc-highlight">13.5.1  背景与动机</a><li><a href=#1352--完整实战对话 class="table-of-contents__link toc-highlight">13.5.2  完整实战对话</a><li><a href=#1353--小结 class="table-of-contents__link toc-highlight">13.5.3  小结</a><li><a href=#1354--成果展示 class="table-of-contents__link toc-highlight">13.5.4  成果展示</a><li><a href=#1355--总结 class="table-of-contents__link toc-highlight">13.5.5  总结</a></ul><li><a href=#136--本章小结 class="table-of-contents__link toc-highlight">13.6  本章小结</a><li><a href=#本章-todo-与待补清单 class="table-of-contents__link toc-highlight">本章 TODO 与待补清单</a></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>本书</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/VibeCodingBook/docs/>开始阅读</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>作者</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://yangyuanchao.cn/ target=_blank rel="noopener noreferrer" class=footer__link-item>个人站<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class=footer__link-item>3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>© 2026 杨元超</div></div></div></footer></div></body>

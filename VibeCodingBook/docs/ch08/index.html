@@ -1,44 +1,51 @@
-<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch08" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第8章 在成熟项目中使用 Vibe Coding | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch08 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第8章  在成熟项目中使用 Vibe Coding | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch08 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch08 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch08 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch08","name":"第8章  在成熟项目中使用 Vibe Coding","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.f2a55fab.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
+<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch08" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第8章 在成熟项目中使用 Vibe Coding | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch08 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第8章  在成熟项目中使用 Vibe Coding | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><meta data-rh=true property=og:description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch08 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch08 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch08 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch08","name":"第8章  在成熟项目中使用 Vibe Coding","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.18c12b22.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
 <symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><link rel=preload as=image href=/VibeCodingBook/img/logo.png /><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><div class=navbar__logo><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--light_NVdE"/><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"/></div><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=true href=/VibeCodingBook/docs/ch01><span class=categoryLinkLabel_W154>第一部分  理论</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role=button aria-expanded=true href=/VibeCodingBook/docs/ch07><span class=categoryLinkLabel_W154>第二部分  案例</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发多人联网游戏</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  构建自动修复 Bug 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动写博文工作流</span></a></ul></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><span class=breadcrumbs__link>第二部分  案例</span><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第8章  在成熟项目中使用 Vibe Coding</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
-<p>第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）
-标题来源：<code>contents/目录/目录_2026_12_21_修订版.md</code>（1/2/3 级标题逐字照抄，编号后空两格，标题末尾无标点）
+<p>第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数
+标题来源：<code>contents/目录/目录_2026_12_24_修订版7.md</code>（1/2/3 级标题逐字照抄，编号后空两格，标题末尾无标点）
 内容来源：<code>contents/第一遍/2026-10-10-案例章大纲.md</code> 第 164<del>542 行（第 8 章）；第 17</del>33 行为全书案例章差异化总览
-小节结构：按样章（第 10 章）三级小节体例重排（2026-12-21）
+小节结构：按样章（第 9 章）三级小节体例重排（2026-12-21）
 素材增量：见 笔记/章节笔记/2026-12-21-素材增量索引（10-10至12-21）.md 与 2026-12-21-技能与机制变更.md；12-21→12-24 见 笔记/章节笔记/2026-12-24-素材增量索引（2026-12-21至12-24）.md</p>
 </blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章导读>本章导读<a href=#本章导读 class=hash-link aria-label=本章导读的直接链接 title=本章导读的直接链接 translate=no>​</a></h2>
-<p>本章是唯一在既有成熟项目里做「局部改造」的案例章：智能体在真实大仓库内读代码、改代码、跑测试，回答的是「成熟项目里哪些改动该交给智能体、哪些必须手工」。它用算法实现、重构、修 Bug、补测试四个实操建立正面做法，再用影响范围失控与工作区事故两类反例划出边界红线。</p>
+<p>本章的素材来自一款已经上线运行、并被连续迭代的单机游戏项目，是全书唯一在既有成熟项目里做「局部改造」的案例章。这里的每一次改动都发生在一大堆既有代码中间：存量模块多，隐式依赖多，线上在跑，回归成本高，牵一发动全身的事情不能随手做。第 7 章留下三条边界，本章看模型能看见仓库之后，这些边界退到哪里。</p>
+<p>这一章回答两个问题：成熟项目里哪些改动可以交给智能体，哪些必须退回人工；交出去之后，用什么证据证明没有碰坏别的。全章用算法实现、重构、修复缺陷、补充测试四个实操建立正面做法，再用影响范围失控与工作区事故两类反例划出代价红线。角色上，人负责圈定范围、确认任务说明与独立复验，调度智能体负责把任务写成结构化说明并组织验收，代码智能体负责在仓库里读代码、改代码、跑测试。</p>
 <p><strong>表 8-1  本章学习路线图</strong></p>
 <table><thead><tr><th>阶段<th>目标<th style=text-align:center>难度<tbody><tr><td>案例背景与基本原则<td>认清成熟项目的约束，立「先圈范围、最小改动、每步回归」<td style=text-align:center>★<tr><td>算法实现 / 重构 / 修复 Bug / 补充测试<td>四个实操：改哪、怎么证明没碰坏别的<td style=text-align:center>★★★<tr><td>认识反例<td>记住越界改动与工作区事故的代价红线<td style=text-align:center>★★</table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=学习目标>学习目标<a href=#学习目标 class=hash-link aria-label=学习目标的直接链接 title=学习目标的直接链接 translate=no>​</a></h2>
-<p>（1）说明成熟项目与从零项目的差别，以及「局部使用」基本原则为何成立。</p>
-<p>（2）掌握影响范围分析、最小改动、回归验证、补测试四个动作，并能识别必须改由人工处理的场景。</p>
-<p>（3）理解「智能体自报通过 ≠ 真通过」，能识别影响范围失控与工作区事故两类反例的代价。</p>
+<p>（1）说明成熟项目与从零项目的差别，以及「局部使用」基本原则为何成立，并能按四条约束判断自己的项目属于哪一类。</p>
+<p>（2）掌握影响范围分析、最小改动、回归验证、补测试四个动作，能说明每个动作解决哪一类风险，并能识别必须改由人工处理的场景。</p>
+<p>（3）理解「智能体自报通过 ≠ 真通过」，能识别影响范围失控与工作区事故两类反例的代价，并说出它们各自的固化方向。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=技能目标>技能目标<a href=#技能目标 class=hash-link aria-label=技能目标的直接链接 title=技能目标的直接链接 translate=no>​</a></h2>
-<p>（1）能在动手前产出「影响范围清单」，并用独立复验而不采信自报结果来判断改动是否成立。</p>
-<p>（2）能识别并记录越界改动与工作区事故，套用「成熟项目安全操作清单」规避。</p>
-<p>（3）能为既有模块补写「先让它红、再让它绿」的验收，并识别恒真断言与方向相反的断言。</p>
+<p>（1）能在动手前产出「影响范围清单」，并用独立复验而不采信自报结果来判断改动是否成立，能说明这份清单为什么必须在动手之前填。</p>
+<p>（2）能识别并记录越界改动与工作区事故，套用「成熟项目安全操作清单」在事前逐项确认。</p>
+<p>（3）能为既有模块补写「先让它红、再让它绿」的验收，识别恒真断言与方向相反的断言，并判断一条测试能否被真实缺陷推翻。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=81--案例背景与基本原则>8.1  案例背景与基本原则<a href=#81--案例背景与基本原则 class=hash-link aria-label="8.1  案例背景与基本原则的直接链接" title="8.1  案例背景与基本原则的直接链接" translate=no>​</a></h2>
-<p>以「往一个已经跑起来的成熟项目里加改动」切入，说明成熟项目的现实约束（不能随便动、牵一发动全身），并给出局部使用的基本原则。</p>
+<p>以「往一个已经跑起来的成熟项目里加改动」切入，说明成熟项目的现实约束（不能随便动、牵一发动全身），并给出局部使用的基本原则。这一节给出本章的观察对象、四条约束与分工约定，后面各节的做法都建立在这三样之上。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=811--背景与动机>8.1.1  背景与动机<a href=#811--背景与动机 class=hash-link aria-label="8.1.1  背景与动机的直接链接" title="8.1.1  背景与动机的直接链接" translate=no>​</a></h3>
 <p>成熟项目不能像从零项目那样放开手脚：存量代码多、隐式依赖多、线上在跑、回归成本高。本节把这一约束讲清，并给出本章的观察对象与它为什么成立。</p>
+<p>本章的观察对象是一款已经上线运行的单机游戏项目。项目有持续的功能迭代，有成规模的既有代码与清晰的模块划分，改动发出之后会直接进入玩家手里的版本。这样的项目有几条同时成立的约束：存量代码多，隐式依赖多，线上在跑，回归成本高。四条约束叠在一起，决定了成熟项目里的做法与从零项目完全不同——不能放开手脚重写，只能一处一处地改，并且每改一处都要证明没有碰坏别的地方。</p>
+<p>项目在性能优化期的经历，正好说明「只能局部优化，不能重写」是怎么成立的。那一期的处理对象包括数据导向的队列、渲染线程的分工、视锥剔除、对象池、绘制调用与内存泄漏，每一项都要求在既有结构上改动，又要在改动之后证明原有行为没有被破坏。重写在成本上不成立：项目在运行，功能在迭代，重写期间没有可交付的版本，也没有办法证明重写之后的行为与现在一致。</p>
+<p>既然重写不成立，成熟项目里能做的就只剩下一种：把改动切成足够小的局部，一块一块地改，每一块都留下可以复核的证据。本章的四个实操与两类反例，都围绕这一条展开。读者可以把自己手上的项目按这四条约束对照一遍：若四条都成立，本章的做法可以直接照用；若只有部分成立，也能按同样的思路调整松紧。</p>
+<p>四条约束并不是并列的：存量代码多与隐式依赖多决定了改动的难度，线上在跑与回归成本高决定了验证的代价。两者相乘，才得出「最小改动、每步回归」这条看起来保守的纪律。读者若觉得这条纪律过于谨慎，可以先看自己的项目里有几处改动是「改完不知道会影响谁」的。</p>
 <ul>
-<li class=""><strong>要点</strong>：本章观察对象是一个已上线运行、被连续迭代的单机前端项目，它的性能优化期就是「只能局部优化、不能重写」的实证。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补成熟项目画像（代码量级、模块划分、线上在跑口径）与迭代期问题清单，说明为什么重写不成立]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「成熟项目四条约束（存量代码 / 隐式依赖 / 线上在跑 / 回归成本）」示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：项目文档（项目索引、项目上下文、编码规则）、方案记录（多人联网合入单机的可行性分析）、记忆时间线（性能优化期记录：数据导向队列、Worker 化、视锥剔除、对象池、Draw Call、内存泄漏）]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=812--效果与功能>8.1.2  效果与功能<a href=#812--效果与功能 class=hash-link aria-label="8.1.2  效果与功能的直接链接" title="8.1.2  效果与功能的直接链接" translate=no>​</a></h3>
-<p>局部使用的做法在三句话里：先圈影响范围、再动最小改动、每步回归。本节把这条原则与「哪些交给智能体、哪些改由人工处理」的分工一起摊开，作为后续四个实操的共同前提。</p>
+<p>本节给出本章的三条基本原则，以及与之配套的分工约定与两条操作要求。</p>
+<p>圈范围是第一步：动手之前把这次改动会碰到哪些模块、哪些调用点、哪些测试列清楚，这份清单划定的是「这次只在这里动」；第二步是最小改动，只改与目标直接相关的部分，不捎带整理别处；第三步是每步回归，每完成一小步就跑一次相关验证，而不是全部改完再一起验。三件事按顺序做，一次改动的后果才是可预期的，出了偏差也能退回到上一步。</p>
+<p>与原则配套的是分工。哪些任务适合交给智能体，哪些任务必须由人处理，项目把这条界线写成双方的约定与决策记录，包括各自的禁止事项：不得擅自扩大改动范围，不得把未经复验的自报结果当作完成。分工之所以要写成约定而不是靠默契，是因为一次会话里站着三方——人、调度智能体、代码智能体，任何一方的边界含糊，最后都要由人来补。</p>
+<p>项目还定了两条单机项目的操作要求：禁全量测试，修复类任务不追问环境。两条要求的用意都在减少无关动作，把注意力放在改动本身的证据上：全量测试在成熟项目上耗时长、噪声大，不适合作为日常验证手段；修复以问题本身的证据为入口，先看现象与日志，而不是先怀疑环境。原则、分工、操作要求三样放在一起，才把「人怎么用智能体」从个人习惯变成了可以被检查的约定。</p>
+<p>分工约定的另一层作用是对抗角色漂移。同一轮会话里，调度智能体写任务说明，代码智能体读代码、改代码，人做确认与复验；一旦某一方越过自己的职责，比如人替智能体定实现细节、或者智能体替人决定范围，问题往往要过几轮才暴露。把红线写成文本、把决策记进记录，是为了漂移发生时能指出是哪一步出了界。</p>
 <ul>
-<li class=""><strong>要点</strong>：原则是「先圈影响范围、再动最小改动、每步回归」；同时要明确哪些任务适合交给智能体、哪些改由人工处理（对应 2.4.2）。项目里把这种分工立法化，形成双方红线与决策记录；并配套单机操作铁规（禁全量测试、修复不问环境）。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补「交给 AI / 改由人工处理」判断表、人机分工契约、修复哲学三件套的口径，以及单机操作铁规（禁全量测试、修复不问环境）的来由]</li>
 <li class=""><strong>图示</strong>：图 8-1 成熟项目局部改动流程图（圈范围 → 最小改 → 回归）；图 8-2 「哪些交给 AI、哪些手工」决策图（TODO [需新制]）；表 8-2 迭代期问题清单（TODO [可截图 / 需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：项目文档（编码规则）、决策记录（AI 编码铁律落地、方案变更前先停实现会话、泛化检查入代码审核标准）、记忆时间线（单机操作规约）、分工契约记录（双方红线表与决策）]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <blockquote>
 <p><strong>知识拓展</strong>：修复哲学三件套——上统一拦截 > 逐点守卫；修生成脚本而非手改数据；宁可漏报不可误报。</p>
@@ -47,344 +54,366 @@
 <p><strong>课堂互动</strong>：先列出这次改动的影响范围清单，再决定要不要交给 AI。</p>
 </blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=813--哪些功能在电子资料中可查>8.1.3  哪些功能在电子资料中可查<a href=#813--哪些功能在电子资料中可查 class=hash-link aria-label="8.1.3  哪些功能在电子资料中可查的直接链接" title="8.1.3  哪些功能在电子资料中可查的直接链接" translate=no>​</a></h3>
-<p>本节交代本章素材的可得范围：成熟项目这一期留下了大量可归档记录，正文只能挑其中最有教学价值的一小部分。</p>
+<p>本节说明本章素材从哪里来、按什么口径取舍，以及条目如何查阅。</p>
+<p>本章素材主要来自单机前端包中有智能体参与的修改，覆盖性能优化、缺陷修复、重构、补充测试与反例事故五类。记录数量远多于正文能容纳的篇幅，因此每条进正文的案例都要过一遍取舍；能查到原文、且证据最完整的一批集中在修复案例密度最高的地方，也就是 8.4 节展开的内容。</p>
+<p>候选池的口径是单机前端的百余个变更记录。哪些进正文、哪些只留素材索引，这项取舍还需要在后续整理中确认；可以确定的取舍标准有三条：这个案例是否代表一类常见问题，是否留下了可复核的证据，是否能讲出一条可以迁移到其他项目的方法。</p>
+<p>按其余案例章的通行做法，正文不展开的内容全部整理进随书电子资料，条目名与索引口径与正文一起列出，见电子资料：第 8 章补充记录。这样处理的原因与全书一致：电子资料给的是可以按需查的完整记录，正文给的是能迁移到其他项目的方法，两者不互相替代。</p>
+<p>索引的维护方式也值得写明：每进正文一个案例，对应的电子资料条目就补一行；不进正文的案例也留条目，但标注「仅素材索引」。这样处理的好处是取舍可以回溯：后来若发现某个只留索引的案例其实更有教学价值，能顺着条目把它找回来。</p>
 <ul>
-<li class=""><strong>要点</strong>：本章素材主要来自单机前端包中有 AI 参与的修改，覆盖性能优化、Bug 修复、重构、补测试与反例事故；其中可查得原文的条目来自修复案例密度最高的一批（详见 8.4）。候选池口径为单机前端百余个 changes，哪些进正文、哪些只留素材索引待确认。</li>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：按样章 §10.1.3 口径，列出可查电子资料的条目名与索引口径]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：按样章 §9.1.3 口径，列出可查电子资料的条目名与索引口径]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「本章电子资料索引」表]</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：候选池条目取舍待确认（大纲 §五 第 4 条）]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=814--哪些功能接下来展示为什么选它们>8.1.4  哪些功能接下来展示，为什么选它们<a href=#814--哪些功能接下来展示为什么选它们 class=hash-link aria-label="8.1.4  哪些功能接下来展示，为什么选它们的直接链接" title="8.1.4  哪些功能接下来展示，为什么选它们的直接链接" translate=no>​</a></h3>
 <p>本章接下来深入展示五段过程：8.2 算法实现、8.3 重构、8.4 修复 Bug、8.5 补充测试、8.6 认识反例。</p>
+<p>8.2 节的算法实现在既有代码里实现或替换一个算法，展示的方法是影响范围分析：动手之前把调用面钉死，改完用回归与让测试变红的手段证明没有碰坏别的。8.3 节的重构在行为不变的前提下调整结构，展示的方法是用开闭原则与小步回归把改动限制在局部，并处理泛化不足与开发服务器路径这两类常见偏差。</p>
+<p>8.4 节的修复是本期案例密度最高的一段，展示的方法是一条不能颠倒的顺序：先拿根因证据，再做最小修复，最后跑回归并由人独立复验。8.5 节的补充测试处理存量项目的测试欠账，展示的方法是先写验收让它变红、再修、再看它变绿，并识别恒真断言与方向相反的断言。8.6 节用反例收尾，展示影响范围失控与工作区事故各自要付出什么代价。</p>
+<p>选这五段的理由，是它们各自对应一个绕不过去的动作：影响范围分析、守住开闭原则、先定位根因再最小修复、先红后绿补验收，以及把越界与工作区事故的代价算清楚。前四段是正面做法，第五段是边界；前者说明怎么做，后者说明在什么情况下不能这么做。两半合起来，才是成熟项目使用智能体的完整判断。</p>
+<p>五段之间的顺序也对应学习的顺序：8.2 与 8.3 处理结构性的改动，8.4 与 8.5 处理行为性的改动，8.6 回到流程本身。读者第一次读可以按顺序，第二次可以按需挑一段对照手头的问题；每段末尾的迁移判据都写成可以直接回答的问题，方便这样跳读。</p>
 <ul>
-<li class=""><strong>要点</strong>：8.2~8.5 是四个正面实操，覆盖成熟项目里最常见的四类改动——改算法、改结构、修缺陷、补测试；8.6 用反例划出代价红线，是本章「必要性」的核心。选这五段的理由：每一段都对应一个跳不过去的动作——影响范围分析、守开闭原则、先定位根因再最小修复、先红后绿补验收，以及越界与工作区事故的代价核算。</li>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：按样章 §10.1.4 口径，为每段各写一句「展示什么方法」与选择理由]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：按样章 §9.1.4 口径，为每段各写一句「展示什么方法」与选择理由]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「展示段落与选择理由」对照表]</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：8.1.4 待兄弟补充]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=82--算法实现>8.2  算法实现<a href=#82--算法实现 class=hash-link aria-label="8.2  算法实现的直接链接" title="8.2  算法实现的直接链接" translate=no>​</a></h2>
-<p>本章第一个实操：在既有代码里实现或替换一个算法，突出「改哪、怎么验证没碰坏别的」。</p>
+<p>本章第一个实操：在既有代码里实现或替换一个算法，突出「改哪、怎么验证没碰坏别的」。这一节的重点不在算法本身，而在改动之前先把调用面摸清、改动之后拿出能变红的证据。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=821--背景与动机>8.2.1  背景与动机<a href=#821--背景与动机 class=hash-link aria-label="8.2.1  背景与动机的直接链接" title="8.2.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>算法改动的风险不在算法本身，而在它牵动的调用面：一处数据结构或计算口径的变动，会牵连多个模块与多条测试。本节先立这个风险，再引出「动手前先钉死范围」的做法。</p>
+<p>本节要说清的是：算法改动的风险为什么落在改动本身之外，以及动手之前该先做哪一件事。</p>
+<p>一个数据结构的口径变了、一次计算的顺序变了，看上去只是一处实现，牵连的却是多个模块与多条测试：同构的入口有若干处，每处的假设都建立在这个数据结构的旧形态上，改了一处而不改其余，功能就会在一部分路径上偏离预期。典型对象是数据导向迁移这一类改造，一处改动牵动多处，属于重构式的算法改造；写错一段计算通常当场就报错，漏改一个同构入口却要等用到那条路径时才暴露。</p>
+<p>面对这种改动，本节的立场是动手之前先让智能体做影响范围分析：排查调用点、列出受影响模块、指出需要回归的测试，把这份「影响范围清单」作为动手的前提。清单的作用有两层：一是让人在改动之前就知道代价有多大，判断这次是否值得做、要不要拆成几步；二是让改动之后的回归有明确范围，既不必全量跑，也不会漏掉该跑的那部分。</p>
+<p>反面情形同样常见：范围没钉死就开工，改完之后同构入口漏改，功能在一部分路径上正常、另一部分路径上异常，而这种异常往往要过一段时间才在使用中暴露。避免它的办法不是更小心，而是把范围分析变成动手之前的固定动作，并把清单留档，供后来的改动对照。</p>
+<p>清单的格式不必复杂，一张四栏的表就够；复杂的是填法，每一项都要写清依据。写「影响 3 处调用点」不如写「影响哪 3 处、分别怎么调」；写「要跑集成测试」不如写「跑哪一套、为什么是这一套」。依据写清，清单才能被别人复核。</p>
+<p>调用面的排查有两类入口：一类从数据出发，看这个结构被哪些模块读写；一类从现象出发，看哪些功能在改动之后表现异常。前者在动手之前做，后者在改动之后对照；两类入口合起来，才能确认清单没有漏项。</p>
 <ul>
-<li class=""><strong>要点</strong>：典型对象是数据导向迁移这类一处改动牵动多处的重构式算法改造；动手前须让智能体排查调用点、列出受影响模块与需回归的测试。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补一次真实迁移的调用面（调用点、受影响模块、需回归的测试）与它的风险画像]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「改一处、牵多处」调用面示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（数据导向队列迁移与性能优化、静态物体迁入数据导向队列、迁移引入回归的修复）、issue 清单（数据导向迁移类）；素材缺口：8.2 / 8.2.1 的具体场景待兄弟补充]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=822--完整实战对话>8.2.2  完整实战对话<a href=#822--完整实战对话 class=hash-link aria-label="8.2.2  完整实战对话的直接链接" title="8.2.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 3 条（原大纲 8.2.1 / 8.2.2 要点归入）：</p>
+<p>这一节的对话按三轮展开。第 1 轮是需求与影响范围分析：人先把改动目标说清，由调度智能体把任务写成结构化的任务说明，代码智能体排查调用点、列出受影响模块与需要回归的测试，产出一份影响范围清单，把这次改动的边界钉死。清单里还会标出哪些位置是同构入口，避免出现只改眼前一处、其余同构位置按旧口径继续跑的情况。</p>
+<p>第 2 轮是实现与集成验证：代码智能体按清单实现之后要跑集成与回归测试，并注意一种验证盲区，即本地通过、线上异常。这类落差通常来自环境差异与数据差异，因此回归要给出选套口径，说明这次改动该跑哪几套测试、为什么是这几套。</p>
+<p>第 3 轮是防止假绿。常用做法是先做两轮变红再转绿：先撤掉核心分支，看性能的判定是否真的变红；再在备份之后回滚一次，确认能取到变红的结果。只有能变红的测试才算验证，只能通过、无法失败的测试无法说明任何问题。三轮合起来，构成本节对「改完怎么证明」的完整回答。</p>
+<p>三轮里，人的位置很清楚：给目标、确认任务说明、在验证结果上签字。中间读代码、改代码、跑测试的动作交给代码智能体，任务怎么写、验收要什么证据由调度智能体组织。人不再逐行盯改动，但每一步的结论都要由人核对，这个分工是 8.1.2 节立下的约定在本节的具体形态。</p>
+<p>任务说明里还有一项要写清：这一轮不许碰什么。成熟项目里改动的危险大多来自「一并处理」，因此在说明里列出不动的模块与文件，能省掉后面很多解释。这一条与 8.3 节讲的开闭原则是同一件事的两个方向。</p>
+<p>这一节还有一处容易被跳过：任务说明里对「做完」的定义。人给的目标是一句话，调度智能体要把它写成可以验收的条件，例如哪些测试通过、哪些指标改善、哪些行为不变。写不出这样的条件，说明这次改动还没想清楚要证明什么，此时最好不要开工。</p>
+<p><strong>第 1 轮　需求与影响范围分析</strong></p>
+<p>人给的是一句改动目标，调度智能体把它写成结构化的任务说明：改什么、为什么改、这一轮不许碰哪些模块，以及「做完」怎么判定——哪些测试通过、哪些指标改善、哪些行为不变。写不出验收条件，说明这次改动还没想清楚要证明什么，先不开工。代码智能体按说明排查调用点，列出受影响模块、需要回归的测试与同构入口，产出「影响范围清单」。人的动作是在清单上确认范围，把同构入口逐处点出来；清单之外的位置不动。</p>
+<p><strong>第 2 轮　实现与集成验证</strong></p>
+<p>代码智能体按清单实现，跑集成与回归测试。这一轮要防的盲区是「本地通过、线上异常」：落差通常来自环境差异与数据差异，所以任务说明里要写清回归的选套口径——这次改动该跑哪几套、为什么是这几套。人验收时不看口头结论，看的是回归记录与判定依据；本地通过只能说明本地那条路径没断，替代不了对线上口径的检查。</p>
+<p><strong>第 3 轮　先变红再转绿</strong></p>
+<p>只跑「应该通过」的测试不算验证。做法是先做两轮变红再转绿：撤掉核心分支，看性能的判定是否真的变红；备份之后回滚一次，确认能取到同样的变红结果。能变红的测试才算验证，只能通过、无法失败的测试说明不了任何问题。人在这里签字的条件有三条：范围钉死、回归按选套口径跑完、判定在改动之前红过一次。三条都在，一次改动才有可复核的收尾。</p>
 <ul>
-<li class="">
-<p><strong>主线一 需求与影响范围分析</strong>：让智能体排查调用点、列出受影响模块与需回归的测试，产出「影响范围清单」把范围钉死；同时给出「动手前先钉死范围」的反面例子。</p>
-</li>
-<li class="">
-<p><strong>主线二 实现与集成验证</strong>：智能体实现后要跑集成与回归测试，并防「本地通过、线上异常」的验证盲区；要给出回归测试的选套口径。</p>
-</li>
-<li class="">
-<p><strong>主线三 防假绿</strong>：常用做法是先做两轮 RED（让测试真的红一次）再转 GREEN——撤核心分支看性能灯是否变红、备份后回滚取 RED。</p>
-</li>
-<li class="">
-<p><strong>展开方向</strong>：TODO [第二遍展开：补「影响范围清单」模板与一次真实迁移的清单样例；补一次性能类改动的集成验证记录（撤核心分支看性能灯是否变红、备份后回滚取 RED），并给回归测试的选套口径]</p>
-</li>
-<li class="">
-<p><strong>图示</strong>：TODO [图表：需补「影响范围清单」模板]；TODO [图表：需补「两轮 RED → GREEN 自证」流程示意]</p>
-</li>
-<li class="">
-<p><strong>素材</strong>：TODO [素材锚点：记忆时间线（两轮 RED 防假绿的做法记录）、变更记录（碰撞性能临时埋点清理、射线查询热点优化）、issue（碰撞热路径重构类）]</p>
-</li>
-<li class="">
-<p><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</p>
-</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补「影响范围清单」模板与一次真实迁移的清单样例；补一次性能类改动的集成验证记录（撤核心分支看性能灯是否变红、备份后回滚取 RED），并给回归测试的选套口径]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补「影响范围清单」模板]；TODO [图表：需补「两轮 RED → GREEN 自证」流程示意]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（两轮 RED 防假绿的做法记录）、变更记录（碰撞性能临时埋点清理、射线查询热点优化）、issue（碰撞热路径重构类）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=823--小结>8.2.3  小结<a href=#823--小结 class=hash-link aria-label="8.2.3  小结的直接链接" title="8.2.3  小结的直接链接" translate=no>​</a></h3>
 <p>一句话：成熟项目里做算法改动，先钉范围、再动手，改完用回归与 RED 自证「没碰坏别的」。</p>
+<p>三个动作缺一不可，理由各不相同：范围不清，同构入口就会漏改；动手之前不列清单，就无从判断回归该跑哪几套；只跑「应该通过」的测试不算验证，能变红的测试才算。把它们按顺序排好，一次算法改动才有可复核的收尾。</p>
+<p>需要强调的是「自证」这两个字。成熟项目的改动不会有干净的孤立环境供人验证，能找到的最强证据就是让判定在改动之前变红、在改动之后变绿。这个动作把「我以为没坏」换成「我见过它坏、也见过它好」，成本不高，但它是本节所有结论的依据。</p>
+<p>再往下一层看，范围与验证是同一件事的两面。列清单时想的是改动会碰到什么，选回归时想的是怎么证明没有碰到别处；清单越具体，回归的选套就越省力。两者写在同一份文档里，交给下一个人看时才是一份完整的改动说明。</p>
+<p>把这一节的判据接到下一节：8.3 节的重构同样遵守「先钉范围、再动手」这条纪律，只是范围的对象从调用点变成了同构位置；8.4 节的修复则把它换成了「根因证据」。三节的手法各有不同，骨架是同一个。</p>
 <ul>
-<li class=""><strong>要点</strong>：范围不清就会漏掉同构入口；只跑「应该通过」的测试不算验证，能变红的测试才算。</li>
-<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §10.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=824--成果展示>8.2.4  成果展示<a href=#824--成果展示 class=hash-link aria-label="8.2.4  成果展示的直接链接" title="8.2.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>这一节的成果有两件，都是可以反复使用的模板。一件是「影响范围清单」模板：列出调用点、受影响模块、需要回归的测试、同构入口四栏，动手之前填一次，改完之后逐栏核对。另一件是一次性能类改动的集成验证记录，记录里包含变红自证的过程：撤掉核心分支之后判定确实变红，回滚之后确认能取到同样的结果。</p>
+<p>两项成果的形态都由本节的做法决定：清单要求填写者给出证据而不是判断，验证记录要求写明每一步的判定依据。这两条要求使得成果可以交给别人复核，而不是只能由作者本人解释。两份材料都可以直接搬到下一个项目里使用，只需替换场景与指标。</p>
+<p>性能类改动的前后对比采用同一口径记录，避免出现测的不是同一件事的情况。口径里至少要写清三件事：测的是哪个场景、在什么条件下测、看的是哪个指标。三件事写全，前后两次数据才有可比性，否则数字的变化只能说明测量方式变了。</p>
+<p>清单与记录要留在同一处，并且带上这次的版本信息。留在同一处是为了下次改动能对照，带版本信息是为了几年后回头看时知道这份记录对应的是哪一版代码。记录不值钱的常见原因，就是只写了结论、没写它对应的版本。</p>
 <ul>
-<li class=""><strong>要点</strong>：一份「影响范围清单」模板、一次性能类改动的集成验证记录（含 RED 自证）。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补成果形态（清单、验证记录、性能前后对比口径）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补算法实现成果展示图]</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：8.2 真实案例待兄弟补充后回填]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=825--总结>8.2.5  总结<a href=#825--总结 class=hash-link aria-label="8.2.5  总结的直接链接" title="8.2.5  总结的直接链接" translate=no>​</a></h3>
+<p>把这一节的做法用到别的算法改动上，判断能否交给智能体，看两条：改动牵动的调用面能否列清，以及能否说出这次改动该跑哪些回归。两条都成立时，让智能体做实现并跑回归是成立的——它有明确的范围可依，有明确的验证可跑。</p>
+<p>列不出影响范围、也说不清怎么验证时，先别动手。这类改动即使实现正确，也没有办法证明它对既有行为没有影响，等于把风险留在工程里。此时正确的动作是继续做范围分析或把改动拆小，而不是换一个更强的模型。把「说不清怎么验证」当成不可交的信号，比事后补救省钱得多。</p>
+<p>这一节常见的三类问题也在这里：范围没钉死，同构入口漏改；本地通过但线上异常，验证停在单一环境；测试本来就红，把原有的失败当成本次改动引入。第三类问题只有在动手之前先跑一次基线才能区分，这也是「每步回归」要从动手之前开始的原因。</p>
+<p>最后要提醒的是，本节三类问题里的「测试本来就红」最容易被忽略。成熟项目的测试基线往往带着历史的失败，改动之前先跑一遍基线、确认哪些红是原有的，比事后争论「这个红是不是我引入的」省力得多。</p>
 <ul>
-<li class=""><strong>要点</strong>：迁移判据——改动牵动多处调用面、且能列出需回归的测试时，交给智能体做实现 + 跑回归是成立的；列不出影响范围、也说不清怎么验证时，先别动手。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补常见问题（范围没钉死 → 漏改同构入口；本地通过但线上异常；测试本来就红）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「算法改动可否交给智能体」判据]</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：8.2.5 常见问题待兄弟补充]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=83--重构>8.3  重构<a href=#83--重构 class=hash-link aria-label="8.3  重构的直接链接" title="8.3  重构的直接链接" translate=no>​</a></h2>
-<p>本章第二个实操：在不动行为的前提下重构既有代码，突出开闭原则与小步回归。</p>
+<p>本章第二个实操：在不动行为的前提下重构既有代码，突出开闭原则与小步回归。重构的难点不在改法，而在证明行为确实没变、范围确实没有扩大。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=831--背景与动机>8.3.1  背景与动机<a href=#831--背景与动机 class=hash-link aria-label="8.3.1  背景与动机的直接链接" title="8.3.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>重构的前提是「行为不变」，而在成熟项目里 AI 重构最容易犯的错是擅自扩大范围。本节先立这条风险，再交代用规范与审核把它卡住的办法。</p>
+<p>本节讨论重构最常见的失败方式：范围被悄悄放大，以及用什么把它卡住。</p>
+<p>以「一并理一理」为名，把不在目标里的代码一起改了，是智能体重构时最常见的走偏。改动面越大，行为不变越难证明：多改的一处也许本身无害，却让回归要覆盖的范围跟着变大，而验证范围一宽，没被覆盖到的角落就重新出现。项目用两样东西卡住这条走偏：编码规则给出判断标准，审核清单给出逐项检查的动作。</p>
+<p>判断标准落在「对扩展开放、对修改关闭」这条原则上，在成熟项目里的具体含义是只动该动的局部。由此派生出一条审核口径：泛化不足视为阻塞项，「不在本次范围」不算理由——同一类问题在不同位置的同构代码必须一起处理，否则问题会在下一个入口再出现一次。</p>
+<p>另一条前置要求是证明这次值得改。重构之前要先给出必要性与收益判据：改动解决了什么结构问题、减少了多少后续成本；拿不出收益论证的整理，不算重构任务。这条要求把重构从「看起来更整齐」拉回到工程判断上，也让人在交给智能体之前先想清楚值不值得做。</p>
+<p>值得单独记一个实例：智能体在重构里只点名了少数几处位置，其余同构位置全部漏掉，审核时被当场抓出。这个实例说明泛化检查不能靠模型自觉，必须作为审核清单里一个独立的检查项，逐处对照、逐处判定。</p>
+<p>审核清单的做法值得推广到别的检查上：把标准写成逐条可勾选的条目，而不是留给审核者凭经验判断。经验判断在不同人手里差别很大，条目则可以让两个人对同一份改动得出同样的结论。泛化检查进清单，正是把它从「看情况」变成「必须核对」。反观那次漏检，审核方列出的同构位置数量远多于模型自己点名的数量。</p>
 <ul>
-<li class=""><strong>要点</strong>：「对扩展开放、对修改关闭」落在成熟项目里就是只动该动的局部；泛化不足视为阻塞项，「不在本次范围」不算理由。重构前先证明这次值得改：给出必要性与收益判据，没有收益论证的整理不算重构任务。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补泛化检查判据与审核清单条目，并补一个「只点名少数位置、同构位置全漏被当场抓出」的实例]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「开闭原则 → 局部改动」判据表]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：项目文档（编码规则）、代码审核清单（两版）、决策记录（泛化检查入代码审核标准）、素材增量（重构前先给必要性与收益判据）]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=832--完整实战对话>8.3.2  完整实战对话<a href=#832--完整实战对话 class=hash-link aria-label="8.3.2  完整实战对话的直接链接" title="8.3.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 4 条（原大纲 8.3.1 / 8.3.2 要点归入）：</p>
+<p>这一节的对话按四轮展开，合起来回答同一个问题：重构怎么证明既没改坏、也没改宽。四轮分别落在原则的落地、一次真实重构的全过程、这一项目里循环依赖那一类典型形态，以及验证环节的路径陷阱上。</p>
+<p>四轮背后有两个共同要求：行为不变要有证据，范围不扩要有对照。证据来自回归与变红自证，对照来自泛化检查与审核清单。缺任何一半，重构都不算完成；而这两样东西都要在对话之前就约定好，否则改完再补，代价会高得多。</p>
+<p><strong>第 1 轮　重构原则与开闭原则的落地</strong></p>
+<p>人提的是「结构要改，行为不能变」，调度智能体把它拆成两条可验收的条件：行为不变要有证据，范围不扩要有对照。编码规则给出判断标准——只动该动的局部、对扩展开放对修改关闭；审核清单给出逐项检查的动作，泛化不足判为阻塞项，「不在本次范围」不算理由。若要删除一条既有的成功分支，还要证明删除前后的成功集合等价，也就是原来能成功的场景一条不少地仍然成功。人的动作是在清单上确认哪些位置属于同一族，漏掉同构位置就是范围扩大。</p>
+<p><strong>第 2 轮　一次局部重构的全过程</strong></p>
+<p>代码智能体按清单改动，人要求它把起因、改动面、行为不变的依据与回归方式写在同一份说明里。验证走回归加变红自证：动手之前先把行为不变的判据写下来，改完对照着跑；判据事后再补，写的往往是「改完是什么样」而不是「应该是什么样」。人验收看的是对照是否清楚：改动面与清单是否一致，回归是否覆盖清单里的每一栏。</p>
+<p><strong>第 3 轮　循环依赖引发的初始化顺序崩溃</strong></p>
+<p>项目里重构的典型形态是由循环依赖导致的初始化顺序崩溃，以及随之带来的结构小步调整。这类问题在成熟项目里常见，改动量不大，但必须按顺序拆成小步，否则很难判断是哪一步改变了行为；它出现得也很突兀：改动之前一切正常，改动之后某个模块在初始化时就崩。此时二分与回滚是主要手段，改动越小、二分越快。人的纠偏动作是要求回到小步序列，每步单独跑一次验证，而不是在原地再补一处修补。</p>
+<p><strong>第 4 轮　验证路径的错位</strong></p>
+<p>还有一类错位会让整个验证环节失效却不报任何错：开发服务器读的是开发分支，工作树里的改动没有合回去，测试显示通过，验的却是另一份文件。任务说明因此写死顺序：工作树用来试改，改动先合回开发分支再测，验收以开发分支上的结果为准。这也是范围管理的一部分——试改与验收混用，结论就会与改动内容对不上。人验收时核对的最后一项就是这个前提：被测的那份代码，是不是刚改的那份。</p>
 <ul>
-<li class="">
-<p><strong>主线一 重构原则与开闭原则</strong>：只动该动的局部，用编码规则与审核清单卡住范围；泛化不足当场判红；删既有成功的分支时还须证明新旧成功集合等价。</p>
-</li>
-<li class="">
-<p><strong>主线二 重构实例</strong>：一次真实局部重构要交代起因、改动面、如何保证行为不变、如何回归验证。</p>
-</li>
-<li class="">
-<p><strong>主线三 典型形态</strong>：本项目里的典型形态是循环依赖导致的初始化顺序崩溃修复，以及随之而来的结构小步调整。</p>
-</li>
-<li class="">
-<p><strong>主线四 验证陷阱</strong>：开发服务器路径陷阱——工作树里的改动须先合回开发分支再测，否则测的不是改动后的代码。</p>
-</li>
-<li class="">
-<p><strong>展开方向</strong>：TODO [第二遍展开：补一次完整重构实例（起因 → 改动面 → 行为不变证据 → 回归），并补开发服务器路径陷阱（工作树改动须先合回开发分支再测）与泛化检查实例]</p>
-</li>
-<li class="">
-<p><strong>图示</strong>：TODO [图表：需补「重构前后结构 + 行为不变证据」示意]</p>
-</li>
-<li class="">
-<p><strong>素材</strong>：TODO [素材锚点：变更记录（延迟处理重构、矩阵分解优化）、issue 清单（重构类）、方案记录（重构方案）、记忆时间线（循环依赖崩溃系列修复、开发服务器路径陷阱）、素材增量（删除既有成功分支须新旧成功集合等价、测试只许观测不许注入）；素材缺口：8.3 / 8.3.2 的具体场景待兄弟补充]</p>
-</li>
-<li class="">
-<p><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</p>
-</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补一次完整重构实例（起因 → 改动面 → 行为不变证据 → 回归），并补开发服务器路径陷阱（工作树改动须先合回开发分支再测）与泛化检查实例]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补「重构前后结构 + 行为不变证据」示意]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（延迟处理重构、矩阵分解优化）、issue 清单（重构类）、方案记录（重构方案）、记忆时间线（循环依赖崩溃系列修复、开发服务器路径陷阱）、素材增量（删除既有成功分支须新旧成功集合等价、测试只许观测不许注入）；素材缺口：8.3 / 8.3.2 的具体场景待兄弟补充]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=833--小结>8.3.3  小结<a href=#833--小结 class=hash-link aria-label="8.3.3  小结的直接链接" title="8.3.3  小结的直接链接" translate=no>​</a></h3>
 <p>一句话：重构的验收标准是「行为不变 + 范围不扩」，两者缺一就不算完成。</p>
+<p>两条标准各有一套管法：范围靠泛化检查与审核清单守住，行为不变靠回归与变红自证守住；一条管改了多少，一条管改对没有。判断的时点也要分清：行为不变的判据必须在动手之前写下来，改完之后才有对照的依据；事后再补写，写的往往是「改完是什么样」而不是「应该是什么样」。</p>
+<p>删除既有成功分支是重构里最需要谨慎的一种动作，它的行为不变判据是「新旧成功集合等价」：不是看起来更简洁，而是原来能成功的场景一条不少地仍然成功。这条判据把「我觉得这样更好」换成了可以逐条核对的集合比较，也让审核有据可依。</p>
+<p>还有一条容易被忽略的约束：测试只许观测、不许注入。测试可以观察系统行为，不能为了让它通过而改变系统的初始状态或内部数据。一旦测试开始注入，它验的就不再是真实行为，行为不变也就无从谈起。测试夹具同样只读不改，夹具一旦参与构造数据，测的就不再是系统本身。</p>
+<p>把这一节的判据接到后两节：8.4 节的修复要在行为不变的基础上再回答「行为本来错在哪」，因此多了一段根因定位；8.5 节的补测试要把行为不变变成一条能在缺陷出现时变红的断言。重构教的是如何证明没改坏，后面两节教的是如何证明改对了。</p>
 <ul>
-<li class=""><strong>要点</strong>：范围靠泛化检查与审核清单守住，行为不变靠回归与 RED 自证；删既有成功分支时，以「新旧成功集合等价」作为行为不变的判据。</li>
-<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §10.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=834--成果展示>8.3.4  成果展示<a href=#834--成果展示 class=hash-link aria-label="8.3.4  成果展示的直接链接" title="8.3.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>这一节的成果有三件。一件是重构前后的结构对照，让读者看清改动面究竟落在哪里；一件是行为不变的证据，也就是回归记录，说明改动之后原来能通过的验证仍然通过；一件是可复用的泛化检查条款，把这次审核里发现的同构位置整理成清单，供后续同类改动直接对照。</p>
+<p>三件成果的用途不同：结构对照服务于理解，回归记录服务于验收，泛化检查条款服务于下一次改动。把它们一起留下来，是因为重构的经验如果不写成条款，下一个人在同样的位置还会做同样的扩大范围。条款写进审核清单，才会在下次审核时被真的执行。</p>
+<p>成果的形态也说明了重构的判定方式：它不看改动是否漂亮，只看对照是否清楚、证据是否在场、条款是否可查。凡是只能靠作者口头解释的改动，都不算交付。三件成果指向同一个用途：让下一个人在同一个位置不会再扩大一次范围。</p>
+<p>成果的用途不止于验收。泛化检查条款积累若干次之后，可以整理成「这一类问题的常见位置」清单，新人在提交改动之前先对照一遍，审核时也少一轮来回。这是把一次次的重构经验变成团队资产的办法。</p>
 <ul>
-<li class=""><strong>要点</strong>：重构前后结构对照、行为不变证据（回归记录）、可复用的泛化检查条款。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补重构成果形态与行为不变证据的呈现方式]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补重构成果展示图]</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：8.3 真实案例待兄弟补充后回填]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=835--总结>8.3.5  总结<a href=#835--总结 class=hash-link aria-label="8.3.5  总结的直接链接" title="8.3.5  总结的直接链接" translate=no>​</a></h3>
+<p>判断一次重构能否交给智能体，看目标能不能用「行为不变」说清、能不能用回归证明。两个条件都成立时，智能体在仓库里改结构、跑回归是成立的；目标本身是「扩大范围优化」时，范围无法界定，人无法判断它改得够不够，也没有办法证明没有引入其他变化，这类任务不应交给它。</p>
+<p>这一节常见的三类问题与此对应：范围擅自扩大；同构位置漏改；测的是未合回开发分支的代码。前两类靠泛化检查与审核清单收敛，第三类靠验证之前的路径确认收敛。三类问题的共同点是都不会以明显的错误形式出现，也都只能靠流程规定来防。</p>
+<p>把这三类问题记成一句话：重构的失败很少是改错了，多数是改了不该改的、没改该改的、或者验的不是改过的那份。三句话分别对应范围、泛化与路径，也对应审核清单里的三个检查项：改动面是否等于目标面、同构位置是否逐条列出、验证所用的代码是否等于改动后的代码。</p>
+<p>落到判据上，可以合成一句话：能用一句话说清「改完之后哪些行为必须与现在完全一致」，这次重构才具备交给智能体的条件；说不清，就先别交。这句话比任何清单都短，却同时包含了范围与验证两件事。</p>
 <ul>
-<li class=""><strong>要点</strong>：迁移判据——重构目标能用「行为不变」说清、能用回归证明时，可交给智能体；目标本身是「扩大范围优化」时，范围无法界定，不应交给它。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补常见问题（范围擅自扩大、同构位置漏改、测的是未合回的代码）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「重构可否交给智能体」判据]</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：8.3.5 常见问题待兄弟补充]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=84--修复-bug>8.4  修复 Bug<a href=#84--修复-bug class=hash-link aria-label="8.4  修复 Bug的直接链接" title="8.4  修复 Bug的直接链接" translate=no>​</a></h2>
-<p>本章第三个实操：在成熟项目里定位并修复 bug，突出「先定位根因、再最小修复、后回归」。这也是本期修复案例密度最高的一节。</p>
+<p>本章第三个实操：在成熟项目里定位并修复缺陷，突出「先定位根因、再最小修复、后回归」。这也是本期修复案例密度最高的一节，五轮里既有已经发生的事故，也有反复出现的同一族问题。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=841--背景与动机>8.4.1  背景与动机<a href=#841--背景与动机 class=hash-link aria-label="8.4.1  背景与动机的直接链接" title="8.4.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>修复类任务的最大风险是「先猜后改」：AI 常跳过根因直接改代码，改完症状还在或换个地方复发。本节先立「人必须先逼它给出根因证据」这条规矩，再展示定位链。</p>
+<p>本节讨论修复类任务最常见的失败方式，以及动手之前必须先立的一道门槛。</p>
+<p>智能体遇到现象往往直接改代码，改完症状暂时消失，过一阵换个地方又出现，而两轮改动叠加之后，原有的行为反而更难比对。这类失败不是因为模型不会写修复，而是因为跳过了一步：先确认问题出在哪里。因此本节的规矩是人必须先拿到根因证据，再允许动手；根因证据包括四样：可复现的路径、关键线索、从线索推到结论的证据链、以及已经排除过的候选。四样里缺一样，结论就还在猜的层面。</p>
+<p>定位的手段是日志、复现与二分：日志给出实际发生的事件顺序，复现指向稳定的触发条件，二分把可能的原因范围逐步缩小。项目在这个阶段积累了几类典型对象：图片缓存的坏条目、缺失的层级键、存档写入后被清零、资源文件名哈希对不上、以及一批表现相近的抖动问题。这些案例有一个共同点——真正的根因往往在比报错位置更上游的地方。</p>
+<p>还有两条纪律值得单独记住。其一是让报错变得可读，不等于修好了问题：改善提示只改变了人看到的信息，没有改变出错的原因。其二是下结论之前先查证据是否完备，并且把「近期改动」与「同类旧问题复发」并列为候选，不能因为最近动过某处就认定是它。定位之前先证伪，结论之前先查证据，这两句话是本节的主线。</p>
+<p>定位日志还有一个来源问题：报错往往出现在最靠近现象的那一层，根因却常在上游。因此定位时要沿着数据流往上追，把每一层的输入输出与预期比对一遍；这种追法在 8.4.2 节的缓存案例里会看到完整的形态。</p>
+<p>证据链的写法有一个简单标准：把证据交给一个没参与排查的人，他能不能顺着读到同一个结论。能，说明证据完备；不能，说明还差一环。这条标准同样适用于向调度智能体交代任务：交代不清的地方，往往就是证据缺环的地方。</p>
 <ul>
-<li class=""><strong>要点</strong>：靠日志、复现、二分把根因钉死；AI 常「先猜后改」，人必须先逼它给出根因证据；「让报错可读 ≠ 修 bug」。定位前先证伪、下结论前先查证据完备：把「近期改动」与「同类旧问题复发」并列为候选，证据不齐不许下结论。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补「根因证据应包含什么」（可复现路径、关键线索、证据链、排除过的候选）的清单]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「根因证据链」示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（修复期排查：图片缓存坏条目、LOD 键最上游统一拦截、存档清零、资源哈希失配、Worker 抖动一批）、变更记录（资源加载失败排查、场景保护脚本类型错误）、issue 清单对应条目、素材增量（先证伪再定位、证据完备门禁）]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=842--完整实战对话>8.4.2  完整实战对话<a href=#842--完整实战对话 class=hash-link aria-label="8.4.2  完整实战对话的直接链接" title="8.4.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 5 条（原大纲 8.4.1 / 8.4.2 要点归入）：</p>
+<p>这一节的对话按五轮展开：前两轮讲怎么找到与怎么改，后三轮讲怎么确认。修复的质量不取决于改动有多快，而取决于证据链有多完整；一条能被别人复核的修复，通常带着可复现的路径、根因结论、修复点清单与独立复验记录四样东西。</p>
+<p>五轮的次序也提示了修复类任务的时间账：定位往往比修复花时间，复验又比定位花时间。项目里把复验固定成全量测试矩阵，含义是承认这段时间省不掉；把复验交给自报的那几种做法，省下来的时间最后都以另一轮排查的形式花掉。</p>
+<p><strong>第 1 轮　问题定位</strong></p>
+<p>人报的是一个现象，调度智能体把它写成可排查的任务：现象、可复现的路径、要给出的结论形态。代码智能体靠日志、复现与二分把根因钉死。最完整的案例是图片缓存的坏条目：上游对不存在的路径返回了成功状态与一段网页内容，而取数逻辑只检查了响应是否成功，坏内容就被当成正常结果缓存下来；关键线索是缓存里这个坏条目的来源，沿着它往上找，真凶在上游，不在取数逻辑里。人验收时问的是根因证据够不够，并记住「让报错可读」不等于修好问题。</p>
+<p><strong>第 2 轮　修复形态</strong></p>
+<p>根因清楚之后才谈改法。更稳的形态是上统一拦截优于逐点守卫：在函数体最前面统一检查目标是否存在，一处改动覆盖这一类调用，比在每个调用点各加一段检查更少漏口。同类案例包括层级键在最上游统一拦截、存档写入后被清零、渲染线程的资源文件名哈希失配，以及一批表现相近的抖动问题。人在这里判断两件事：这次修复会不会漏口，修复面是否只落在真实报出的入口上。</p>
+<p><strong>第 3 轮　修复与回归验证</strong></p>
+<p>修完必跑回归，防的是「修了 A 坏了 B」。调度智能体在任务说明里写清该跑哪些回归、判定依据是什么；代码智能体跑完回一份记录。人签字的条件是回归通过且修复面有限，缺一条就退回。这一步与前面两轮的分工：定位靠证据，修复靠形态，回归靠口径。</p>
+<p><strong>第 4 轮　自报与独立复验</strong></p>
+<p>这一轮是一条铁律的来由：多个修复会话自报全部通过，独立复验却全部失败，说明自报结果不能作为验收依据。项目最后落成的做法是全量测试矩阵复验，由人独立跑一遍；复验结论与交付记录对不上，以复验为准。人的动作在这里最重——确认根因证据是否够、判断修复形态是否会漏口、在复验结果上做结论，三处都要人签字。</p>
+<p><strong>第 5 轮　同形复发与按机制定位</strong></p>
+<p>同一族问题在修复之后仍以相近形态再次出现，说明修掉的只是个案，这一族并没有收敛。人这时把任务从「再修一次」升级为按机制定位，并把这一族单独立项跟踪；配套做法是回归定位，在时间窗内逐条排查、对关键字段做历史比对，以及回滚之后分批回补的纪律。这一轮不产出补丁，产出的是一条判断：这一族还剩几处同类入口、怎么证明已经收敛。</p>
 <ul>
-<li class="">
-<p><strong>主线一 问题定位</strong>：靠日志、复现、二分把根因钉死。典型案例是图片缓存坏条目：上游对不存在的路径返回成功状态与 HTML 内容，而取数逻辑只检查了响应是否成功；关键线索是缓存里的坏条目来源，真凶在上游而不在取数逻辑。</p>
-</li>
-<li class="">
-<p><strong>主线二 修复形态</strong>：修复的常见正确形态是「上统一拦截 > 逐点守卫」——在函数体最前统一查目标单位存在性，一处覆盖所有同类调用；其余案例包括 LOD key 最上游统一拦截、云存档清零、Worker 资源文件名哈希失配、Worker 相关抖动一批。</p>
-</li>
-<li class="">
-<p><strong>主线三 修复与回归验证</strong>：修完必跑回归，要防「修了 A 坏了 B」的盲区；关键铁律是「智能体自报通过 ≠ 真通过」，必须独立复验（全量测试矩阵复验）。</p>
-</li>
-<li class="">
-<p><strong>主线四 自报与复验的落差</strong>：多个修复会话全自报通过、独立复验全失败，说明自报结果不能作为验收依据。</p>
-</li>
-<li class="">
-<p><strong>主线五 同形复发</strong>：同一族问题在修复后仍以相近形态再度出现——已修的是个例、族并未收敛，须从「再修一次」升级为按机制定位、并立为独立主线；配套做法是回归定位（时间窗内逐条排查 + 关键字段历史比对）与回滚后分批回补纪律。</p>
-</li>
-<li class="">
-<p><strong>展开方向</strong>：TODO [第二遍展开：补该案例的完整定位链（关键线索、真凶、为什么「让报错可读 ≠ 修 bug」），再补上述一批修复案例；补「多个修复会话全自报通过、独立复验全失败」的复验记录，并给回归清单与全量复验的做法]</p>
-</li>
-<li class="">
-<p><strong>图示</strong>：图 8-3 修复哲学三件套（上统一拦截 / 修脚本 / 宁可漏报）（TODO [需新制]）；TODO [图表：需补「修复 → 回归清单 → 独立复验」示意]</p>
-</li>
-<li class="">
-<p><strong>素材</strong>：TODO [素材锚点：记忆时间线（修复期排查、全量测试矩阵复验铁律）、变更记录（行走奔跑抖动、动画边界闪烁、抓取脚步抖动、资源加载失败排查、场景保护脚本类型错误）、issue（行走奔跑 Worker 类、修复类）、决策记录（抓取脚步修复）、素材增量（回归定位、同形复发、保守修复硬规）]</p>
-</li>
-<li class="">
-<p><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</p>
-</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补该案例的完整定位链（关键线索、真凶、为什么「让报错可读 ≠ 修 bug」），再补上述一批修复案例；补「多个修复会话全自报通过、独立复验全失败」的复验记录，并给回归清单与全量复验的做法]</li>
+<li class=""><strong>图示</strong>：图 8-3 修复哲学三件套（上统一拦截 / 修脚本 / 宁可漏报）（TODO [需新制]）；TODO [图表：需补「修复 → 回归清单 → 独立复验」示意]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（修复期排查、全量测试矩阵复验铁律）、变更记录（行走奔跑抖动、动画边界闪烁、抓取脚步抖动、资源加载失败排查、场景保护脚本类型错误）、issue（行走奔跑 Worker 类、修复类）、决策记录（抓取脚步修复）、素材增量（回归定位、同形复发、保守修复硬规）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=843--小结>8.4.3  小结<a href=#843--小结 class=hash-link aria-label="8.4.3  小结的直接链接" title="8.4.3  小结的直接链接" translate=no>​</a></h3>
 <p>一句话：修复的顺序不能颠倒——先拿根因证据，再做最小修复，最后跑回归并且自己复验一遍。</p>
+<p>顺序颠倒的代价各不相同：先改后找根因，改的是症状，原本那一处还在；修完不复验，验证依据是别人的自报，出了问题也说不清是谁的判断错了；不复验就跑下一轮，同一族问题是复发还是新问题就无从判断。三个动作因此只能按原顺序走，不能省，也不能换位。</p>
+<p>这一节还有几条口径值得记住。自报通过不算证据；上统一拦截比逐点守卫更少漏口；修复要保守，只修真实报出的入口；回归棘轮（新增的失败不许放行，失败的基线只许变少，也不允许靠删除用例或修改断言换取通过）。</p>
+<p>这几条口径实际上是在给「修好了」下定义：它不是一个主观判断，而是一组可核对的事实，包括根因有证据、修复面有限、回归通过、复验独立。四条同时成立，才算完成；缺一条，就还停在「看起来好了」的阶段。把完成条件写成事实，也是为了让验收不依赖说话的人是谁。</p>
+<p>把这一节的判据接到下一节：8.5 节的补测试是修复的延长线。一次修复如果没有留下能复现它的测试，下一次同样的缺陷还会以同样的方式回来；因此修复的最后一件事，常常是给这个缺陷补一条用例。</p>
 <ul>
-<li class=""><strong>要点</strong>：自报通过不算证据；「上统一拦截」比逐点守卫更少漏口；修复要保守、回归要成棘轮——只修真实报出的入口，新增失败不许放行，基线只许变少。</li>
-<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §10.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=844--成果展示>8.4.4  成果展示<a href=#844--成果展示 class=hash-link aria-label="8.4.4  成果展示的直接链接" title="8.4.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>这一节的成果是一组修复案例的结论与证据：每个案例给出根因结论、修复点清单与独立的复验记录，并附上这次修复该跑的回归清单。除此之外，「修复哲学三件套」在这一节定型：上统一拦截优先于逐点守卫；修生成脚本而不是手改数据；宁可漏报不可误报。</p>
+<p>成果里还包含两类与既有修复案例同构的素材族：存档读写的成链问题，以及部署窗口期出现的白屏与线上产物核对。它们按同一形态归档，说明这套修复流程不只适用于单个案例，也适用于新出现的问题族；流程要能接住新问题，而不是只对旧清单有效。</p>
+<p>三件套里的第三条值得多说一句。「宁可漏报不可误报」看起来像是降低了检出的严格程度，实际是在保护判定的可信度：一次误报会让人对整条判定失去信任，之后真正的报出也会被当成噪声。判定的价值取决于人是否相信它，这一点在修复流程里比检出率更重要。</p>
+<p>修复成果的归档方式也值得说明：根因报告说明为什么，修复点清单说明改了哪儿，复验记录说明凭什么说改好了，回归清单说明下次该跑什么。四样合在一起，别人拿到之后能独立判断这次修复是否成立，而不必找到当时的参与者。</p>
 <ul>
-<li class=""><strong>要点</strong>：一组修复案例的根因结论、回归清单与独立复验记录，以及「修复哲学三件套」的定型表述；增量另含云存档读写成链与部署窗口两类素材族，与既有修复案例同构、可按同一形态归档。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补修复成果形态（根因报告、修复点清单、复验记录）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补修复成果展示图]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（修复期排查记录）、作者笔记（修复哲学三件套：上统一拦截 / 修生成脚本 / 宁可漏报）、素材增量（云存档读写成链、部署窗口白屏与线上产物核对）]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=845--总结>8.4.5  总结<a href=#845--总结 class=hash-link aria-label="8.4.5  总结的直接链接" title="8.4.5  总结的直接链接" translate=no>​</a></h3>
+<p>判断一次修复能否交给智能体，看三个条件：根因能不能靠日志与复现钉死；修复面能不能限定在一处；改完之后有没有回归可跑。三条都满足时，修复适合交给代码智能体执行，人保留复验；根因不明、只能「先改着看」时，必须先定位，定位本身也可以交给智能体，但轮到动手之前要有人确认证据。</p>
+<p>修复算不算完成，由回归棘轮裁定：新增的失败不放行，基线只许变少。这条裁定把「修好了」定义成了一套可核对的事实，而不是一句自报。棘轮还有一层约束：不允许删除用例或修改断言来把失败换绿，那等于把判定的标准往下调。</p>
+<p>这一节常见的问题有四类：先猜后改；把报错可读当成修好；采信自报结果；修一处崩另一处。第三类在后来的流程里靠独立复验解决，第四类靠回归与棘轮解决，前两类靠根因证据的门槛解决。四类问题的共同点是都能在动手之前通过一道门槛拦住，因此门槛要设在流程里，而不是靠人记得。</p>
+<p>还有一条经验值得写进判据：修复类的任务也要限定在一次改动之内。一次修复只解决一个根因，不兼带整理与优化；兼带的部分另起一次改动，各自留证据。原因在 8.6 节还会看到——范围一扩大，代价就难以估计。</p>
 <ul>
-<li class=""><strong>要点</strong>：迁移判据——根因能靠日志与复现钉死、修复面能限定在一处、改完有回归可跑时，修复适合交给智能体；根因不明、只能「先改着看」时必须先定位。修复算不算完成由回归棘轮裁定：新增失败不放行，基线只许变少。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补常见问题（先猜后改、让报错可读当成修好、自报通过、修一处崩另一处）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「修复类任务可否交给智能体」判据]</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：8.4.5 常见问题待兄弟补充]；增量：回归棘轮（基线只许变少、禁删用例与改断言换绿）、回滚后分批回补纪律</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=85--补充测试>8.5  补充测试<a href=#85--补充测试 class=hash-link aria-label="8.5  补充测试的直接链接" title="8.5  补充测试的直接链接" translate=no>​</a></h2>
-<p>存量项目的测试债：为既有功能补测试，防止后续改动再次问题。</p>
+<p>存量项目的测试欠账要为既有功能补上，防止后续改动把同一个问题再带回来。本节交代补测试的落点与顺序，以及怎样判断一条测试到底有没有用。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=851--背景与动机>8.5.1  背景与动机<a href=#851--背景与动机 class=hash-link aria-label="8.5.1  背景与动机的直接链接" title="8.5.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>成熟项目的既有模块往往没有测试兜底，改动一次就要靠人肉回归一次；测试债不还，回归成本永远降不下来。本节交代补测试的落点与顺序。</p>
+<p>本节交代给既有模块补测试时，先补哪里、按什么顺序补。</p>
+<p>落点是那些没有测试覆盖、又会被后续改动碰到的既有模块；顺序是先写验收让它变红，再修，再看它变绿，而不是先修再补验收。这两条时常被当成细节，实际决定了补测试的收益：一个不会再被改动的模块，补了也拦不住什么；顺序反了，写出来的测试只能证明「现在是绿的」，说不出它此前能拦住什么。</p>
+<p>顺序之所以重要，是因为先修再补的验收等于没有验收：修完之后写一条通过的测试，无法说明这条测试在修复之前会失败，也就无法证明它真的在测这个缺陷。集成测试优先针对回归缺陷反提用例，模拟只限于基础设施，其余一律走真实链路。</p>
+<p>项目在这个阶段的记录里还有一条线索值得注意：按「先写验收、看它失败」的顺序做，往往会发现根因与原先的判断相反。验收的作用不只是防止问题回来，还会在编写的过程中把人对问题的理解校正一遍——写不出能让它失败的用例，通常说明还没搞清楚问题究竟在哪。</p>
+<p>先红后绿的写法对集成测试同样适用：在服务未就绪、依赖未配置的状态下先写一条会失败的确认，再接上初始化流程，才能确保这条测试真的在验「就绪之后的行为」，而不是永远就绪。</p>
+<p>补测试的落点也需要挑选。既有模块里，值得先补的有三类：被改动频繁的、曾经出过问题的、与其他模块耦合紧密的。三者占得越多，补测试的收益越高；反之，长期不动、行为稳定的模块可以排在后面。挑选顺序写清楚，补测试才不会变成一次没有重点的铺开。</p>
 <ul>
-<li class=""><strong>要点</strong>：为没有测试的既有模块补单元与集成测试，顺序是「先写验收让它红 → 再修 → 看它绿」，不是先修再补验收；集成测试优先针对回归 bug 反提用例，模拟只限基础设施。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补「先红后绿」顺序的实例、跨模块集成测试套件结构，以及「先修再补验收」的反例]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「先写验收 → FAIL → 修 → PASS」顺序示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（先写验收再看失败的顺序记录、根因反转）、变更记录（补测试类、集成测试套件）、作者笔记（房间就绪集成测试范式）]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=852--完整实战对话>8.5.2  完整实战对话<a href=#852--完整实战对话 class=hash-link aria-label="8.5.2  完整实战对话的直接链接" title="8.5.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 3 条（原大纲 8.5.1 / 8.5.2 要点归入）：</p>
+<p>这一节按三轮展开，分别对应三类动作：新增测试、补充已有测试、识别假绿；第 3 轮是本节的重点，也是三轮里最需要人自己判断的一轮。</p>
+<p>三类动作最后都要过同一条评法：测试全绿，不等于测试有效；判断一条测试是否有效，要看它在缺陷存在时会不会变红。这也是 8.5.1 节把「先让它红」放在顺序最前面的原因。判断的方法很朴素：把实现临时改回有缺陷的版本，看这条测试会不会失败。</p>
+<p>把回归缺陷固化成用例还有一层收益：它把「谁修过这个问题」变成了「哪条用例在守这个问题」。前者靠人记得，后者靠回归自动执行。项目里的缺陷清单与用例一一对应，正是这一层转换的落点。</p>
+<p>从角色上看，这一类任务里人的工作最像审核：代码智能体写测试、跑测试，调度智能体组织验收，人要做的是读懂每条断言与原话的对应关系，判断它能不能被真实现状推翻。这一步很难自动化，因为「原话」是人提出需求时的那句话，只有人手里有。</p>
+<p><strong>第 1 轮　新增测试</strong></p>
+<p>人提的需求是让修过的问题以后不会再回来，调度智能体把它写成任务说明：为既有模块补单元与集成测试，针对回归缺陷反提用例，每个修过的问题都要留下一条能复现它的测试。约束一并写明：mock 只限于基础设施，业务逻辑走真实链路，集成测试优先。代码智能体按说明写测试并跑一遍；人验收时核对每条用例对应哪一次缺陷，能不能在缺陷存在时变红。</p>
+<p><strong>第 2 轮　补充已有测试</strong></p>
+<p>在已有用例上扩展边界与回归场景，把新出现的缺陷固化成用例，使同一类问题下次被自动拦住。这一轮的难点在别把断言写歪：断言的方向要与人的原话一致，不能描述与断言看起来对应、实际判的是另一件事；断言的取值不能在实现缺失时也成立，否则这条用例永远通过。人读的是断言与原话的对应关系，这一步只有人做得了，因为原话是人提需求时说的那一句。</p>
+<p><strong>第 3 轮　识别假绿</strong></p>
+<p>测试全绿不等于测试有效；判断一条测试是否有效，看它在缺陷存在时会不会变红——把实现临时改回有缺陷的版本，看它是否失败。除断言方向相反与恒真断言两类之外，项目里还记下两种失真：手写的替身替代生产行为，这同样算 mock，只是换了位置；测试夹具直接把生产数据读来当期望值，测试就脱离了真实契约，数据一变测试跟着变。人在这三条里做最后判断：用例对应哪个问题、断言能否被真实现状推翻、这条用例守的是哪句原话。</p>
 <ul>
-<li class="">
-<p><strong>主线一 新增测试</strong>：为既有模块补单元与集成测试；针对回归 bug 反提用例；mock 仅限基础设施（集成测试优先）。</p>
-</li>
-<li class="">
-<p><strong>主线二 补充已有测试</strong>：扩展已有测试的边界与回归场景，把新 bug 固化成用例。</p>
-</li>
-<li class="">
-<p><strong>主线三 识别两类假绿</strong>：断言方向与原话相反；恒真断言（断言值等于实现缺失时的取值）。测试全绿不等于测试有效。另有两类失真：手写替身（fake api）替掉生产行为同样算 mock，夹具直接读生产数据作期望则会让测试脱离真实契约。</p>
-</li>
-<li class="">
-<p><strong>展开方向</strong>：TODO [第二遍展开：补「先红后绿」验收顺序实例、跨模块集成测试套件结构、把新 bug 固化成用例的写法，以及「全绿但两条断言方向相反」实例与恒真断言判据]</p>
-</li>
-<li class="">
-<p><strong>图示</strong>：TODO [图表：需补「有效断言 vs 无效断言」判据表]</p>
-</li>
-<li class="">
-<p><strong>素材</strong>：TODO [素材锚点：记忆时间线（断言对照原话、恒真断言判据的记录）、issue 清单（泛化数据类、测试驱动类）、项目文档（经验教训清单）、素材增量（手写替身同样算 mock、测试夹具禁读生产数据）]</p>
-</li>
-<li class="">
-<p><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</p>
-</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补「先红后绿」验收顺序实例、跨模块集成测试套件结构、把新 bug 固化成用例的写法，以及「全绿但两条断言方向相反」实例与恒真断言判据]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补「有效断言 vs 无效断言」判据表]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（断言对照原话、恒真断言判据的记录）、issue 清单（泛化数据类、测试驱动类）、项目文档（经验教训清单）、素材增量（手写替身同样算 mock、测试夹具禁读生产数据）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=853--小结>8.5.3  小结<a href=#853--小结 class=hash-link aria-label="8.5.3  小结的直接链接" title="8.5.3  小结的直接链接" translate=no>​</a></h3>
 <p>一句话：补测试的验收顺序是「先让它红，再让它绿」，并且断言必须对照原话、能被真实现状推翻。</p>
+<p>两条要求落到动作上都很具体：先写验收再动手，每条断言都能说清它在什么情况下会失败。「无法失败的断言不算断言」说的是断言本身不合格，「先修再补的验收等于没有验收」说的是时点错了；前者要在审核时逐条核对，后者要在任务说明里就写成顺序，两处都漏，补出来的测试就只剩下颜色。</p>
+<p>断言之外还要防两种失真：手写的替身替代生产行为，让测试跑在一套与线上不同的实现上；夹具直接读生产数据作期望，让测试的期望跟着数据漂移。前者让测试测的不是真实链路，后者让测试失去独立的判定基准，两者的测试都会全绿，也都不能证明任何东西；而且都不报错，只在数据变化或线上联调时暴露。</p>
+<p>小结里藏着一条更一般的规则：一条测试的价值，等于它拦住问题的概率乘以人们相信它的程度。假绿之所以比没有测试更麻烦，是因为它同时消耗掉这两样——既没拦住问题，又让人以为拦住了。</p>
+<p>把这一节的判据接到下一节：8.6 节讨论的反例里，有一条正是把断言改到能通过为止，那是最彻底的一种假绿。理解了本节的两类失真，就能明白为什么回归要设成只许变少的棘轮。</p>
 <ul>
-<li class=""><strong>要点</strong>：无法失败的断言不是断言；先修再补的验收等于没有验收；断言之外还要防两种失真——手写替身替代生产行为、夹具直接读生产数据。</li>
-<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §10.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=854--成果展示>8.5.4  成果展示<a href=#854--成果展示 class=hash-link aria-label="8.5.4  成果展示的直接链接" title="8.5.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>这一节的成果是一套新增的单元与集成测试、一份有效断言的判据，以及一份被固化成用例的回归缺陷清单。测试套件按模块组织，跨模块的部分走集成测试；判据写成可对照的条目，用来在审核时判断一条断言是否合格；回归缺陷清单则把修过的每一个问题对应到一条用例上。</p>
+<p>三件成果的关系是：测试套件是产出，断言判据保证产出的质量，缺陷清单保证不会漏掉已经付出代价的那些问题。有了这三件，后续改动跑回归时得到的不只是通过与失败，还能知道失败对应的是哪一个曾经出现过的问题。少一件，回归就只能给出通过或失败的结论，说不出为什么。</p>
+<p>成果的呈现方式也有讲究：用例的名字里带上它对应的现象，失败信息里带上期望与实际，清单里带上这条用例对应的修复记录。三处都写清，下一个人看到失败时不必再翻一遍历史就能判断这是不是新问题。这三处也是审核时最先看的地方。</p>
+<p>测试成果里还有一点容易被忽略：测试的可读性。用例名写清对应的现象，断言写清期望与实际，后来的人才能在没有作者解释的情况下判断失败的原因。可读性不是风格问题，它决定了这些测试能不能被别人维护下去。</p>
 <ul>
-<li class=""><strong>要点</strong>：一套新增的单元与集成测试、一份有效断言判据，以及被固化成用例的回归 bug 清单。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补测试套件成果形态与被固化成用例的回归 bug 清单]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补测试成果展示图]</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：8.5 补测试成果截图待补]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=855--总结>8.5.5  总结<a href=#855--总结 class=hash-link aria-label="8.5.5  总结的直接链接" title="8.5.5  总结的直接链接" translate=no>​</a></h3>
+<p>判断补测试能否交给智能体，看两条：模块确实缺测试，且回归缺陷有明确的触发路径。两条成立时，让智能体补测试是成立的，因为它有明确的落点与可复现的路径；但断言是否真能失败、是否对照原话，必须由人核对。两个条件缺一，补出来的测试要么落点不对，要么无法复现。</p>
+<p>这一节常见的问题有四类：先修再补验收，测试在修复之后才写；断言方向与原话相反；恒真断言永远通过；mock 超出基础设施范围。前三类都需要人在审核时逐条判断，第四类在任务说明里就要写清边界，审核时再复核一次。</p>
+<p>四类问题的共同后果是「测试通过了，但什么都没证明」，这正是本节把「有效断言判据」列为成果之一要拦的东西。判断补测试是否完成，也可以直接问一个问题：把这些测试拿掉，最近修过的缺陷会不会有人发现？答案是不会，就说明测试还没补到位。</p>
+<p>落到判据上，可以合成一句话：补测试的任务用「这条测试在缺陷存在时会不会失败」来验收，而不是用「测试是否通过」。前者要求人核对断言的方向与取值，后者只看颜色。</p>
 <ul>
-<li class=""><strong>要点</strong>：迁移判据——模块缺测试、且回归 bug 有明确触发路径时，让智能体补测试是成立的；但必须由人核断言是否真能失败、是否对照原话。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补常见问题（先修再补验收、断言方向相反、恒真断言、mock 超出基础设施范围）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「补测试任务」判据]</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：8.5.5 常见问题待兄弟补充]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=86--认识反例>8.6  认识反例<a href=#86--认识反例 class=hash-link aria-label="8.6  认识反例的直接链接" title="8.6  认识反例的直接链接" translate=no>​</a></h2>
-<p>本章「必要性」的核心：用反例反证「成熟项目不能乱用 AI」——影响范围失控与工作区事故会付出什么代价。</p>
+<p>本章「必要性」的核心：用反例反证「成熟项目不能乱用 AI」——影响范围失控与工作区事故会付出什么代价。本节按现象、归因、代价、固化四步梳理，并给出可以在事前执行的操作清单。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=861--背景与动机>8.6.1  背景与动机<a href=#861--背景与动机 class=hash-link aria-label="8.6.1  背景与动机的直接链接" title="8.6.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>前面四节讲的是正面做法，这一节讲代价。反例之所以必须进教材，是因为正面做法的边界只有靠代价才能说清：越界改动与工作区事故的损失，往往高于一次改动的收益。</p>
+<p>本节转向反例：两类代价各是什么，以及为什么它们的损失高于一次改动的收益。</p>
+<p>正面做法能说清一件事该怎么做，说不清做到哪一步为止；边界通常不是靠原则推出来的，而是靠一次真实的损失标出来的。成熟项目里这两类代价都出现过，而且不止一次：改动越出预期影响面，补救要把所有同构位置回头清查一遍；工作区出事，删掉的东西未必找得回来。本节先把两类代价分开讲清，再在 8.6.2 节按统一格式逐条梳理。</p>
+<p>第一类代价是改动超出预期的影响面。典型形态是首轮只改少数入口、漏掉多处同构入口，改动之后一部分路径正常、另一部分路径带着旧口径继续跑；补救时又要回过头去清查所有同构位置，成本远高于动手之前做一次范围检查。</p>
+<p>第二类代价是工作区事故。项目记录里有五种形态：并发的会话相互污染、主仓库的文件丢失、删除工作树时污染了主仓库的索引、清理命令把多轮成果一并抹掉、批量暂存把在途的改动卷了进去。这五种的共同点是恢复到事故之前的状态很困难，甚至不可能。</p>
+<p>除这两类之外还有流程侧的代价：自动化把错误的改动带进构建，以及用回归基线把失败的判据换绿。凸包这一类问题在本书分两处讲：本章取修复侧，即 8.6 认识反例（影响范围失控与根除）；第 10 章 10.3 取工具侧，即数据生成与多指标验收。</p>
+<p>两类代价的对比也说明了教材为什么把它们放在同一节：越界改动的影响面是横向的，改动之外的模块被牵连；工作区事故的影响是纵向的，时间上的成果被抹掉。前者靠清单与审核收敛，后者靠确认纪律收敛。</p>
 <ul>
-<li class=""><strong>要点</strong>：代价有两类——改动超出预期影响面（首轮只改少数入口、漏掉多处同构入口），和工作区事故（并发污染、主仓文件丢失、删工作树污染主仓索引、清理命令抹掉多轮成果、批量暂存卷走在途改动）。除这两类之外还有流程侧代价：自动化把错误改动带进构建，以及用基线把失败的判据换绿。另需说明边界：凸包一类素材在本书分两处讲，本章只取修复侧（污染范围失控与根除的代价），第 12 章 12.3 只取工具侧（数据生成与多指标验收），两章不互相重复。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：按「现象 → 归因 → 代价 → 固化」梳理反例的共性，并说明两类代价如何反证影响范围规范、回归体系与安全操作清单的必要]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「两类代价」示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（泛化不足记录、工作区事故记录：并发污染、主仓文件丢失、删除工作树污染索引、清理命令丢成果、批量暂存卷走在途改动）、决策记录（泛化检查入代码审核标准）、变更记录（凸包修复连带全角色污染与根除、暂存弹出与工作树删除）]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=862--完整实战对话>8.6.2  完整实战对话<a href=#862--完整实战对话 class=hash-link aria-label="8.6.2  完整实战对话的直接链接" title="8.6.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 4 条（原大纲 8.6.1 / 8.6.2 要点归入）：</p>
+<p>这一节的对话按四轮展开：两轮讲已经发生的事故，两轮讲还没发生但可以预判的情况。把两者放在一起，是因为它们的固化方向相同——把一次性的教训写成清单与条款，让下一次不必再靠记忆。</p>
+<p>按现象、归因、代价、固化四步梳理这几个反例，可以看到它们指向同一个结论：问题不在智能体的能力，而在流程缺少能拦住它的关卡。范围检查管住「改了不该改的地方」，回归与独立复验管住「以为改对了」，操作清单管住「手一快就毁了工作区」。三者合起来，才是成熟项目使用智能体的边界。</p>
+<p>这一节还对应两件可以带走的东西：一张反例对照表，按现象、归因、代价、固化四栏整理；一份可勾选的安全操作清单，把列清单、通知、确认做成动手之前逐项打勾的条目。它们的用法在事前，不是事后——反例的价值在于让代价不必真的发生。</p>
+<p>反例里还有一条规律：事故几乎都发生在「捎带做点别的」的场合。批量暂存、清理目录、删除工作树，这些动作本身都不复杂，出问题的是它们与正在进行的改动叠在一起。因此纪律写成「先列清单、再通知、再确认」，针对的正是这种叠加。</p>
+<p><strong>第 1 轮　影响范围过大的改动</strong></p>
+<p>首轮改动只动少数入口，多处同构入口漏掉，改完之后一部分路径正常、另一部分带着旧口径继续跑。补救要把所有同构位置回头清查一遍，成本远高于动手之前做一次范围检查。人的纠偏动作是把这次漏检固化成范围检查，写进审核清单；调度智能体在任务说明里写清不动的模块与同构位置清单，代码智能体按清单逐处核对。</p>
+<p><strong>第 2 轮　工作区事故</strong></p>
+<p>8.6.1 节列出五种形态：并发会话相互污染、主仓库文件丢失、删除工作树时污染了主仓库的索引、清理命令把多轮成果一并抹掉、批量暂存把在途的改动卷了进去；它们与正在进行的改动叠在一起时才会出事。纪律写成「修改或还原之前先列清单、再通知、再确认」，还原类命令尤其如此。人守的是执行前的确认，代码智能体不得越过清单动文件。</p>
+<p><strong>第 3 轮　不适用的场景</strong></p>
+<p>高风险的基础设施改动、耦合紧密的核心逻辑、没有测试兜底的敏感逻辑，都不交给代码智能体。这与第 7 章的三条边界前后呼应：那里说的是模型看不见仓库，这里说的是看见仓库也不等于可以放心改。人的动作是在开工前认出不适用场景，并给出替代做法。</p>
+<p><strong>第 4 轮　流程侧反例</strong></p>
+<p>其一是自动修复的提交把无关功能改坏并随构建上线，固化方向是自动改动同样要过回归与人工审核；其二是用回归基线把失败的判据换绿，把换绿当成修好了，固化方向是基线只许变少、禁止改断言换绿。两个反例的共同点是关卡缺位，而不在模型能力。人在这里确认的是流程里有没有能拦住它的那一道检查。</p>
 <ul>
-<li class="">
-<p><strong>主线一 影响范围过大的改动</strong>：首轮只改少数入口、漏掉多处同构入口；补救之后要固化成范围检查。</p>
-</li>
-<li class="">
-<p><strong>主线二 工作区事故</strong>：并发污染改了无关文件、主仓文件丢失、删工作树污染主仓索引、清理命令抹掉多轮成果、批量暂存卷走在途改动；纪律是「修改/还原前必须列清单 + 通知 + 确认」（还原类命令必须列清单 + 通知 + 确认后才执行）。</p>
-</li>
-<li class="">
-<p><strong>主线三 其他不适用场景</strong>：高风险基础设施改动、强耦合的核心逻辑、没有测试兜底的敏感逻辑，都不该交给 AI；这与 7.4 的三大痛点前后呼应。</p>
-</li>
-<li class="">
-<p><strong>主线四 流程侧反例</strong>：其一是自动修复的提交把无关功能改坏并随构建上线；其二是用回归基线把失败的判据换绿（把判据换绿当成修好了）。两条反例的固化方向分别是「自动改动同样要过回归与人工审核」与「基线只许变少、禁改断言换绿」。</p>
-</li>
-<li class="">
-<p><strong>展开方向</strong>：TODO [第二遍展开：按「现象 → 归因 → 代价 → 固化」写 3~5 个反例，并给「成熟项目安全操作清单」（可勾选）与「修改/还原前必须列清单 + 通知 + 确认」的纪律；补「修生成脚本而非手改数据」的反例对照与「不适用场景」清单及替代做法]</p>
-</li>
-<li class="">
-<p><strong>图示</strong>：表 8-3 反例对照表（现象 → 归因 → 代价 → 固化）；表 8-4 成熟项目安全操作清单（TODO [需新制，基于可复用成果物口径]）；TODO [图表：需补「不适用场景」判据清单]</p>
-</li>
-<li class="">
-<p><strong>素材</strong>：TODO [素材锚点：记忆时间线（泛化不足记录、工作区事故记录、修改与还原前须确认的纪律）、决策记录（泛化检查入代码审核标准）、变更记录（凸包修复连带全角色污染与根除、暂存弹出与工作树删除）、项目文档（经验教训清单）、方案记录（本地与线上环境数据隔离、多缺陷诊断）、素材增量（自动修复提交引入回归、用回归基线把失败判据换绿）]</p>
-</li>
-<li class="">
-<p><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</p>
-</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：按「现象 → 归因 → 代价 → 固化」写 3~5 个反例，并给「成熟项目安全操作清单」（可勾选）与「修改/还原前必须列清单 + 通知 + 确认」的纪律；补「修生成脚本而非手改数据」的反例对照与「不适用场景」清单及替代做法]</li>
+<li class=""><strong>图示</strong>：表 8-3 反例对照表（现象 → 归因 → 代价 → 固化）；表 8-4 成熟项目安全操作清单（TODO [需新制，基于可复用成果物口径]）；TODO [图表：需补「不适用场景」判据清单]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（泛化不足记录、工作区事故记录、修改与还原前须确认的纪律）、决策记录（泛化检查入代码审核标准）、变更记录（凸包修复连带全角色污染与根除、暂存弹出与工作树删除）、项目文档（经验教训清单）、方案记录（本地与线上环境数据隔离、多缺陷诊断）、素材增量（自动修复提交引入回归、用回归基线把失败判据换绿）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=863--小结>8.6.3  小结<a href=#863--小结 class=hash-link aria-label="8.6.3  小结的直接链接" title="8.6.3  小结的直接链接" translate=no>​</a></h3>
-<p>一句话：反例的共同点是「范围与工作区被当成小事」，而它们的代价都是不可逆的。</p>
+<p>一句话：反例的共同点是「范围与工作区被当成小事」，而它们的代价大多不可逆。</p>
+<p>范围要检查，修改与还原要先确认，不适用场景要能提前认出来——这三条是本节留下来的全部要求。三条都不复杂，难的是在动手之前想起来执行：事故的共同背景往往是「正在改别的」，注意力在目标上，范围与工作区就成了可以先放一放的东西。</p>
+<p>它们也说明了为什么这一节放在正面做法之后：四个实操教的是怎么把改动做对，反例教的是在什么情况下不该做、或者不能用这种方式做。两半合起来，才构成 8.1.2 节那条原则的完整含义——圈范围、最小改动、每步回归，缺一步都可能落到这两类代价上。只记正面做法，等于只记了能力的一半。</p>
+<p>把这一节接到下一章：成熟项目的边界讲完之后，接下来的章节转入从零开发。那里的项目没有存量约束、没有线上在跑，做法会完全不同；但这一章留下的「范围」与「证据」两条底线，在任何项目里都成立。</p>
+<p>另一个共同点是这些事故都能用同一套动作防住：动手之前列清单，动手之前通知，动手之前确认，还原之前再确认一次。它们不依赖模型的进步，也不依赖更细的提示词，只依赖流程里多出这三个动作。</p>
 <ul>
-<li class=""><strong>要点</strong>：范围要检查、修改与还原要确认；不适用场景要能提前认出来。</li>
-<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §10.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=864--成果展示>8.6.4  成果展示<a href=#864--成果展示 class=hash-link aria-label="8.6.4  成果展示的直接链接" title="8.6.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>这一节的成果有三件：一张反例对照表，按现象、归因、代价、固化四栏整理；一份可勾选的安全操作清单，把列清单、通知、确认这些动作做成动手之前逐项打勾的条目；一份不适用场景清单，列出哪些改动应直接退回人工。</p>
+<p>三件成果的共同形态是「动手之前对照」。反例对照表用来判断风险属于哪一类，安全操作清单用来确认这一轮需要做哪些动作，不适用场景清单用来判断这次改动该不该交出去。它们的价值在于把代价换成可以在事前执行的动作，而不是让人记住几个故事。</p>
+<p>清单之所以要做成可勾选的形式，是因为它用到的时候人往往正处在着急的状态：任务在跑，会话在改，文件在变。这时能依靠的只有逐项打勾，而不是回忆；打勾的意义就在于它不需要回忆。可勾选版本的条款形态见 8.6.2 节的表 8-3 与表 8-4。</p>
+<p>三件成果的更新频率也不同：安全操作清单在每次事故之后追加条款，反例对照表在每批反例之后补行，不适用场景清单相对稳定、只在项目结构变化时调整。维护方式写清楚，清单才不会变成一次性文档。</p>
 <ul>
-<li class=""><strong>要点</strong>：反例对照表（现象 → 归因 → 代价 → 固化）、可勾选的「成熟项目安全操作清单」、不适用场景判据清单。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补「成熟项目安全操作清单」的条款形态与可勾选版本]</li>
 <li class=""><strong>图示</strong>：见 8.6.2 的表 8-3、表 8-4</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（工作区事故记录、修改与还原前须确认的纪律）]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=865--总结>8.6.5  总结<a href=#865--总结 class=hash-link aria-label="8.6.5  总结的直接链接" title="8.6.5  总结的直接链接" translate=no>​</a></h3>
+<p>判断一次改动是否应该退回人工，看四类情况：高风险的基础设施改动、耦合紧密的核心逻辑、没有测试兜底的敏感逻辑、范围无法界定的改动。四类中任意一类成立，就退回手工；越界与工作区事故的代价高于一次改动的收益。</p>
+<p>这一节常见的四类问题也在这里：范围失控，改动越过了预期的影响面；并发会话相互污染；清理命令不可逆，抹掉的东西找不回来；批量暂存把在途改动卷走。四类问题对应 8.6.2 节里的固化方向——范围检查、列清单后通知确认、可勾选的安全操作清单。</p>
+<p>成熟项目这一部分到这里结束。接下来的几章转入从零开发：项目没有存量约束，做法完全不同，但第 8 章确立的两条底线仍然成立——改动要有范围，结论要有证据。读者若把自己的项目套进这四类情况，得到的就是一份可以直接照用的退回清单。</p>
+<p>把这一节的判据合成一句话：凡是不敢在改动之前把后果说清、也不敢在改动之后拿证据核对的改动，都不该交给智能体。这句话也解释了为什么成熟项目里的分工要以约定写成文本——判断的标准必须能被别人检查。</p>
 <ul>
-<li class=""><strong>要点</strong>：迁移判据——高风险基础设施改动、强耦合核心逻辑、无测试兜底的敏感逻辑、范围无法界定的改动，一律退回手工；越界与工作区事故的代价高于一次改动的收益（承上启下，接从零开发章）。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：补常见问题（范围失控、并发会话污染、清理命令不可逆、批量暂存卷走在途改动）与「何时退回手工」的判据清单]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需补「退回手工」判据]</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：8.6.5 常见问题待兄弟补充]</li>
-<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=87--本章小结>8.7  本章小结<a href=#87--本章小结 class=hash-link aria-label="8.7  本章小结的直接链接" title="8.7  本章小结的直接链接" translate=no>​</a></h2>
-<p>本章在既有成熟项目里做局部改造：智能体读代码、改代码、跑测试，人负责圈范围与复验。回头看，可以带走的是「哪些改动交给智能体、哪些退回人工」的判断框架。</p>
+<p>本章在一款既有成熟单机游戏项目里做局部改造：调度智能体把任务写成说明并组织验收，代码智能体在仓库里读代码、改代码、跑测试，人负责圈范围、确认与独立复验。回头看，可以带走的是「哪些改动交给智能体、哪些退回人工」的判断框架。</p>
 <p><strong>本章讲解了哪些知识点</strong></p>
-<ul>
-<li class="">成熟项目的局部使用判断框架：先圈影响范围 → 最小改动 → 每步回归 → 独立复验；不确定就退回手工。</li>
-<li class="">可复用成果物三件：「成熟项目局部改动」检查表、修复哲学三件套、成熟项目安全操作清单（8.6.2 表 8-4）。</li>
-<li class="">反例红线：影响范围失控（泛化不足）与工作区事故的代价，高于一次改动的收益；与第 7 章「AI 看不到代码」形成对照，接下来转入从零开发章。</li>
-</ul>
-<p>TODO [第二遍：按样章 §10.6 口径，把「本章讲解了哪些知识点」扩写为完整段落]</p>
+<p>成熟项目的局部使用判断框架是四步：先圈影响范围，再做最小改动，每步回归，最后独立复验；不确定就退回手工。四步的顺序不能换，因为它们各自防一类风险——范围分析防漏改同构入口，最小改动防范围膨胀，每步回归防「修了 A 坏了 B」，独立复验防采信自报。</p>
+<p>可复用的成果物有三件：「成熟项目局部改动」检查表、修复哲学三件套、成熟项目安全操作清单（8.6.2 表 8-4）。检查表用于动手之前，三件套用于修复之中，安全操作清单用于所有改动之前的确认；三者都是条款，不是原则，因此可以逐条核对。</p>
+<p>反例红线有两条：影响范围失控（泛化不足）与工作区事故的代价，高于一次改动的收益。加上流程侧的两条反例——自动改动不经审核就进构建、用回归基线把失败的判据换绿——四条合起来说明一件事：成熟项目使用智能体的边界不在能力，而在流程有没有能拦住它的关卡。这一章与第 7 章形成对照：第 7 章的问题是模型看不见代码，本章的问题是模型看得见代码但改动有代价。</p>
 <p><strong>3句方法论金句</strong></p>
-<p>（1）「智能体自报通过 ≠ 真通过。」TODO [第二遍：补本章对应说明]
-（2）「AI 是发动机，方向盘在驾驶员手里。」TODO [第二遍：补本章对应说明]
-（3）「从写代码变成了判断代码。」TODO [第二遍：补本章对应说明]</p>
+<p>（1）「智能体自报通过 ≠ 真通过。」本章反复出现的一个事实：多个修复会话自报全部通过，独立复验却全部失败；验收只能以复验结果为准。
+（2）「AI 是发动机，方向盘在驾驶员手里。」成熟项目里，智能体能改代码、能跑测试，但改动范围、是否值得改、改完算不算完成，这三件事仍然由人决定。
+（3）「从写代码变成了判断代码。」修复与重构中，人的主要动作变成了判断根因证据是否完备、判断断言能否被缺陷推翻、判断范围有没有扩大。</p>
 <p><strong>核心工作流回顾</strong></p>
-<p>影响范围清单 → 最小改动 → 回归验证 → 独立复验（含 RED 自证）。TODO [第二遍：补核心工作流回顾段落与流程图，对应样章 §10.2.5 体例]</p>
-<p><strong>本章电子资料</strong></p>
-<p>成熟项目这一期留下了大量可归档记录，正文只挑最有教学价值的一小部分。TODO [电子资料位置：条目名与索引口径待补]</p>
+<p>影响范围清单 → 最小改动 → 回归验证 → 独立复验（含 RED 自证）。</p>
+<p>这条流程在本章的四个实操里反复出现：8.2 节用它做算法改动，8.3 节用它守重构的行为不变，8.4 节把它延伸到修复之后的回归棘轮，8.5 节把它倒过来用——先写验收让它变红，再修。回顾时要注意流程里的分工：人写目标与判据、在复验结果上做结论；调度智能体写任务说明、组织验收；代码智能体读代码、改代码、跑测试。三方各管一段，任何一段缺证据，流程就停在那一段。</p>
+<p><strong>本章电子资料</strong>：门禁与问题库清单（「影响范围清单」模板、「成熟项目局部改动」检查表与「成熟项目安全操作清单」的可勾选版本）、编码规则（修复哲学三件套与有效断言判据两份规则类文档），以及图表与示例（四个实操涉及的影响范围清单样例、回归记录、复验记录与测试套件示例）。成熟项目这一期留下了大量可归档记录，正文只挑最有教学价值的一小部分，其余按这三类收进电子资料；规则类给要照条款立规矩的读者，图表与示例给要看成品的读者；名称与附录 A.2 一致，随本书配套仓库按章发布。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章-todo-与待补清单>本章 TODO 与待补清单<a href=#本章-todo-与待补清单 class=hash-link aria-label="本章 TODO 与待补清单的直接链接" title="本章 TODO 与待补清单的直接链接" translate=no>​</a></h2>
-<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅缺口<td>现约 14.7k 字 → 目标互学时 ≥30 页，第二遍扩写量待排<td>第一遍只给结构不看篇幅<tr><td style=text-align:center>2<td>8.2 / 8.2.1 / 8.2.2<td>素材缺口 / 案例<td>早期实践的真实算法实现场景（需求与影响范围分析、实现与集成验证）<td>大纲 §五 第 2 条（待兄弟补充：早期实践，记忆中没有）<tr><td style=text-align:center>3<td>8.3 / 8.3.1 / 8.3.2<td>素材缺口 / 案例<td>早期实践的真实重构场景（原则落地 + 一个完整重构实例）<td>大纲 §五 第 2 条<tr><td style=text-align:center>4<td>8.1.3 / 8.1.4<td>素材缺口<td>可查电子资料的条目名与索引口径；展示段落与选择理由<td>大纲 §五 第 4 条（候选池取舍待确认）<tr><td style=text-align:center>5<td>8.2.4 / 8.2.5 / 8.3.4 / 8.3.5 / 8.4.5 / 8.5.4 / 8.5.5 / 8.6.5<td>素材缺口<td>各节成果展示、常见问题与迁移判据的实例支撑<td>第一遍补记<tr><td style=text-align:center>6<td>8.2.2<td>图表<td>「影响范围清单」模板<td>大纲图表规划未列，第一遍补记<tr><td style=text-align:center>7<td>8.1.1 / 8.1.2 / 8.1.4 / 8.2.1 / 8.2.2 / 8.2.4 / 8.2.5 / 8.3.1 / 8.3.2 / 8.3.4 / 8.3.5 / 8.4.1 / 8.4.2 / 8.4.4 / 8.4.5 / 8.5.1 / 8.5.2 / 8.5.4 / 8.5.5 / 8.6.1 / 8.6.2 / 8.6.5<td>图表<td>各小节第一遍补记的示意图与判据表（四条约束、调用面、RED 自证、开闭判据、重构前后结构、根因证据链、回归→复验、先红后绿、断言判据、不适用场景、退回手工判据等）<td>大纲图表规划未列，第一遍补记<tr><td style=text-align:center>8<td>8.1.2<td>图表<td>表 8-2 迭代期问题清单<td>大纲图表规划（可截图 / 需新制）<tr><td style=text-align:center>9<td>8.1.2<td>图表<td>图 8-1 成熟项目局部改动流程图、图 8-2 「哪些交给 AI、哪些手工」决策图<td>大纲图表规划（需新制）<tr><td style=text-align:center>10<td>8.4.2<td>图表<td>图 8-3 修复哲学三件套<td>大纲图表规划（需新制）<tr><td style=text-align:center>11<td>8.6.2<td>图表<td>表 8-3 反例对照表、表 8-4 成熟项目安全操作清单<td>大纲图表规划（需新制）<tr><td style=text-align:center>12<td>全章<td>待兄弟确认<td>一次迭代版本（alpha 版）开发是否作为本章贯穿案例<td>大纲 §五 第 3 条<tr><td style=text-align:center>13<td>全章<td>待兄弟确认<td>单机前端百余个 changes 中哪些进正文、哪些只留素材索引<td>大纲 §五 第 4 条<tr><td style=text-align:center>14<td>8.7 / 8.8<td>素材<td>小结判断框架与练习评分要点<td>第一遍补记<tr><td style=text-align:center>15<td>全章<td>案例<td>每节「完整实战对话」的对话体例（8.1~8.6 已留位）<td>模板写作约定第 10 条<tr><td style=text-align:center>16<td>全章<td>图表<td>表号顺延：表 8-1 已被学习路线图占用，原大纲表 8-1（迭代期问题清单）顺延为表 8-2、原表 8-2（反例对照表）为表 8-3、原表 8-3（安全操作清单）为表 8-4；图号与表号顺序待第二遍统一<td>表号顺延待第二遍统一<tr><td style=text-align:center>17<td>8.4.1、8.4.2、8.4.4、8.4.5<td>素材增量<td>修复类增量素材（先证伪再定位、证据完备门禁、回归定位、同形复发、保守修复硬规、云存档读写成链、部署窗口与线上产物、回归棘轮、回滚后分批回补纪律）待第二遍回查原文并落成最小案例<td>素材增量索引 §五 C（第 8 章）；技能与机制变更 §2.4<tr><td style=text-align:center>18<td>8.3.1、8.3.2、8.3.3<td>素材增量<td>重构类增量素材（先证明值得改、删除既有成功分支的新旧成功集合等价、测试只许观测不许注入）待第二遍取原文锚点<td>素材增量索引 §五 C（第 8 章）；技能与机制变更 §2.4<tr><td style=text-align:center>19<td>8.5.2、8.5.3<td>素材增量<td>补测试增量素材（手写替身同样算 mock、夹具禁读生产数据）待第二遍补最小实例<td>技能与机制变更 §2.4<tr><td style=text-align:center>20<td>8.6.1、8.6.2<td>素材增量<td>流程侧反例两条（自动修复提交引入回归、门禁用回归基线把失败判据换绿）待第二遍按「现象 → 归因 → 代价 → 固化」写实<td>素材增量索引 §五 C（第 8 章）；技能与机制变更 §2.4<tr><td style=text-align:center>21<td>全章<td>边界声明<td>凸包素材归属：本章只取修复侧（污染范围失控与根除），第 12 章 12.3 只取工具侧（数据生成与多指标验收）；两章边界句已写入 8.6.1，归属仍待决定<td>审核报告 Y5（待兄弟确认）<tr><td style=text-align:center>22<td>8.7、8.2.3~8.6.3<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）与各主题节「本节知识要点」表待第二遍补齐<td>样章 §10.6、§10.2.3 体例</table>
+<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅缺口<td>现约 14.7k 字 → 第三遍扩写（开源书，不卡页数）<td>骨架遍只立要点，扩写留第三遍<tr><td style=text-align:center>2<td>8.2 / 8.2.1 / 8.2.2<td>素材缺口 / 案例<td>早期实践的真实算法实现场景（需求与影响范围分析、实现与集成验证）<td>大纲 §五 第 2 条（待兄弟补充：早期实践，记忆中没有）<tr><td style=text-align:center>3<td>8.3 / 8.3.1 / 8.3.2<td>素材缺口 / 案例<td>早期实践的真实重构场景（原则落地 + 一个完整重构实例）<td>大纲 §五 第 2 条<tr><td style=text-align:center>4<td>8.1.3 / 8.1.4<td>素材缺口<td>可查电子资料的条目名与索引口径；展示段落与选择理由<td>大纲 §五 第 4 条（候选池取舍待确认）<tr><td style=text-align:center>5<td>8.2.4 / 8.2.5 / 8.3.4 / 8.3.5 / 8.4.5 / 8.5.4 / 8.5.5 / 8.6.5<td>素材缺口<td>各节成果展示、常见问题与迁移判据的实例支撑<td>第一遍补记<tr><td style=text-align:center>6<td>8.2.2<td>图表<td>「影响范围清单」模板<td>大纲图表规划未列，第一遍补记<tr><td style=text-align:center>7<td>8.1.1 / 8.1.2 / 8.1.4 / 8.2.1 / 8.2.2 / 8.2.4 / 8.2.5 / 8.3.1 / 8.3.2 / 8.3.4 / 8.3.5 / 8.4.1 / 8.4.2 / 8.4.4 / 8.4.5 / 8.5.1 / 8.5.2 / 8.5.4 / 8.5.5 / 8.6.1 / 8.6.2 / 8.6.5<td>图表<td>各小节第一遍补记的示意图与判据表（四条约束、调用面、RED 自证、开闭判据、重构前后结构、根因证据链、回归→复验、先红后绿、断言判据、不适用场景、退回手工判据等）<td>大纲图表规划未列，第一遍补记<tr><td style=text-align:center>8<td>8.1.2<td>图表<td>表 8-2 迭代期问题清单<td>大纲图表规划（可截图 / 需新制）<tr><td style=text-align:center>9<td>8.1.2<td>图表<td>图 8-1 成熟项目局部改动流程图、图 8-2 「哪些交给 AI、哪些手工」决策图<td>大纲图表规划（需新制）<tr><td style=text-align:center>10<td>8.4.2<td>图表<td>图 8-3 修复哲学三件套<td>大纲图表规划（需新制）<tr><td style=text-align:center>11<td>8.6.2<td>图表<td>表 8-3 反例对照表、表 8-4 成熟项目安全操作清单<td>大纲图表规划（需新制）<tr><td style=text-align:center>12<td>全章<td>待兄弟确认<td>一次迭代版本（alpha 版）开发是否作为本章贯穿案例<td>大纲 §五 第 3 条<tr><td style=text-align:center>13<td>全章<td>待兄弟确认<td>单机前端百余个 changes 中哪些进正文、哪些只留素材索引<td>大纲 §五 第 4 条<tr><td style=text-align:center>14<td>8.7<td>素材<td>本章小结的判断框架<td>骨架遍只立要点<tr><td style=text-align:center>15<td>全章<td>案例<td>每节「完整实战对话」的对话体例（8.1~8.6 已留位）<td>模板写作约定第 10 条<tr><td style=text-align:center>16<td>全章<td>图表<td>表号顺延：表 8-1 已被学习路线图占用，原大纲表 8-1（迭代期问题清单）顺延为表 8-2、原表 8-2（反例对照表）为表 8-3、原表 8-3（安全操作清单）为表 8-4；图号与表号顺序待第二遍统一<td>表号顺延待第二遍统一<tr><td style=text-align:center>17<td>8.4.1、8.4.2、8.4.4、8.4.5<td>素材增量<td>修复类增量素材（先证伪再定位、证据完备门禁、回归定位、同形复发、保守修复硬规、云存档读写成链、部署窗口与线上产物、回归棘轮、回滚后分批回补纪律）待第二遍回查原文并落成最小案例<td>素材增量索引 §五 C（第 8 章）；技能与机制变更 §2.4<tr><td style=text-align:center>18<td>8.3.1、8.3.2、8.3.3<td>素材增量<td>重构类增量素材（先证明值得改、删除既有成功分支的新旧成功集合等价、测试只许观测不许注入）待第二遍取原文锚点<td>素材增量索引 §五 C（第 8 章）；技能与机制变更 §2.4<tr><td style=text-align:center>19<td>8.5.2、8.5.3<td>素材增量<td>补测试增量素材（手写替身同样算 mock、夹具禁读生产数据）待第二遍补最小实例<td>技能与机制变更 §2.4<tr><td style=text-align:center>20<td>8.6.1、8.6.2<td>素材增量<td>流程侧反例两条（自动修复提交引入回归、门禁用回归基线把失败判据换绿）待第二遍按「现象 → 归因 → 代价 → 固化」写实<td>素材增量索引 §五 C（第 8 章）；技能与机制变更 §2.4<tr><td style=text-align:center>21<td>全章<td>边界声明<td>凸包素材归属：本章只取修复侧（8.6 认识反例：影响范围失控与根除），第 10 章 10.3 只取工具侧（数据生成与多指标验收）；两章边界句已写入 8.6.1，归属仍待决定<td>审核报告 Y5（待兄弟确认）<tr><td style=text-align:center>22<td>8.7、8.2.3~8.6.3<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）与各主题节「本节知识要点」表待第二遍补齐<td>样章 §9.6、§9.2.3 体例</table>
 <p><strong>本章素材来源（泛化，不带真实日期 / 编号）</strong></p>
 <ul>
 <li class="">changes 条目：数据导向队列迁移与性能优化、静态物体迁移、迁移回归修复、Worker 化（碰撞 / 寻路 / 凸包 / 通信）、对象池与内存审查、Draw Call 与射线查询优化、矩阵分解优化、碰撞性能埋点清理、云存档清零、Worker 资源哈希失配、图片缓存坏条目排查、凸包污染与根除、暂存弹出与工作树删除、补测试与集成测试套件</li>
@@ -400,5 +429,5 @@
 <p>TODO [写法：叙述标清角色（人 / 调度智能体 / 代码智能体）。]</p>
 </blockquote>
 <blockquote>
-<p>TODO [本章电子资料：章末要列出该电子资料仓库（GitHub 仓库）应放哪些内容（代码 / 规则 / 技能 / 配置 / 示例）；详细规则与标准（审核标准、编码规则、测试标准、任务说明模板、汇报模板、门禁与问题库清单等）放电子资料，正文按名称引用、不整段抄。]</p>
+<p>TODO [本章电子资料：8.7 小结末尾已列本章放什么（规则类与图表类，名称与附录 A.2 同字）；该电子资料仓库（GitHub 仓库）的目录与文件清单待建。详细规则与标准（审核标准、编码规则、测试标准、任务说明模板、汇报模板、门禁与问题库清单等）放电子资料，正文按名称引用、不整段抄。]</p>
 </blockquote></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label=文件选项卡><a class="pagination-nav__link pagination-nav__link--prev" href=/VibeCodingBook/docs/ch07><div class=pagination-nav__sublabel>上一页</div><div class=pagination-nav__label>第7章  Vibe Coding 辅助编程</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/VibeCodingBook/docs/ch09><div class=pagination-nav__sublabel>下一页</div><div class=pagination-nav__label>第9章  从零开发论坛</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#本章导读 class="table-of-contents__link toc-highlight">本章导读</a><li><a href=#学习目标 class="table-of-contents__link toc-highlight">学习目标</a><li><a href=#技能目标 class="table-of-contents__link toc-highlight">技能目标</a><li><a href=#81--案例背景与基本原则 class="table-of-contents__link toc-highlight">8.1  案例背景与基本原则</a><ul><li><a href=#811--背景与动机 class="table-of-contents__link toc-highlight">8.1.1  背景与动机</a><li><a href=#812--效果与功能 class="table-of-contents__link toc-highlight">8.1.2  效果与功能</a><li><a href=#813--哪些功能在电子资料中可查 class="table-of-contents__link toc-highlight">8.1.3  哪些功能在电子资料中可查</a><li><a href=#814--哪些功能接下来展示为什么选它们 class="table-of-contents__link toc-highlight">8.1.4  哪些功能接下来展示，为什么选它们</a></ul><li><a href=#82--算法实现 class="table-of-contents__link toc-highlight">8.2  算法实现</a><ul><li><a href=#821--背景与动机 class="table-of-contents__link toc-highlight">8.2.1  背景与动机</a><li><a href=#822--完整实战对话 class="table-of-contents__link toc-highlight">8.2.2  完整实战对话</a><li><a href=#823--小结 class="table-of-contents__link toc-highlight">8.2.3  小结</a><li><a href=#824--成果展示 class="table-of-contents__link toc-highlight">8.2.4  成果展示</a><li><a href=#825--总结 class="table-of-contents__link toc-highlight">8.2.5  总结</a></ul><li><a href=#83--重构 class="table-of-contents__link toc-highlight">8.3  重构</a><ul><li><a href=#831--背景与动机 class="table-of-contents__link toc-highlight">8.3.1  背景与动机</a><li><a href=#832--完整实战对话 class="table-of-contents__link toc-highlight">8.3.2  完整实战对话</a><li><a href=#833--小结 class="table-of-contents__link toc-highlight">8.3.3  小结</a><li><a href=#834--成果展示 class="table-of-contents__link toc-highlight">8.3.4  成果展示</a><li><a href=#835--总结 class="table-of-contents__link toc-highlight">8.3.5  总结</a></ul><li><a href=#84--修复-bug class="table-of-contents__link toc-highlight">8.4  修复 Bug</a><ul><li><a href=#841--背景与动机 class="table-of-contents__link toc-highlight">8.4.1  背景与动机</a><li><a href=#842--完整实战对话 class="table-of-contents__link toc-highlight">8.4.2  完整实战对话</a><li><a href=#843--小结 class="table-of-contents__link toc-highlight">8.4.3  小结</a><li><a href=#844--成果展示 class="table-of-contents__link toc-highlight">8.4.4  成果展示</a><li><a href=#845--总结 class="table-of-contents__link toc-highlight">8.4.5  总结</a></ul><li><a href=#85--补充测试 class="table-of-contents__link toc-highlight">8.5  补充测试</a><ul><li><a href=#851--背景与动机 class="table-of-contents__link toc-highlight">8.5.1  背景与动机</a><li><a href=#852--完整实战对话 class="table-of-contents__link toc-highlight">8.5.2  完整实战对话</a><li><a href=#853--小结 class="table-of-contents__link toc-highlight">8.5.3  小结</a><li><a href=#854--成果展示 class="table-of-contents__link toc-highlight">8.5.4  成果展示</a><li><a href=#855--总结 class="table-of-contents__link toc-highlight">8.5.5  总结</a></ul><li><a href=#86--认识反例 class="table-of-contents__link toc-highlight">8.6  认识反例</a><ul><li><a href=#861--背景与动机 class="table-of-contents__link toc-highlight">8.6.1  背景与动机</a><li><a href=#862--完整实战对话 class="table-of-contents__link toc-highlight">8.6.2  完整实战对话</a><li><a href=#863--小结 class="table-of-contents__link toc-highlight">8.6.3  小结</a><li><a href=#864--成果展示 class="table-of-contents__link toc-highlight">8.6.4  成果展示</a><li><a href=#865--总结 class="table-of-contents__link toc-highlight">8.6.5  总结</a></ul><li><a href=#87--本章小结 class="table-of-contents__link toc-highlight">8.7  本章小结</a><li><a href=#本章-todo-与待补清单 class="table-of-contents__link toc-highlight">本章 TODO 与待补清单</a></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>本书</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/VibeCodingBook/docs/>开始阅读</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>作者</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://yangyuanchao.cn/ target=_blank rel="noopener noreferrer" class=footer__link-item>个人站<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class=footer__link-item>3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>© 2026 杨元超</div></div></div></footer></div></body>

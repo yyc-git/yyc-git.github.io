@@ -1,81 +1,98 @@
-<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch12" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第12章 从多人联网游戏中提出网络框架 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch12 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第12章  从多人联网游戏中提出网络框架 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch12 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch12 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch12 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch12","name":"第12章  从多人联网游戏中提出网络框架","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.f2a55fab.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
+<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch12" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第12章 从多人联网游戏中提出网络框架 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch12 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第12章  从多人联网游戏中提出网络框架 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><meta data-rh=true property=og:description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch12 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch12 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch12 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch12","name":"第12章  从多人联网游戏中提出网络框架","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.18c12b22.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
 <symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><link rel=preload as=image href=/VibeCodingBook/img/logo.png /><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><div class=navbar__logo><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--light_NVdE"/><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"/></div><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=true href=/VibeCodingBook/docs/ch01><span class=categoryLinkLabel_W154>第一部分  理论</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role=button aria-expanded=true href=/VibeCodingBook/docs/ch07><span class=categoryLinkLabel_W154>第二部分  案例</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发多人联网游戏</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  构建自动修复 Bug 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动写博文工作流</span></a></ul></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><span class=breadcrumbs__link>第二部分  案例</span><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第12章  从多人联网游戏中提出网络框架</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
-<p>第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）
-标题来源：<code>contents/目录/目录_2026_12_24_修订版.md</code>（1/2/3 级标题<strong>逐字照抄</strong>，编号后空两格，标题末尾无标点）
+<p>第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数
+标题来源：<code>contents/目录/目录_2026_12_24_修订版7.md</code>（1/2/3 级标题逐字照抄，编号后空两格，标题末尾无标点）
 内容来源：<code>contents/第一遍/2026-10-10-案例章大纲.md</code> 第 1182<del>1352 行
-结构口径：按样章第 9 章骨架重排——12.1 为需求类四小节，12.2</del>12.4 为主题节五小节，12.5/12.6 为章末两节
+结构口径：按样章第 9 章骨架重排——12.1 为需求类四小节，12.2</del>12.4 为主题节五小节，12.5 为章末小节
 素材增量：见 笔记/章节笔记/2026-12-21-素材增量索引（10-10至12-21）.md 与 2026-12-21-技能与机制变更.md</p>
 </blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章导读>本章导读<a href=#本章导读 class=hash-link aria-label=本章导读的直接链接 title=本章导读的直接链接 translate=no>​</a></h2>
-<p>同一个网络层被写第二遍、第三遍，就是重复造轮子的开始；但框架不能凭空设计，只能从真实项目里长出来。</p>
-<p>本章是全书唯一的「从既有项目中提炼可复用框架」章：先有第 11 章的多人游戏，才把它的公共网络能力抽出来、定契约、删旧接口，走完 Phase 0-5 的提炼与迁移全流程。</p>
-<p>读完本章应能理解：框架级抽象的胜负手不是代码量，而是契约、决策记录与分期迁移。</p>
+<p>第 11 章的多人游戏里，连接管理、消息分发、房间与对局的状态逻辑散落在多个包中，同类需求每出现一次就要在几处同步修改。同一个网络层被写第二遍、第三遍，就是重复造轮子的开始；但框架不能凭空设计，只能从真实项目里长出来。</p>
+<p>本章是全书唯一的「从既有项目中提炼可复用框架」章：先有第 11 章的多人游戏，才把它的公共网络能力抽出来、定契约、删旧接口，走完 Phase 0-5 的提炼与迁移全流程。它回答的问题是：当一组能力已经在项目里被反复实现过几遍，怎样把它抽成接口稳定、别人接得过去的公共层，又怎样在不停下项目的前提下把旧的调用点逐个摘除。</p>
+<p>本章的每一步都写清了三方分工：人负责划边界、做判断、给确认；调度智能体负责把判断写成 Brief、派工与独立复验；代码智能体负责按规格实现并交出可核对的证据。三者边界清楚，是这一章能反复复述同一条判断线的前提。读完本章应能理解，框架级抽象的胜负手不是代码量，而是契约、决策记录与分期迁移这三件事。</p>
 <p><strong>表 12-1  本章学习路线图</strong></p>
 <table><thead><tr><th>阶段<th>目标<th>难度<tbody><tr><td>需求与边界<td>说清游戏里网络层的痛点，划出「提炼什么、不提炼什么」<td>★★<tr><td>设计与契约<td>定框架分层与模块接口规格，先契约后实现<td>★★★<tr><td>实现与迁移<td>逐模块实现、删旧接口、集成与性能验证<td>★★★<tr><td>固化与演进<td>把决策与问题固化为决策记录与技能<td>★★★</table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=学习目标>学习目标<a href=#学习目标 class=hash-link aria-label=学习目标的直接链接 title=学习目标的直接链接 translate=no>​</a></h2>
-<p>（1）能从既有项目中识别重复的网络逻辑，并划出框架提炼的目标与边界。</p>
-<p>（2）理解「先定契约、再写实现」：规格（Specs）+ 架构决策记录（Architecture Decision Record，ADR）先行。</p>
-<p>（3）掌握结构性重构的方法：分阶段迁移（Phase 0-5）、删旧接口前的引用清点、每阶段独立复验。</p>
-<p>（4）能识别智能体在长迁移任务中的失效（参考设计误用、口头答应未落地、清点被截断）并纠偏。</p>
+<p>（1）能从既有项目中识别重复的网络逻辑，说清哪些能力属于公共层（连接、消息、房间语义与请求管线）、哪些属于游戏业务，并据此划出框架提炼的目标与边界。</p>
+<p>（2）理解「先定契约、再写实现」：规格（Specs）与架构决策记录（Architecture Decision Record，ADR）先行，实现与测试都由规格派生，而不是从实现反推规格。</p>
+<p>（3）掌握结构性重构的方法：把一次跨越多个模块的迁移拆成可独立验收的分期（Phase 0-5），在删除旧接口之前完成全量引用清点，并逐期独立复验。</p>
+<p>（4）能识别智能体在长迁移任务中的失效形态（参考设计误用、口头答应未落地、清点被截断）并给出纠偏手段，能说清人、调度智能体与代码智能体在每一阶段各自负责什么。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=技能目标>技能目标<a href=#技能目标 class=hash-link aria-label=技能目标的直接链接 title=技能目标的直接链接 translate=no>​</a></h2>
-<p>（1）能为一个待提炼的公共模块写出目标/边界清单与接口契约。</p>
-<p>（2）能把一次跨模块迁移拆成可独立验收的分期清单，并逐批回归。</p>
-<p>（3）能把提炼过程中的决策沉淀为一条 ADR 与一段可复用的技能（Skill）。</p>
+<p>（1）能为一个待提炼的公共模块写出目标清单与边界清单，并说清这两份清单如何分别决定模块划分与迁移分期。</p>
+<p>（2）能把一次跨模块迁移拆成可独立验收的分期清单，写清每期的验收物、退出门禁与回退方式，并按期逐批回归。</p>
+<p>（3）能把提炼过程中的关键决策沉淀为一条 ADR，把重复出现的做法固化成一段可复用的技能（Skill）。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=121--需求分析>12.1  需求分析<a href=#121--需求分析 class=hash-link aria-label="12.1  需求分析的直接链接" title="12.1  需求分析的直接链接" translate=no>​</a></h2>
-<p>本节从「多人游戏里网络相关代码散落、难以复用」切入，讲提炼框架的需求与边界（对应 6.1.1 需求分析与规格）。</p>
+<p>本节从「多人游戏里网络相关代码散落、难以复用」切入，讲提炼框架的需求与边界（对应 6.1.1 需求分析与规格）。需求分析要回答的不是「框架长什么样」，而是「哪些重复值得收口、收口到哪一层为止」。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1211--背景与动机>12.1.1  背景与动机<a href=#1211--背景与动机 class=hash-link aria-label="12.1.1  背景与动机的直接链接" title="12.1.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>第 11 章的游戏把连接管理、消息分发以及房间与对局的状态逻辑分散写在多个包里，同类需求每出现一次就要在几处同步修改；房间服务与对局服务先后被拉出来做网络层抽象，正是这种重复的代价。同一个网络层被写第二遍、第三遍，就是重复造轮子的开始；而框架不能凭空设计，只能从真实项目里长出来。</p>
+<p>第 11 章的游戏把连接管理、消息分发以及房间与对局的状态逻辑分散写在多个包里。这类逻辑有一个共同点：它们的服务对象是「客户端与服务器怎么说话」，而不是「某一局游戏怎么玩」。一旦写在业务包里，任何一处协议调整都要在几个包里同步修改，同类需求每出现一次就要在几处各改一遍；房间服务与对局服务先后被拉出来做网络层抽象，正是这种重复的代价。两处实现各自演化之后，差异往往已经无法靠比对发现，只剩「行为不一致」这一个症状，而这类症状通常要在联调或线上才暴露，那时改的代价已经翻了几倍。</p>
+<p>重复的损失不止于多写几行代码。每一份实现都带着自己的边界假设与错误处理方式，客户端与服务端对同一条消息的理解稍有出入，问题就会在联调期以「时好时坏」的形态出现，定位成本远高于实现成本。换个角度看，重复也提供了一个难得的条件：这些能力已经在真实项目里被反复打磨过，哪些语义是必需的、哪些分支从未被用到，都能从既有代码与改动记录里看出来；某项能力在两三处实现里反复出现的字段与流程，通常就该进框架，只在一处出现过的，多数是业务细节。</p>
+<p>因此这段工作的性质是「提炼」而不是「发明」。框架不能凭空设计，只能从真实项目里长出来：先承认既有实现是唯一可靠的事实来源，再从中划出公共能力与业务逻辑的分界；这个次序也解释了为什么本章不先给一张完美架构图——图是结论，不是起点。第 11 章把游戏本体做到能上线，本章处理的是它留下来的那一层公共部分——哪些能力值得被抽成接口，抽出来以后按什么节奏迁移、旧的调用点如何逐个摘除。判断「哪些算反复出现」不靠印象，而是回到改动记录逐项数：同一个能力出现在几个包里、被改过几次；数出来的结果就是目标清单的原始材料，谁也不用凭感觉争。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：重复实现的对照清单、每处重复导致的返工实例、参考「房间 + 模式定义 + 客户端接口」三件套重设计的动机]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「网络逻辑散落现状图」]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明）、变更记录（房间服务网络层抽象与重设计、服务端网络库封装）、issue（网络层封装：自建服务端与通信库选型）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1212--效果与功能>12.1.2  效果与功能<a href=#1212--效果与功能 class=hash-link aria-label="12.1.2  效果与功能的直接链接" title="12.1.2  效果与功能的直接链接" translate=no>​</a></h3>
-<p>提炼完成后的网络框架是一组公共能力：连接管理、消息分发、房间与匹配语义，以及统一的请求管线；上层项目只依赖框架接口，不直接感知网络层。框架的目标与边界在动手之前就写成清单，口径是「公共能力进框架、游戏业务不进框架」，由 AI 列出、人逐条确认。</p>
-<ul>
-<li class=""><strong>目标与边界</strong>：明确「提炼什么、不提炼什么」——只抽公共能力（连接、消息、房间），不把游戏业务塞进框架；边界清单反过来决定模块划分，目标清单决定迁移分期。<!-- -->
+<p>提炼完成后的网络框架是一组公共能力：连接管理、消息分发、房间与匹配语义，以及统一的请求管线。上层项目只依赖框架接口，不直接感知网络层——它调用的是与具体通信库无关的一组方法，换传输方式、换房间实现，改动落在框架内部，业务代码保持不动。有了统一的请求管线，请求在哪里被发出、在哪里被重试、在哪里被记录，也才第一次有了同一个答案。这类公共能力通常不提供业务功能，只提供一批稳定的约束：消息怎么发、发给谁、失败了谁来重试、同一时刻谁先谁后；约束稳定，上层的业务才敢按它来写。</p>
+<p>框架的目标与边界在动手之前就写成清单，口径是「公共能力进框架、游戏业务不进框架」，由 AI 列出、人逐条确认，确认之后写进 Brief，成为后续每一期的前提。这两份清单各有各的用处：边界清单反过来决定模块划分，凡是进不了框架的业务概念，就意味着框架接口里不应出现对应的字段与方法；目标清单则决定迁移分期，先抽哪个模块、后抽哪个模块，按目标之间的依赖顺序排定。确认清单也不只是点一次头，每一条边界都要能回答「这条如果进来会发生什么」，答不上来的条目先留待澄清，不带着模糊进入实现。</p>
+<p>这一步看起来「没有产出代码」，却决定了后面所有工作的形态，也决定了后面每一轮返工的量。边界若拖到实现阶段再谈，代码智能体会按它所见到的业务场景补齐抽象，框架就会长成一堆带业务参数的接口；接口一旦被多个上层项目调用，再改的代价远高于现在多花一点时间逐条确认清单；这一点在后面每一次「要不要顺便多留一个参数」的讨论里都会再出现。人在这里投入的时间，换取的是后面几个阶段不必反复返工。反过来说，清单写得含糊，最直接的代价是代码智能体用「更完整」来填补空白——把没说的部分按最大范围补齐，而补齐出来的每一处都要在后面花时间拆掉。</p>
+<p>边界那一侧也要写清：一局游戏怎么玩、房间里的业务字段、对局节奏，这些属于游戏业务，留在上层项目里；框架只保留它们共通的部分——连接、消息、房间语义与统一的请求管线。把「不进框架」写成清单的好处是接口评审时能逐条对照：某个字段如果只在一种玩法里有意义，它就不该出现在框架的接口上。</p>
+<p>清单确认之后写进任务说明，成为后续每一期的前提。它同时挡住一类常见的请求：把「以后可能有用，先留一个参数」的东西提前放进框架。这类请求每条都听着有道理，代价却要等接口被多个上层项目依赖之后才显出来；所以在确认清单的那一轮就挡掉，比迁移期再回退便宜得多。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：哪些能力被划在框架外、边界如何反推出模块划分、目标清单与迁移分期如何对应]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「目标 / 边界清单对照表」]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：文档（迁移五阶段方案）、变更记录（网络层抽取、前端管线增强）、issue（框架前端重构代码审核）]</li>
-</ul>
-</li>
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1213--哪些功能在电子资料中可查>12.1.3  哪些功能在电子资料中可查<a href=#1213--哪些功能在电子资料中可查 class=hash-link aria-label="12.1.3  哪些功能在电子资料中可查的直接链接" title="12.1.3  哪些功能在电子资料中可查的直接链接" translate=no>​</a></h3>
-<p>提炼过程的早期探索——三套请求管线合一、房间服务网络逻辑抽象、框架与房间服务的集成架构重设计、服务端网络库封装、前端管线增强与迁移——在正文中只作为背景出现，其改动记录整理在随书电子资料中，读者可按需查阅。</p>
+<p>提炼过程的早期探索——三套请求管线合一、房间服务网络逻辑抽象、框架与房间服务的集成架构重设计、服务端网络库封装、前端管线增强与迁移——在正文中只作为背景出现，其改动记录整理在随书电子资料中，读者可按需查阅，正文不复述这些改动的实现过程。这些改动多数属于「同一条路走几遍」的过程记录：每一族都包含若干次尝试与回退，若全部展开，提炼方法的主线会被过程细节盖住，读者读到最后只记得改动，记不住判断。</p>
+<p>把这些记录留在电子资料里还有一层考虑：它们是不可复用的经验中最像「现场」的部分。读者在自己项目里遇到同类问题时，可以按改动族查到当时的选择与代价——同一个公共能力曾经有几种写法、每一种是为什么被放弃的，这比一条结论更有参考价值。各条目按改动族组织、按阶段索引：同一族的多次尝试常常跨阶段发生，按阶段看才能还原它为什么被改了几遍。条目清单与查阅指引列在章末「本章电子资料」一节，读者可按改动族名或阶段号直接定位。</p>
+<p>判断一条改动该进正文还是电子资料，标准是它是否服务于方法主线。能说明「为什么这样判断」的进正文，只说明「当时改了哪些文件」的进电子资料；这样处理之后，正文留下的是一条可复述的判断链，电子资料留下的是可以按需深入的材料，两者不互相挤压。这条标准同样适用于本章各节：能进正文的是判断，进不了正文的是过程记录；按这条标准取舍之后，正文每一节的篇幅才能留给可迁移的方法。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：按改动族给出电子资料清单与查阅指引]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「改动族与电子资料条目对照表」]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（网络层迁移、管线增强、房间服务抽象与重设计、网络库封装、框架抽取）、issue（网络层封装、前端重构代码审核）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1214--哪些功能接下来展示为什么选它们>12.1.4  哪些功能接下来展示，为什么选它们<a href=#1214--哪些功能接下来展示为什么选它们 class=hash-link aria-label="12.1.4  哪些功能接下来展示，为什么选它们的直接链接" title="12.1.4  哪些功能接下来展示，为什么选它们的直接链接" translate=no>​</a></h3>
-<p>本章接下来深入展示三段过程。12.2 框架设计：先定契约再写实现，展示分层、依赖方向与核心模块的行为规格。12.3 实现与测试：逐模块按规格实现、删掉旧接口，展示分期迁移中的破坏面与独立复验。12.4 持续改进：把决策与问题固化为决策记录与技能，并给出「删除旧结构」的三则实证。</p>
-<p>选择这三段的理由是：它们分别对应提炼框架的三道关口——契约先行、迁移收口、经验沉淀。走到框架层，代码量的多少不再决定成败，这三件事才决定框架能否被别的项目接过去。</p>
+<p>本章接下来深入展示三段过程。12.2 框架设计：先定契约再写实现，展示分层、依赖方向与核心模块的行为规格。12.3 实现与测试：逐模块按规格实现、删掉旧接口，展示分期迁移中的破坏面与独立复验。12.4 持续改进：把决策与问题固化为决策记录与技能，并给出「删除旧结构」的实证。三段都按「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」同一条线索推进，便于读者对照同一件事在不同阶段的形态变化。</p>
+<p>选择这三段的理由是：它们分别对应提炼框架的三道关口——契约先行、迁移收口、经验沉淀，三者任一缺失，框架都只能停在「能跑」，到不了「能被别人用」。走到框架层，代码量的多少不再决定成败，这三件事才决定框架能否被别的项目接过去。三段之间的顺序也不是编排上的方便：契约没定就动手实现，测试无据可依；迁移没收口就谈沉淀，记下来的只是过程；经验不沉淀，下一次同类提炼会把同样的弯路再走一遍。三道关口的顺序也说明，提炼不是「设计完就结束」的事：迁移本身会暴露设计阶段没想到的约束，而沉淀决定这些约束会不会被记住。</p>
+<p>读者若只想弄清「什么样的能力值得进框架」，读 12.2 与 12.5 即可；若准备在自己项目里做同类迁移，建议按小节顺序读，12.3 与 12.4 记录的失效形态最值得对照——它们不是极端情况，而是长任务里重复出现的常态。各节的「小结」与「总结」都给出了可以直接抄用的判据，方便边读边核对。每节末尾的判据句可以直接抄下来当作自检项，它们比过程叙述更容易迁移到别的项目上；只想快速判断要不要做同类提炼的读者，也可以先读这些判据句，再决定深入哪一节。三段之间若只读一段，建议读 12.3——迁移的破坏面是这套方法里最难自查的部分。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三段过程的选取理由与阅读路线建议]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「正文三段与三道关口对应关系」示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明、迁移五阶段方案）、issue（重构全流程、删除旧接口阶段）]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=122--框架设计>12.2  框架设计<a href=#122--框架设计 class=hash-link aria-label="12.2  框架设计的直接链接" title="12.2  框架设计的直接链接" translate=no>​</a></h2>
-<p>本节讲总体架构与核心模块设计，强调「先定契约、再写实现」（对应 6.1.1 需求分析与规格、6.3.1 决策记录）。</p>
+<p>本节讲总体架构与核心模块设计，强调「先定契约、再写实现」（对应 6.1.1 需求分析与规格、6.4.1 决策记录（ADR））。设计阶段的产出是一组能被别人照着写测试的契约，而不是一份只有作者看得懂的架构说明。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1221--背景与动机>12.2.1  背景与动机<a href=#1221--背景与动机 class=hash-link aria-label="12.2.1  背景与动机的直接链接" title="12.2.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>框架一旦被多个上层项目依赖，接口的改动代价远高于实现，因此设计阶段的目标不是尽快写出代码，而是把分层、依赖方向与行为契约先固定下来。AI 给出的架构草案往往层数偏多、抽象偏重，需要人做减法，只保留支撑公共能力所必需的部分。</p>
+<p>框架一旦被多个上层项目依赖，接口的改动代价远高于实现，因此设计阶段的目标不是尽快写出代码，而是把分层、依赖方向与行为契约先固定下来。AI 给出的架构草案往往层数偏多、抽象偏重，需要人做减法，只保留支撑公共能力所必需的部分；这一阶段的每次讨论都围绕一个具体问题展开：这条行为要不要进契约、这条依赖要不要允许。</p>
+<p>分层的判断标准可以收成一句话：依赖只能是上层依赖框架，框架不回头依赖任何一个业务包。这条标准一旦定下，模块划分就有了可核对的口径——某个类该放在哪一层、某个字段该不该出现在接口上，都能据此回答，而不必靠反复讨论。减法也因此变得可操作：判断一个层是否保留，看的不是它是否「优雅」，而是去掉它之后公共能力是否还能成立。层数不多反而让依赖方向更容易被检查，任何一处反向依赖都能被一眼看出；这也是「做减法」真正的收益：结构越简单，规则越容易被验证。</p>
+<p>把迁移划成从 Phase 0 到 Phase 5 的若干阶段，目的同样具体：让每一段都有独立的验收物，上一阶段的产出一旦验收通过，就成为下一阶段的前提。这带来的不只是「更规范」，而是出错时能定位到某一段并单独回退；长迁移任务中，智能体的上下文会被过程信息填满，阶段边界同时是一个自然的交接点——每段开始时把上一段的结论重述一遍，可以避免它按印象里的旧约定行事。阶段划分不只是目录的划分，它同时是派工单位与验收单位。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：AI 草案里被删掉的层与类及理由、Phase 0-5 每阶段的产出与验收物]</li>
 <li class=""><strong>图示</strong>：图 12-1 从游戏中提炼框架的全流程图（Phase 0-5）（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明）、代码路径（框架包根目录）、issue（重构全流程，每阶段含验收、反思与保存）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1222--完整实战对话>12.2.2  完整实战对话<a href=#1222--完整实战对话 class=hash-link aria-label="12.2.2  完整实战对话的直接链接" title="12.2.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 4 条：</p>
-<ol>
-<li class="">总体架构：给出框架分层与依赖方向，并约定上层项目不直接感知网络层；人对 AI 草案做减法，避免过度设计。</li>
-<li class="">分期约定：把提炼与迁移划成 Phase 0-5，每一阶段单独验收、单独保存，阶段之间可独立回归。</li>
-<li class="">核心模块契约：连接、消息、房间等模块先写接口与行为规格，实现与测试都由规格派生。</li>
-<li class="">并发语义写进规格：抢位一类并发场景以比较并交换（Compare-And-Swap，CAS）的契约表述固定下来，避免实现自行发挥。</li>
-</ol>
+<p>这一节按四轮展开，合并规则与全书一致：中间没有人的参与、智能体自动往下走的步骤并作一轮，只有人重新开口（提需求、给约束、做取舍）才开启新的一轮。四轮的顺序不能颠倒：先有分层与依赖方向，才知道契约写在哪些模块上；先有契约，分期迁移才有可对照的验收物；并发语义若留到实现阶段再定，同一个操作在不同模块里就会各有一套写法。轮次与人重新开口一一对应，读者照着数，就能数出这段协作里人做了几次判断。</p>
+<p><strong>第 1 轮　总体架构与分层做减法</strong></p>
+<p>人提出的问题是框架分几层、依赖朝哪个方向走、上层项目在哪些地方只能通过接口说话，没有指定层数。代码智能体交出的草案倾向「结构完整」，层数与抽象都比实际需要多，多出来的每一层都能说出一个「以后可能用得上」的理由。人在这里做的是减法：逐层过一遍，凡是只为某个具体业务场景存在的层与类一律划掉，并在任务说明里写明划掉的理由，避免下一轮又被「补全」。</p>
+<p>做减法的依据是人说给调度智能体的一条标准：依赖只朝一个方向走，上层可以依赖框架，框架不依赖任何一个业务包（这句判断的完整表述见 12.2.1）。调度智能体把它写进任务说明，代码智能体据此改稿，人再核对一遍层图与依赖方向——每一条依赖的箭头都指得对，这一轮才算过。标准只有一句，核对却要逐条走；层与依赖方向定死之后，某个类该放哪一层、某个字段该不该上接口，都有现成的答案，不必每次重新讨论。</p>
+<p>这一轮的产出偏少，只有一张分层与依赖方向的图，加上一句减法标准，却是后面所有轮次的前提：层与依赖方向一旦写定，后续讨论就有了共同的坐标系。换到别的项目也一样——先定依赖方向的规则，再谈模块细节；规则越简单，后面每一处争议的答案越统一。</p>
+<p><strong>第 2 轮　分期约定</strong></p>
+<p>人提出的是节奏问题：这项迁移一次做完太长，中途出错要能定位到某一段。人给出的判断是把提炼与迁移划成 Phase 0 到 Phase 5 的若干阶段，每一阶段单独验收、单独保存，阶段之间可独立回归。</p>
+<p>调度智能体把这句判断写成任务说明里的分期约定，后续每次派工都带着「本轮只做哪一期、退出条件是什么」；每一轮因此有明确的终点，长任务不会变成一次无法收尾的大改。人在这轮还做了一个判断——尺度的取舍：一期的边界做得过细会拖慢节奏，做得过粗又会失去定位能力，所以按「一次验收能看完」来定。</p>
+<p>这一轮的产出是一张分期清单，它同时是三样东西：派工的单位、验收的单位、出问题时的回退单位。分期的命名并不重要，重要的是每一期都有独立的验收物；读者可以按自己项目的规模改成若干批次，只要每一期都答得出「做完交付什么、什么算过」。某一期验收不通过时，只需在这一期内重做，前面的结论不受影响。</p>
+<p><strong>第 3 轮　核心模块的接口与行为规格</strong></p>
+<p>人要求的是「先写接口与行为规格，再写实现」：连接、消息、房间等模块各自先定下对外的行为，实现与测试都从规格派生。落到动作上是三件事——每个模块写一份接口清单，每条行为写清输入输出与失败表现，每条行为配一条能独立失败的测试用例。</p>
+<p>调度智能体把讨论结论整理成规格文档，按模块分份；代码智能体在这一轮只做可行性核对，不改设计——它要说清某条规格照现在的结构能不能实现，做不到的是规格写错了还是实现缺了一块。人的判断落在取舍上：哪些行为必须进契约、哪些留给实现自由，边界由人划，划法写进任务说明。</p>
+<p>这一轮的产出是每个核心模块的一份规格，颗粒度按模块划分，便于单独引用，也便于派工时只把相关的那一份交给代码智能体。规格与实现此后各有出处：实现偏了改实现，规格说不清就改规格，两种改动都留记录。</p>
+<p><strong>第 4 轮　并发语义进规格</strong></p>
+<p>最后一轮处理最容易「各写一套」的部分：抢位一类并发场景。人提出的要求是这类行为也要用契约表述固定下来，以比较并交换（Compare-And-Swap，CAS）把「同一个位置在同一时刻只被一个请求占住」写成可判定的条件，而不是留一句「注意并发」。</p>
+<p>调度智能体把它写成规格里的一条：两个请求同时到达时，一个成功、一个失败，失败方看到的状态是成功方写入之后的状态。代码智能体按这条规格实现，人按同一条规格验收——验收时不看实现用了什么写法，只看这条行为是否成立。并发语义留成「暂时这么约定」的模糊表述，到测试阶段便无从判定对错，所以这一轮的规格写得比别的模块更具体。</p>
+<p>这一轮的产出是一组能直接写成测试用例的并发契约。四轮到此收口：分层决定契约写在哪几个模块上，契约决定分期要验收什么，并发契约决定测试能判什么。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：一个模块从规格到测试用例的对应关系、并发抢位用 CAS 的契约表述、规格文件如何随实现同步]</li>
 <li class=""><strong>图示</strong>：图 12-2 框架分层与依赖图（TODO [需新制，基于框架模块说明]）</li>
@@ -84,45 +101,64 @@
 </ul>
 <blockquote>
 <p><strong>知识拓展</strong>：契约优先——接口、行为与测试基准先写成规格，实现与测试都由它派生。</p>
+<p>契约优先的难点不在写，而在「什么时候算写清了」。一个可用的判断是：把规格交给一个没参与讨论的人，他能否仅凭规格写出会失败的测试用例，并说清失败意味着哪条行为被破坏。如果做不到，说明规格还停在意图描述；如果做得到，后面的实现、审核与迁移就有了共同的参照。</p>
 </blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1223--小结>12.2.3  小结<a href=#1223--小结 class=hash-link aria-label="12.2.3  小结的直接链接" title="12.2.3  小结的直接链接" translate=no>​</a></h3>
-<p>一句话：框架的设计产物不是代码，而是分层、依赖方向与每个模块的接口契约。</p>
+<p>一句话：框架的设计产物不是代码，而是分层、依赖方向与每个模块的接口契约。这一节真正被「写下来」的应当有三样东西：一张说明各层职责与依赖方向的图、一份把迁移切成可独立验收阶段的清单、每个核心模块的接口与行为规格。这三样东西的共同特征是外部可读：不依赖作者的记忆，也不依赖某一次对话的上下文；换一个人接手，只要读到这三样，就能判断当前状态是否与设计一致。</p>
+<p>把契约先写下来，等于在动手之前把「改这个接口要付多少代价」摆到桌面上；代价看得见，讨论才会落在取舍上，而不是落在偏好上。这也是设计阶段唯一能提前买到的确定性。接口一旦被多个上层项目依赖，修改它的代价就不再由作者单方面决定；规格同时又是测试的基准——测试用例从规格派生，而不是从实现反推，这样「实现写错了」与「规格定错了」才会成为两个能被分别发现的问题。审核也因此有了着力点：对不上规格的实现是错的，规格本身说不清行为的，是规格要改。</p>
+<p>设计阶段的时间分配也值得说清：讨论分层与边界的部分由人主导，调度智能体负责把讨论结论写成 Brief 与规格，代码智能体在这一阶段只做可行性核对，不改设计。这个分工避免了两种常见情况——智能体在没有约束的条件下自行扩大抽象，或人在实现细节上花掉本该用于判断边界的时间。最容易被跳过的一步，是把讨论结论落成文字；跳过它，后面每一期都要重新复述一遍同样的判断。</p>
 <ul>
 <li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 <li class=""><strong>图示</strong>：无独立图表（表号待第二遍统一）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明）、issue（重构全流程）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1224--成果展示>12.2.4  成果展示<a href=#1224--成果展示 class=hash-link aria-label="12.2.4  成果展示的直接链接" title="12.2.4  成果展示的直接链接" translate=no>​</a></h3>
-<p>这一节交付的是分层依赖图、Phase 0-5 的分期清单，以及各核心模块的接口契约（表 12-2）。契约同时充当后续测试的基准，规格与测试用例一一对应。</p>
+<p>这一节交付的是分层依赖图、Phase 0-5 的分期清单，以及各核心模块的接口契约（表 12-2）。契约同时充当后续测试的基准，规格与测试用例一一对应：一个模块有几条行为规格，就应当有几组能独立失败的测试用例。交付的形式是文档与表格，不是代码；契约的颗粒度按模块划分，每个模块一份，便于单独引用，也便于在派工时只把相关的那一份交给代码智能体。</p>
+<p>判断一份契约是否合格，可以看它能不能让一个没读过实现的人写出测试：如果照着规格写不出一条能判定对错的用例，说明这条规格还停在「描述意图」，没有落到行为。这一标准在后面的实现与迁移阶段反复用到——代码智能体与调度智能体对同一个模块的理解出现分歧时，回到契约逐条对齐，比各自复述一遍意图更快；对齐的结果要么是改实现，要么是改规格，两者都留下了记录。这也解释了为什么契约要在实现之前写：实现完成之后再补写的契约，很难避免被实现细节牵着走。</p>
+<p>还有一项容易被忽略的交付物：分期清单的「退出条件」。每一期写清做完什么算通过、通过后留下哪几样产物，下一期的派工就不必重新解释背景；反过来，如果清单里只有「要做什么」而没有「做到什么算完」，验收就会重新变成主观判断，分期也就失去了意义。清单与契约一起交付，才能让「按什么标准做」与「做到什么算完」同时可见；二者缺一，验收就会退回到「大致看了一下，应该没问题」。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：契约表的字段与一份完整示例]</li>
 <li class=""><strong>图示</strong>：表 12-2 框架 API 契约（Specs）示例（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：代码路径（框架包源码与测试目录）、文档（框架模块说明）、issue（匹配服务行为规格）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1225--总结>12.2.5  总结<a href=#1225--总结 class=hash-link aria-label="12.2.5  总结的直接链接" title="12.2.5  总结的直接链接" translate=no>​</a></h3>
-<p>迁移判据：当一个模块要被两处以上复用，先写契约再写实现；契约不稳定的部分不应进入框架。</p>
+<p>迁移判据：当一个模块要被两处以上复用，先写契约再写实现；契约不稳定的部分不应进入框架，哪怕它写得再漂亮。所谓「不稳定」是指这条行为还在随业务调整而变动，把它收进公共接口，等于把变动成本转嫁给所有使用方；它最常见的形态是「还在讨论中」的接口——字段名与语义每天都在变，这种接口放进框架，等于把别人也拖进来一起变；判断的办法是问「这条行为最近一次改动原因是什么」，若答案仍是业务侧的临时需要，就还不该收进公共层。</p>
+<p>这一节最常见的三种偏差：把业务名词写进接口，框架从此跟着业务改；把「以后可能有用」的能力提前收进框架，抽象越做越重；契约只存在于设计文档里，测试仍从实现派生。三者有一个共同后果——契约与实际行为脱节，后面每次迁移都要重新判断哪一份才是准的；三条偏差彼此也不是独立的，接口带业务名词，抽象就会越来越重，抽象一重，契约与实现的对应关系便再也核不清。防法也简单：接口评审时逐条问「这条规格对应哪条测试」，答不上来的不进框架。</p>
+<p>设计阶段还要抵抗一种诱惑：把讨论的结论只留在对话里。对话会被压缩、会被换会话打断，下一期派工时若没有一份可读的规格与决策记录，前面的讨论就等于没发生。凡是被确认为约束的结论，都应当同时落进规格或决策记录，并在下一次 Brief 里被引用；引用时也顺便完成了一次复核——若某条约束已经不再成立，就在那一轮里把它改掉，而不是让它继续留在记录里。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：常见问题；本节流程回顾图（按样章 §9.2.5 体例）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「框架设计流程回顾」流程图]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明、迁移五阶段方案）]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=123--实现与测试>12.3  实现与测试<a href=#123--实现与测试 class=hash-link aria-label="12.3  实现与测试的直接链接" title="12.3  实现与测试的直接链接" translate=no>​</a></h2>
-<p>本节讲核心模块实现、集成测试与性能验证，突出框架级抽象的独立复验与回归。</p>
+<p>本节讲核心模块实现、集成测试与性能验证，突出框架级抽象的独立复验与回归。这一阶段的难点通常不在算法，而在「迁移是否覆盖完整」——新接口上线与旧接口摘除之间，破坏面往往超出预估。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1231--背景与动机>12.3.1  背景与动机<a href=#1231--背景与动机 class=hash-link aria-label="12.3.1  背景与动机的直接链接" title="12.3.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>设计定稿之后，实现阶段的风险不在算法，而在「迁移是否覆盖完整」：新接口上线、旧接口摘除，破坏面往往超出预估。逐模块按规格实现、分期迁移、每期独立复验，是控制这一风险的基本手段。</p>
+<p>设计定稿之后，实现阶段的风险不在算法，而在「迁移是否覆盖完整」：新接口上线、旧接口摘除，破坏面往往超出预估。逐模块按规格实现、分期迁移、每期独立复验，是控制这一风险的基本手段。破坏面的来源通常有三类：调用点的遗漏、行为假设的差异，以及构建与打包环节的连带变化；三类都指向同一个问题，即「旧路径还被谁用着」这件事没有被完整回答。</p>
+<p>按模块推进而不是按包推进，理由在于验收单位就是模块：一个模块的实现、规格对齐与测试一起验收，责任边界与回退范围都清楚；按包推进则容易出现「包改完了但没人能说清哪些行为已经对上规格」。每期结束时留下三样东西——改动清单、验收结论、以及下一期要带着的前提，三样齐了才算过门禁。门禁的写法可以很朴素：改动清单里的每一项，都能在回归结果里找到对应的一条。</p>
+<p>这套节奏对智能体也有约束作用。代码智能体一次接一个模块，任务边界清楚，出现偏差时也容易在当期发现；调度智能体在每期结束时独立跑一遍回归，确认改动清单与验收结论对得上，再决定是否进入下一期。人则只需在每期开始前确认本期范围、结束后确认是否放行。若某一期范围明显偏大，正确的做法是把它再拆一期，而不是指望一次验收把问题全挑出来；拆期本身不丢信息，只要每期都留下产物与前提。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：实现顺序为何按模块而非按包；每期的验收物与退出门禁]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「分期迁移与独立复验」示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：文档（框架模块说明）、issue（重构全流程、前端迁移阶段）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1232--完整实战对话>12.3.2  完整实战对话<a href=#1232--完整实战对话 class=hash-link aria-label="12.3.2  完整实战对话的直接链接" title="12.3.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 4 条：</p>
-<ol>
-<li class="">逐模块按规格实现：实现以规格为准，规格与实现不一致时先判别谁对，再改其中一方。</li>
-<li class="">参考设计误用：智能体最典型的幻觉是把外部框架的用法套错，纠正手段是拿规格逐条对齐行为。</li>
-<li class="">删旧接口前的引用清点：清点必须覆盖全部引用来源，被截断的清点会留下迁移遗漏（口头答应却未落地）。</li>
-<li class="">集成与性能验证：框架与上层项目联调跑集成测试，删旧接口后的回归按分期逐批收口；构建产物名失配一类工程细节也在这一环节暴露。</li>
-</ol>
+<p>分轮口径与 12.2.2 一致：以人重新开口为界，中间自动走完的步骤并作一轮。四轮依次处理逐模块按规格实现、参考设计误用之后的纠偏、删旧接口前的引用清点、集成与性能验证；共同前提是「有可核对的对象」——规格、引用清单、回归结果、产物校验都能外部查证，所以复验不靠对回复的解读。顺序也不是随意排的：实现不按规格对齐，纠偏就没有对照物；引用清点不做，删旧接口的破坏面就说不清；前三轮留下的分期，才轮得到联调与性能验证去收口。</p>
+<p><strong>第 1 轮　逐模块按规格实现</strong></p>
+<p>人要求的是按模块推进、按规格验收：一个模块的实现、规格对齐与测试一起交，验收单位就是模块。代码智能体按规格改代码；遇到实现与规格不一致，先判别谁对，判别由人做，改动由代码智能体执行——是规格写错了就改规格，是实现偏了就改实现，两种结论都要留下记录，不能改完就算。</p>
+<p>调度智能体在每期结束时跑一遍独立复验：对照改动清单与回归结果，确认这一期真的交出了它该交的东西，再决定是否进入下一期。人只在两处出现——每期开始前确认范围，结束后确认是否放行。</p>
+<p>这一轮的产出是逐期验收记录：这一期改了哪些文件、对上了哪几条规格、回归给出什么结论。它既是放行的依据，也是下一期要带着的前提；出问题时也只退这一期，前面的结论不动。</p>
+<p><strong>第 2 轮　参考设计误用之后的纠偏</strong></p>
+<p>人的一次纠偏针对的是参考设计误用：智能体把外部框架的用法套错了——接口名对、参数含义错，编译能过、行为不对。这种错在回复里读不出破绽，只有对着行为才能看见。</p>
+<p>人的纠正方式不是重申要求，而是拿规格逐条对齐行为，把「应该是哪一条规格」指出来；调度智能体把这条规格贴进任务说明，作为本轮的唯一依据，代码智能体据此改，人再按同一条规格复核一次。这类幻觉不表现为「不知道」，而表现为「知道得太肯定」，所以核对方式必须是外部的：规格、测试、清点结果。</p>
+<p>这一轮的产出是一条可复用的纠偏方式：判断以规格为准，不以智能体的自信为准。换到别的项目，这一轮能带走的不是某个接口的正确用法，而是「拿规格逐条对齐」这个动作——它把争论从「谁记得更对」变成「哪一条规格是这样写的」，也让同类问题在下一次出现时有现成的查法。</p>
+<p><strong>第 3 轮　删旧接口前的引用清点</strong></p>
+<p>人要求删旧接口之前先做引用清点，而且清点必须覆盖全部引用来源——直接引用、包内相对引用、包名引用、配置与路径映射四类；清点结果不得截断，要逐源列出。被截断的清点会留下迁移遗漏，遗漏的表现往往是智能体在回复里答应了删除、实际改动里却没有，也就是口头答应未落地。</p>
+<p>截断的危险在于它不报错：结果看起来完整，缺的那一部分不会自己显形。调度智能体在这里的职责是独立复验——不看回复里说了什么，只看改动与回归结果；清点计数与改动清单对得上，才允许进入删除。</p>
+<p>这一轮的产出是一份四源清单，它同时决定了删除的顺序与每一期的范围。换到别的项目，清点要先于删除这一条不变；把「四源齐查、结果不得截断」写进任务说明的完成判据，比删完再发现漏改便宜得多。</p>
+<p><strong>第 4 轮　集成验证与性能验证</strong></p>
+<p>最后一轮处理联调与收口：框架与上层项目联调跑集成测试，删旧接口之后的回归按分期逐批跑完，每一批的结论写回该期的验收记录。人在这轮只关心两件事——每一期的改动清单都对上了回归结果，以及删完之后上层项目不再直接依赖旧的网络库。</p>
+<p>这一轮也暴露了一类工程细节：本地构建正常、集成环境取不到产物，属于构建产物名失配。它和配置漏注入是同一类「环境差异」，处置方式不是当特例绕过，而是单独记录处置办法，并补进下一期开始前的检查项。性能验证同样按可复算的要求做：同一输入、同一观测位置、重复多次取统计量，结论要能被别人复跑。</p>
+<p>四轮到这里收口：第一轮决定质量，第二轮决定返工量，第三轮决定破坏面，第四轮决定能否交付。还要留意一类「看起来通过」的结果——编译通过、类型检查通过，都不等于行为对上契约；凡是判断依据停在「看起来」，就还没有可靠的核对对象。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：参考设计误用的具体形态与识别方式、删旧接口的破坏面与修复清单、迁移分期遗漏的典型形态、性能验证方法、构建产物名失配类工程细节]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「规格—实现—测试对齐」示意与「删旧接口的破坏面与修复范围」示意]</li>
@@ -130,44 +166,65 @@
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1233--小结>12.3.3  小结<a href=#1233--小结 class=hash-link aria-label="12.3.3  小结的直接链接" title="12.3.3  小结的直接链接" translate=no>​</a></h3>
-<p>一句话：删旧结构比加新代码更危险，所以迁移要分期、清点要覆盖全部来源、每期要独立复验。</p>
+<p>一句话：删旧结构比加新代码更危险，所以迁移要分期、清点要覆盖全部来源、每期要独立复验。加代码出错，受影响的只是新路径；删代码出错，受影响的是所有还依赖旧路径的地方，而且往往要到使用那条路径时才暴露。因此删除类改动的节奏总比新增类改动慢，慢的部分应当花在清点与复验上，而不是花在犹豫上。</p>
+<p>这一节最需要记住的是两条判据。其一，清点不完不得开始删除：引用来源少算一路，就等于留下一处会在某天突然失效的调用。其二，复验要由调度智能体独立做，不能采信代码智能体的自述——回复里写着「已删除」「已通过」，与改动里真的删除、真的通过，是两件需要分别确认的事。所谓独立，指的是复验的一方不依赖被验一方的产物与结论，只依赖可重复执行的检查。</p>
+<p>还有一条经验与工具无关：每一期都保持「可单独回退」。做到这一点，靠的不是事后补救，而是当期就只改该改的地方——不额外调整格式、不附带重构别的模块。改动范围越干净，回退越简单，复验时也越容易判断问题是哪一处引入的，审核时也越能看清这一期究竟改了什么；把「不动无关处」写进 Brief，比指望执行时自觉更可靠。</p>
 <ul>
 <li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 <li class=""><strong>图示</strong>：无独立图表（表号待第二遍统一）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：issue（删除旧接口、阶段修复系列）、文档（框架模块说明）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1234--成果展示>12.3.4  成果展示<a href=#1234--成果展示 class=hash-link aria-label="12.3.4  成果展示的直接链接" title="12.3.4  成果展示的直接链接" translate=no>​</a></h3>
-<p>这一节交付的是接入框架后的上层项目、逐期验收记录，以及一份可复用的迁移分阶段清单（表 12-3）。删旧接口之后，上层项目不再直接依赖网络库。</p>
+<p>这一节交付的是接入框架后的上层项目、逐期验收记录，以及一份可复用的迁移分阶段清单（表 12-3）；三者都留下了可复核的文本，而不是只留在对话里。删旧接口之后，上层项目不再直接依赖网络库：它对网络的全部需求都经过框架接口，框架内部换实现，上层项目不需要跟着改。这一结果可以按两条核对：一是引用清点的计数，二是回归结果；两条都对得上，才算迁移完成。清点时要把四类引用来源分别列出，否则「找不到引用」与「没有查过」在报告里长得一模一样。</p>
+<p>这份清单的价值不在条目多少，而在每一条都对应一次真实验收：哪一期删了哪一组接口、清点覆盖了哪几类引用来源、回归结果如何、有没有触发回退。把「当时是怎么判断可以删的」写进清单一并留档，下一个项目做同类迁移时就有可对照的样本，而不必从零试一遍。逐期记录的另一层价值，是出问题时能回看是哪一期引入了变化——这比在整个迁移里逐处排查快得多。</p>
+<p>从结果看，迁移完成的标志不是「旧文件不见了」，而是「上层项目里再也找不到对网络库的直接引用」，并且回归全部通过；前者可以靠改名做到，后者只能靠清点与回归证明。这两条都要能被独立核对：引用清点能给出计数，回归能给出结果，二者合起来才说明旧路径确实已经摘干净、框架接口确实接得住。清单本身也要随项目变化而更新，否则它会变成一份没人再信任的历史文件。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：迁移分阶段清单的逐期条目与验收结论]</li>
 <li class=""><strong>图示</strong>：表 12-3 迁移分阶段清单（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：代码路径（框架包测试目录）、issue（删除旧接口、阶段修复系列）、变更记录（框架迁移、网络层迁移）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1235--总结>12.3.5  总结<a href=#1235--总结 class=hash-link aria-label="12.3.5  总结的直接链接" title="12.3.5  总结的直接链接" translate=no>​</a></h3>
-<p>迁移判据：删旧接口之前必须先做全量引用清点，清点未完不应开始删除；每一期都要能单独回退。</p>
+<p>迁移判据：删旧接口之前必须先做全量引用清点，清点未完不应开始删除；每一期都要能单独回退。这两条合起来，决定的其实是同一个问题——出了问题能不能只退这一次迁移，而不必回退整个工程；而回退能力不是「有备份」，而是「每一期的改动范围清楚到可以单独撤销」；这条要求在设计分期时就定下来，比事后补备份有效得多。</p>
+<p>这一节常见的偏差有三种：把清点交给一段输出被截断的检索，看着像清完了，实际只覆盖了前几屏；按包删除而不是按模块删除，导致规格与实现的对齐关系被打断；复验只看集成通过，不看断言是否真的执行。前两种靠分期与门禁兜住，第三种要靠调度智能体的独立复验兜住——独立复验的意义正在于此，它不重复代码智能体的工作，只确认它报出的结论成立；这也是三方分工里最容易被省掉、却最不该省的一环。这三种偏差都可以在事前拦住：清点按四源逐项列出、删除按模块分期、复验由独立一方执行；拦住它们不需要额外工具，只需要把要求写进 Brief 的完成判据。</p>
+<p>把这三点写成清单上的固定检查项，可以让下一轮迁移少一次完整返工。检查项不必多，但要具体到能被逐条回答「是或否」：清点覆盖了四类引用来源吗、每期结束时改动清单与验收结论都在吗、复验是否由独立的一方跑过。答不上「是」的项，就是该停下来补的地方。这三问就是一份最小清单，可以直接放进自己的迁移流程，它不依赖具体项目，也不依赖具体框架。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：常见问题；本节流程回顾图（按样章 §9.2.5 体例）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「实现与测试流程回顾」流程图]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：issue（删除旧接口）、记忆时间线（构建排查）]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=124--持续改进>12.4  持续改进<a href=#124--持续改进 class=hash-link aria-label="12.4  持续改进的直接链接" title="12.4  持续改进的直接链接" translate=no>​</a></h2>
-<p>本节把提炼过程中的决策与问题固化为 ADR 与技能，并总结「框架会随时间演进」的维护方法。</p>
+<p>本节把提炼过程中的决策与问题固化为 ADR 与技能，并总结「框架会随时间演进」的维护方法。持续改进要解决的不是「这次怎么改对」，而是「下一次同类改动能不能少犯一遍」。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1241--背景与动机>12.4.1  背景与动机<a href=#1241--背景与动机 class=hash-link aria-label="12.4.1  背景与动机的直接链接" title="12.4.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>框架的生命周期长于单次任务，决策若不落纸，下一轮就只能反复重问；做法若不固化，同类失效就会重复出现。因此持续改进的对象有两类：决策写成架构决策记录，做法固化成技能，框架才能随项目演进。</p>
+<p>框架的生命周期长于单次任务，决策若不落纸，下一轮就只能反复重问；做法若不固化，同类失效就会重复出现。因此持续改进的对象有两类：决策写成架构决策记录，做法固化成技能，框架才能随项目演进。两者的分工也应说清：决策记录回答「为什么这样做」，技能回答「怎么做」，清单回答「做到什么算完」。</p>
+<p>什么样的决策值得写进 ADR，判据是「换一个人来做，会做出不同选择」。这一类决策通常涉及代价权衡——为什么分这么多层、为什么并发语义要用 CAS 表述、为什么某个模块不进框架；把当时的约束与放弃的选项一并写下，后来者才知道这条规矩的边界在哪里，而不是把它当成不可解释的教条。这类记录不需要写长，但必须写清约束、选项与被放弃的理由，三者缺一，后来者就无法判断这条规矩是否仍然成立。</p>
+<p>技能固化的触发条件则更朴素：同一套动作做了第二遍。第一次靠对话一步步走通，说明这条路可行；第二次还要从头交代一遍，说明该把它写成固定的流程了。固化时把「发现一个问题就补一项」的检查条目一并写进去，技能才会随着使用变厚——它是被用过之后长出来的，而不是一次写成的。固化技能的成本主要在验收：技能跑通一次不算数，要在另一处场景里再跑一次，才说明它没有把当时的偶然条件写死。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：哪些决策值得写成 ADR、技能固化的触发条件]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「决策—技能—框架演进」关系示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：决策记录（框架相关架构决策记录）、文档（迁移五阶段方案）、变更记录（框架迁移、网络层迁移）、记忆时间线（长任务期）、素材增量（抽包边界规则化、系统级重写作对照）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1242--完整实战对话>12.4.2  完整实战对话<a href=#1242--完整实战对话 class=hash-link aria-label="12.4.2  完整实战对话的直接链接" title="12.4.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 5 条：</p>
-<ol>
-<li class="">长任务拆分：单个会话过长会触发上下文溢出与成本失控，长迁移按阶段分会话，每段带前提交接。</li>
-<li class="">清点被截断的教训：删除一个模块的引用必须覆盖四源——直接引用、包内相对引用、包名引用、配置与路径映射；清点结果禁止用截断方式取。</li>
-<li class="">模块级变量迁入状态：逐项判 MOVE 或 KEEP，分批判定、逐批独立复验，每批留检查点。</li>
-<li class="">工装不进提交：为迁移临时搭的路径映射工装只在本机生效，验证方式是其改动在提交中为空。</li>
-<li class="">边界规则化与重写取舍：抽包时把边界收成一条唯一禁令（不得依赖上层前端包，其余依赖放开）；系统级重写（可扩展到多人联网的单机重写）与本章「从既有项目抽公共层」方向不同，只作对照、标注待确认。</li>
-</ol>
+<p>五轮的分法与前面相同，仍以人重新开口为界；不同的是这五轮的产出形态——它们落地的都是能留在流程里的条文：一条分段交接的做法、一条检查项、一张判定表、一条验证方式、一条禁令。前四轮把已经确认的判断写进流程与规范，只有最后一轮涉及归类，需要人做取舍。判断一旦写成条文，复核时就不必再回到对话里找原话。</p>
+<p><strong>第 1 轮　长任务分段与会话交接</strong></p>
+<p>人提出的是长任务的老问题：单个会话过长会触发上下文溢出，成本也会失控。分段的时机由人定——看上下文是否已经开始漂移、上一段的结论是否还能被准确复述；分段不是重来，每一段都要能接上上一段的产物。</p>
+<p>调度智能体在每段开头重述上一段的结论与约束，再交给代码智能体执行；重述这件事写在任务说明里，不靠它自己想起来。代码智能体按这一段的范围做，人按上一段留下的前提核对它有没有跑偏。</p>
+<p>这一轮的产出是一条分段交接的做法：段与段之间以结论与约束相连，而不是以对话历史相连。换到别的项目，长迁移都可以按同样的方式切段——切的是会话，接的是产物。</p>
+<p><strong>第 2 轮　被截断的清点怎么长成固定检查项</strong></p>
+<p>这一轮不再重述清点的过程（那一次经过见 12.3.2 第 3 轮），只处理它留下的问题：一次靠人当场发现的漏，怎样变成每次都会自动被问到的检查项。人给出的要求是把「这一次注意了」改成「每次都查」——四类引用来源逐项列出，结果不得截断。</p>
+<p>调度智能体把这条要求从当次的任务说明里提出来，挂进流程的固定检查项：此后每一次删旧接口前的清点都按同一条判据核对，不依赖谁记得。代码智能体补上逐项列出的输出，调度智能体独立复验计数，核对只在清单与改动之间做。</p>
+<p>这一轮的产出是一条长在流程里的检查项，而不是一句提醒。两者的区别在于覆盖面：提醒只对听到的人有效，检查项对每一次执行都有效。这一类错没有报错、只有对照清单才看得出少了一路，所以只有挂在固定位置才拦得住。</p>
+<p><strong>第 3 轮　模块级变量迁入状态的分批判定</strong></p>
+<p>人要求把模块级变量迁入状态时逐项判定：每个变量判 MOVE 或 KEEP，分批判定、逐批独立复验，每批留一个检查点。判 MOVE 的依据是这个变量是否需要被保存与恢复、是否跨模块共享；判 KEEP 的依据是它只在单次调用内存活。</p>
+<p>调度智能体把判定表整理成文档，代码智能体按批执行，调度智能体在每批结束时复验一次，检查点留在判定表上。逐项判而不是整文件判，是因为同一份文件里常常两种变量混着：一部分要保存，一部分只在一次调用里用。</p>
+<p>这一轮的产出是一张 MOVE 与 KEEP 的判定表，它既是这一轮的执行清单，也是同类重构时可以直接对照的检查表。换到别的项目，判定依据可以照用：需要保存与恢复、跨模块共享的迁走，只在单次调用里存活的留下。</p>
+<p><strong>第 4 轮　工装不进提交</strong></p>
+<p>人要求为迁移临时搭的路径映射工装不进提交：工装只在本机生效，验证方式是它在提交里为空——提交内容里看不到工装，才算干净。这条要求看似细节，防的却是把本机路径带进仓库、让别人拉下来跑不通。</p>
+<p>调度智能体把它写成完成判据，代码智能体在提交前清掉工装，人核对提交内容。三件事都做完，这一轮才算结束：判据写了、工装清了、提交里查不到。</p>
+<p>这一轮的产出是一条可以照抄的验证方式：不看说得对不对，看提交里有没有。凡是「只在本机生效」的东西，都能用同一种方式核——它在不该出现的产物里为空。</p>
+<p><strong>第 5 轮　边界规则化与重写取舍</strong></p>
+<p>最后一轮涉及归类，也是本节唯一需要人做取舍的一轮：抽包时的边界规则，以及系统级重写与本章方向的区别。人把边界收成一条唯一禁令——不得依赖上层前端包，其余依赖放开；规则越少越容易记住，也越不容易被绕过。</p>
+<p>同时人给出一条界线：系统级重写（可扩展到多人联网的单机重写）与本章「从既有项目抽公共层」方向不同，放在这里只作对照。重写换掉的是实现，抽公共层保留实现、换掉的是耦合方式，两者不应当混作同一种方法。</p>
+<p>这一轮的产出是一条写进文档的禁令，加上一份写清方向差别的对照说明。五轮之中，只有这一轮涉及归类，其余四轮都是把已经确认的判断写进流程与规范——把判断写成条文，正是这一节所说的固化。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：ADR 模板与一份范例、技能固化产物、清点被截断的教训、MOVE/KEEP 判定规则与分批独立复验、工装不进提交的验证方式]</li>
 <li class=""><strong>图示</strong>：图 12-3 删旧接口 / 迁移的分阶段示意（含桶文件四源清点）（TODO [需新制]）</li>
@@ -178,45 +235,46 @@
 <p><strong>课堂互动</strong>：请读者就自己的项目做一次「同类引用的四源清点」——直接引用、包内相对引用、包名引用、配置与路径映射，缺一路就会漏改。</p>
 </blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1243--小结>12.4.3  小结<a href=#1243--小结 class=hash-link aria-label="12.4.3  小结的直接链接" title="12.4.3  小结的直接链接" translate=no>​</a></h3>
-<p>一句话：把决策写成 ADR、把做法固化成技能，抽象提纯的经验才不会随会话结束而消失。</p>
+<p>一句话：把决策写成 ADR、把做法固化成技能，抽象提纯的经验才不会随会话结束而消失。会话是会被压缩、会被遗忘的容器，留下来的只有落纸的那部分；一段提炼如果只存在于对话里，换一个会话就要重新解释一遍为什么这样做。沉淀物不必多，但必须能被找到、能被引用。</p>
+<p>判断沉淀是否有效，可以看它能不能被直接引用：一条 ADR 应当能被下一个任务直接引用为约束，一段技能应当能被直接调用而无需再交代步骤。如果一份记录写完之后，别人读了还是要问同样的问题，那它记的是过程，不是决策；因此衡量沉淀物的标准不是篇幅，而是它能否替代一次口头解释。</p>
+<p>沉淀的落点也要选对。决策进决策记录，做法进技能，逐条的检查项进清单，三者的读者不同——决策记录给后来做同类判断的人看，技能给执行的人用，清单给验收的人勾。放到同一个文件里，谁都找不到自己需要的那一段；分开之后，每一份都短到可以真正被读完。分法本身也要稳定——同类内容每次落在同一处，下一次派工才知道去哪里取。</p>
 <ul>
 <li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 <li class=""><strong>图示</strong>：无独立图表（表号待第二遍统一）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：决策记录（框架相关架构决策记录）、文档（迁移五阶段方案）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1244--成果展示>12.4.4  成果展示<a href=#1244--成果展示 class=hash-link aria-label="12.4.4  成果展示的直接链接" title="12.4.4  成果展示的直接链接" translate=no>​</a></h3>
-<p>这一节沉淀的是三类可复用物：框架相关 ADR（含一份范例）、技能固化产物、以及模块级变量迁入状态的 MOVE/KEEP 判定表（表 12-4）。</p>
+<p>这一节沉淀的是三类可复用物：框架相关 ADR（含一份范例）、技能固化产物、以及模块级变量迁入状态的 MOVE/KEEP 判定表（表 12-4）。这三类产物都属于「下一次可以直接拿来用」的东西，而不是这一次任务的总结；判断标准也很直接：下一个人拿到它，能不能省掉一轮解释。</p>
+<p>三类产物各有各的用法。ADR 在方案阶段当约束读，用来判断新需求是否越过已定的边界；技能在执行阶段直接调用，省去重复交代流程；判定表则在同类重构时当检查表用，逐项确认哪些该迁、哪些该留；同一份记录，在这三个时刻会被读到三次。三者合起来，构成框架后续演进的依据，而不是一次任务的收尾材料。若某份产物迟迟没有被引用过，它多半是位置不对或粒度太粗，需要重新拆一次。</p>
+<p>衡量它们是否真的可用，看的是入口：下一次任务开始时，能不能在 Brief 里直接引用一条 ADR、调用一段技能、勾一遍判定表。如果每次都要重新翻找、重新解释，说明沉淀物虽然写了，却没有被放到能被使用的位置上；这时要调整的不是内容，而是命名与位置。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三类产物各取一条完整示例]</li>
 <li class=""><strong>图示</strong>：表 12-4 模块级变量迁入 state 的 MOVE/KEEP 判定表（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：决策记录（框架相关架构决策记录）、变更记录（框架迁移）、重构记录（模块级变量迁入状态）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1245--总结>12.4.5  总结<a href=#1245--总结 class=hash-link aria-label="12.4.5  总结的直接链接" title="12.4.5  总结的直接链接" translate=no>​</a></h3>
-<p>迁移判据：同类改动第二次出现时，先判断是缺清单、缺技能还是缺工具，再决定写哪一种沉淀物。抽包边界可收成一条唯一禁令（不得依赖上层前端包，其余依赖放开）；系统级重写与抽公共层方向不同，只作对照。</p>
+<p>迁移判据：同类改动第二次出现时，先判断是缺清单、缺技能还是缺工具，再决定写哪一种沉淀物。抽包边界可收成一条唯一禁令（不得依赖上层前端包，其余依赖放开）；系统级重写与抽公共层方向不同，只作对照。判据的顺序也有讲究：先看有没有可查的清单，再看有没有可调用的技能，最后才考虑做成工具；顺序反了，往往会用最贵的方式解决最便宜的问题。</p>
+<p>这条判据的用处在于避免「一律写成文档」：缺清单，把检查项补进清单最快；缺技能，把流程固化成可调用的一段；缺工具，则应当让脚本替人做掉这一步。三种沉淀物的寿命与维护成本不同，选错会让后续的维护量白白增加；工具化最贵，也最容易过早——只在两次里出现过一次的做法，做成工具反而增加维护量。常见偏差是把一次性的操作也固化成技能，结果技能里塞满只在当时成立的假设；应对办法是固化前先问「这套动作还会做第三遍吗」，答不上来就先只写清单。</p>
+<p>框架的演进也因此有了节奏：每一次同类改动都会往清单里补一条、在技能里改一步、或在决策记录里加一段，累积到一定程度，下一次提炼的起点就比这一次高；这是本章所说的「演进」的全部含义。这正是「持续改进」在框架语境下的含义——改进的不是某段代码，而是下一次动手前手里的依据；这也是把经验留在项目里最经济的方式：改动小、可撤回、可累积。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：常见问题；本节流程回顾图（按样章 §9.5.5 体例）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「持续改进流程回顾」流程图]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：文档（迁移五阶段方案）、决策记录（框架相关架构决策记录）]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=125--本章小结>12.5  本章小结<a href=#125--本章小结 class=hash-link aria-label="12.5  本章小结的直接链接" title="12.5  本章小结的直接链接" translate=no>​</a></h2>
-<p>本章从第 11 章的多人游戏里提炼出一个可复用的网络框架，走完了需求分析 → 框架设计 → 实现与测试 → 持续改进。回头看，可以带走的是「框架级抽象靠什么赢」这一条判断线。</p>
+<p>本章从第 11 章的多人游戏里提炼出一个可复用的网络框架，走完了需求分析 → 框架设计 → 实现与测试 → 持续改进。回头看，可以带走的是「框架级抽象靠什么赢」这一条判断线：不是代码量，而是契约、决策记录与分期迁移。</p>
 <p><strong>本章讲解了哪些知识点</strong></p>
-<ul>
-<li class="">先有实战、再抽象：框架是从第 11 章的游戏里提炼出来的，不是从零设计的。</li>
-<li class="">框架级抽象靠契约先行：规格 + ADR 写下来，才能派生测试、约束实现、支撑分期迁移。</li>
-<li class="">删旧结构比加新代码更危险：清点要全（四源）、迁移要分期、每期要独立复验。</li>
-</ul>
-<p>TODO [第二遍：按样章 §9.6 口径，把「本章讲解了哪些知识点」扩写为完整段落]</p>
+<p>本章讲解的知识点围绕一条链展开。需求分析阶段要回答「哪些重复值得收口、收口到哪一层为止」，产出目标清单与边界清单，分别决定模块划分与迁移分期；框架设计阶段要先把分层、依赖方向与行为规格写下来，让实现与测试都从规格派生，并发场景用 CAS 一类的契约表述固定语义；实现与测试阶段要面对迁移的破坏面，把工作切成可独立验收的分期，删旧接口之前完成四源清点，每期由调度智能体独立复验；持续改进阶段把决策写成 ADR、把做法固化成技能，让框架能随项目演进。贯穿全章的失效形态有三种：参考设计误用、口头答应未落地、清点被截断——它们的共同点是「自述与实际不一致」，所以复验必须独立进行。这些方法不依赖具体项目，任何「先在项目里用了、再抽成公共层」的提炼都可以照这个顺序走。与其他案例章不同的是，本章的核心证据不是某一次上线，而是每一次分期留下的契约、清点与验收记录——它们说明这套流程为什么能让一个已上线的项目在不停摆的前提下换掉自己的公共层。</p>
 <p><strong>3句方法论金句</strong></p>
-<p>（1）「从写代码变成了判断代码。」TODO [第二遍：补本章对应说明]
-（2）「你是主厨，不是一般厨师。」TODO [第二遍：补本章对应说明]
-（3）「AI 是发动机，方向盘在驾驶员手里。」TODO [第二遍：补本章对应说明]</p>
+<p>（1）「从写代码变成了判断代码。」 提炼框架时，人做的多是判断：哪些层该删、哪一份清点才算覆盖、实现与规格哪一个错了。代码智能体负责改，调度智能体负责派工与复验，判断留给人。</p>
+<p>（2）「你是主厨，不是一般厨师。」 抽什么进框架、边界画在哪里、什么时候开始删除，这些决定定的是整桌菜的样子；执行得再快，也替代不了这几步判断。</p>
+<p>（3）「AI 是发动机，方向盘在驾驶员手里。」 智能体能给出完整的分层草案，也能把迁移推进得很快，但往哪个方向推、推到哪一期停，由人决定。</p>
 <p><strong>核心工作流回顾</strong></p>
-<p>重复实现的清点 → 目标与边界 → 契约先行（规格 + ADR）→ 分期迁移 → 删旧接口 → 决策与做法沉淀。TODO [第二遍：补核心工作流回顾段落与流程图，对应样章 §9.2.5 体例]</p>
-<p><strong>本章电子资料</strong></p>
-<p>提炼过程的早期探索与各阶段改动记录整理在随书电子资料中，正文只作背景引用。TODO [电子资料位置：条目名与索引口径待补]</p>
+<p>重复实现的清点 → 目标与边界 → 契约先行（规格 + ADR）→ 分期迁移 → 删旧接口 → 决策与做法沉淀。这条链路里，前两步决定「要不要抽、抽到哪」，中间两步决定「按什么标准抽、按什么节奏换」，最后一步决定这次提炼能不能被下一个项目直接接过去。每一步的产出物都是下一步的前提：边界清单进 Brief，契约派生测试，分期清单调度派工，决策记录反过来约束后续方案；任何一步的产出缺失，后面的判断都会重新退回到凭印象讨论。走完这条链之后，框架才具备被第二个项目接入的条件——接口有契约可查，迁移有清单可循，决策有记录可依；这也是判断一次提炼是否完成的唯一标准：不是改了多少文件，而是这些材料是否齐备、是否经得起别人复核。</p>
+<p>从零开发的案例到此告一段落；接下来两章把前面反复出现的做法固化成可自主运行的工作流：第 13 章把「线上报错到修复上线」的过程串成一条能自己跑的链路，第 14 章把同一条思路用到自动写博文。两章的共同问题是「一条链路怎样才算成立」，而答案的形态本章已经给过——可核对的契约、可回答是或否的判据。</p>
+<p><strong>本章电子资料</strong>：提炼过程的早期探索与各阶段改动记录整理在随书电子资料中，正文只作背景引用；条目按改动族编排，便于做同类提炼的读者按需查阅。电子资料按改动族组织，包含方案与决策记录、各阶段改动记录、规格与测试的对应样本，以及可复用的检查条目；条目名称与索引口径见电子资料：第 12 章补充记录；名称与附录 A.2 一致，随本书配套仓库按章发布。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章-todo-与待补清单>本章 TODO 与待补清单<a href=#本章-todo-与待补清单 class=hash-link aria-label="本章 TODO 与待补清单的直接链接" title="本章 TODO 与待补清单的直接链接" translate=no>​</a></h2>
-<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>现约 9.6k 字 → 第二遍扩写（开源书，不卡页数）<td>第一遍只给结构<tr><td style=text-align:center>2<td>12.1~12.4<td>已确认<td>12.1~12.4 已由重构流程与素材补齐（无需补）<td>大纲 §五 第 1 条（🟡 已补齐）<tr><td style=text-align:center>3<td>全章<td>已确认<td>章名已定为「从多人联网游戏中提出网络框架」，语义为提炼而非从零造框架<td>大纲 §五 第 2 条<tr><td style=text-align:center>4<td>12.4<td>待兄弟确认<td>前端通用重构三则（移除桶文件 / 模块级变量迁入 state / 路径映射工装不进提交）属前端通用重构，非网络框架本体；是留在本章作「删旧结构」印证，还是移入第 8 章<td>大纲 §五 第 3 条<tr><td style=text-align:center>5<td>全章<td>待兄弟确认<td>框架包源码可引用程度（书中只引用、不收录；正文不出现包路径）<td>大纲 §五 第 4 条<tr><td style=text-align:center>6<td>12.2、12.3<td>待兄弟确认<td>Phase 0-5 的分期命名与正文呈现详略<td>大纲 §五 第 5 条<tr><td style=text-align:center>7<td>12.1.2、12.2.2、12.3.2、12.4.2<td>案例<td>各节「AI 交互展示」按样章 §9.2.2「第 X 轮对话」体例补多轮对话<td>大纲 §二 必备要素 4；案例章要求<tr><td style=text-align:center>8<td>12.1.2、12.2.2、12.3.2<td>素材缺口<td>对话原文锚点（痛点清点、目标边界确认、参考设计误用的纠偏轮次）缺失，仅有 changes/issue 摘要<td>无对话素材<tr><td style=text-align:center>9<td>12.1.1、12.1.3、12.2.2、12.3.2<td>图表<td>「网络逻辑散落现状图」「目标/边界对照表」「改动族与电子资料对照表」「规格—实现—测试对齐」「删旧接口破坏面」五张示意图待新制<td>大纲 §四 未列，正文缺图<tr><td style=text-align:center>10<td>12.2.1、12.2.2、12.4.2、12.2.4、12.3.4、12.4.4<td>图表<td>图 12-1 全流程图、图 12-2 分层依赖图、图 12-3 迁移分阶段示意、表 12-2 契约示例、表 12-3 迁移清单、表 12-4 MOVE/KEEP 判定表待新制<td>大纲 §四 图表规划（需新制）<tr><td style=text-align:center>11<td>12.2.4、12.3.2<td>素材锚点<td>规格（Specs）文件与测试用例的对应关系需回原仓库取样，正文只引用不收录<td>大纲 §五 第 4 条延伸<tr><td style=text-align:center>12<td>12.4.2、12.4.4<td>素材锚点<td>需要一份 ADR 范例与技能固化产物条目；「移除桶文件」「模块级变量迁入状态」的案例证据需脱敏后落为方法例<td>大纲 §三 12.4 内容级素材<tr><td style=text-align:center>13<td>全章<td>图表<td>表号顺延待第二遍统一：学习路线图占用表 12-1，大纲图表规划的表 12-1/14-2/14-3 顺延为表 12-2/14-3/14-4；其余新增示意图暂不编号<td>模板约定（表 X-1 为学习路线图）<tr><td style=text-align:center>14<td>全章<td>素材锚点<td>本章素材清单（changes / issue / 记忆时间线来源名）需在第二遍逐条落到正文对应小节<td>案例章要求第 10 条<tr><td style=text-align:center>15<td>12.1.3<td>待兄弟确认<td>电子资料清单的范围口径：早期提取类 changes（管线增强、房间服务抽象与重设计、网络库封装）是否全部列入<td>大纲 §五 第 4 条延伸<tr><td style=text-align:center>16<td>12.1~12.4 各节「总结」<td>素材缺口<td>各节「总结」的常见问题（迁移判据之外的失效表现与应对）尚未成文<td>无对应素材<tr><td style=text-align:center>17<td>12.2.4、12.3.4、12.4.4<td>图表<td>成果展示所需的契约示例表、清单表与 ADR 范例待补<td>无现成表格素材<tr><td style=text-align:center>18<td>12.2.3、12.3.3、12.4.3、12.2.5、12.3.5、12.4.5<td>图表<td>各节「小结」知识要点表与「总结」流程回顾图按样章 §9.2.3／§9.2.5 体例新制<td>结构口径要求（主题节五小节）<tr><td style=text-align:center>19<td>12.4.1、12.4.2<td>素材增量<td>抽包边界规则化（唯一禁令：不得依赖上层前端包，其余依赖放开）待第二遍回查原文并泛化为可迁移规则<td>素材增量索引 §五 E（第 12 章）<tr><td style=text-align:center>20<td>12.4.2<td>待兄弟确认<td>系统级重写（可扩展到多人联网的单机重写）与本章「抽公共层」方向不同，只能作对照；是否入书待确认<td>素材增量索引 §五 E（第 12 章）<tr><td style=text-align:center>21<td>12.5、12.2.3~12.4.3<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）与各主题节「本节知识要点」表待第二遍补齐<td>样章 §9.6、§9.2.3 体例<tr><td style=text-align:center>22<td>章末<td>素材来源<td>「本章素材来源」段已补（泛化，不带真实日期 / 编号），第二遍按条目回填正文锚点<td>案例章要求第 10 条（原 TODO 13）</table>
+<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>现约 9.6k 字 → 第三遍扩写（开源书，不卡页数）<td>第一遍只给结构<tr><td style=text-align:center>2<td>12.1~12.4<td>已确认<td>12.1~12.4 已由重构流程与素材补齐（无需补）<td>大纲 §五 第 1 条（🟡 已补齐）<tr><td style=text-align:center>3<td>全章<td>已确认<td>章名已定为「从多人联网游戏中提出网络框架」，语义为提炼而非从零造框架<td>大纲 §五 第 2 条<tr><td style=text-align:center>4<td>12.4<td>待兄弟确认<td>前端通用重构三则（移除桶文件 / 模块级变量迁入 state / 路径映射工装不进提交）属前端通用重构，非网络框架本体；是留在本章作「删旧结构」印证，还是移入第 8 章<td>大纲 §五 第 3 条<tr><td style=text-align:center>5<td>全章<td>待兄弟确认<td>框架包源码可引用程度（书中只引用、不收录；正文不出现包路径）<td>大纲 §五 第 4 条<tr><td style=text-align:center>6<td>12.2、12.3<td>待兄弟确认<td>Phase 0-5 的分期命名与正文呈现详略<td>大纲 §五 第 5 条<tr><td style=text-align:center>7<td>12.1.2、12.2.2、12.3.2、12.4.2<td>案例<td>各节「AI 交互展示」按样章 §9.2.2「第 X 轮对话」体例补多轮对话<td>大纲 §二 必备要素 4；案例章要求<tr><td style=text-align:center>8<td>12.1.2、12.2.2、12.3.2<td>素材缺口<td>对话原文锚点（痛点清点、目标边界确认、参考设计误用的纠偏轮次）缺失，仅有 changes/issue 摘要<td>无对话素材<tr><td style=text-align:center>9<td>12.1.1、12.1.3、12.2.2、12.3.2<td>图表<td>「网络逻辑散落现状图」「目标/边界对照表」「改动族与电子资料对照表」「规格—实现—测试对齐」「删旧接口破坏面」五张示意图待新制<td>大纲 §四 未列，正文缺图<tr><td style=text-align:center>10<td>12.2.1、12.2.2、12.4.2、12.2.4、12.3.4、12.4.4<td>图表<td>图 12-1 全流程图、图 12-2 分层依赖图、图 12-3 迁移分阶段示意、表 12-2 契约示例、表 12-3 迁移清单、表 12-4 MOVE/KEEP 判定表待新制<td>大纲 §四 图表规划（需新制）<tr><td style=text-align:center>11<td>12.2.4、12.3.2<td>素材锚点<td>规格（Specs）文件与测试用例的对应关系需回原仓库取样，正文只引用不收录<td>大纲 §五 第 4 条延伸<tr><td style=text-align:center>12<td>12.4.2、12.4.4<td>素材锚点<td>需要一份 ADR 范例与技能固化产物条目；「移除桶文件」「模块级变量迁入状态」的案例证据需脱敏后落为方法例<td>大纲 §三 12.4 内容级素材<tr><td style=text-align:center>13<td>全章<td>图表<td>表号顺延待第二遍统一：学习路线图占用表 12-1，大纲图表规划的表 12-1 顺延为表 12-2、表 12-2 顺延为表 12-3、表 12-3 顺延为表 12-4；其余新增示意图暂不编号<td>模板约定（表 X-1 为学习路线图）<tr><td style=text-align:center>14<td>全章<td>素材锚点<td>本章素材清单（changes / issue / 记忆时间线来源名）需在第二遍逐条落到正文对应小节<td>案例章要求第 10 条<tr><td style=text-align:center>15<td>12.1.3<td>待兄弟确认<td>电子资料清单的范围口径：早期提取类 changes（管线增强、房间服务抽象与重设计、网络库封装）是否全部列入<td>大纲 §五 第 4 条延伸<tr><td style=text-align:center>16<td>12.1~12.4 各节「总结」<td>素材缺口<td>各节「总结」的常见问题（迁移判据之外的失效表现与应对）尚未成文<td>无对应素材<tr><td style=text-align:center>17<td>12.2.4、12.3.4、12.4.4<td>图表<td>成果展示所需的契约示例表、清单表与 ADR 范例待补<td>无现成表格素材<tr><td style=text-align:center>18<td>12.2.3、12.3.3、12.4.3、12.2.5、12.3.5、12.4.5<td>图表<td>各节「小结」知识要点表与「总结」流程回顾图按样章 §9.2.3／§9.2.5 体例新制<td>结构口径要求（主题节五小节）<tr><td style=text-align:center>19<td>12.4.1、12.4.2<td>素材增量<td>抽包边界规则化（唯一禁令：不得依赖上层前端包，其余依赖放开）待第二遍回查原文并泛化为可迁移规则<td>素材增量索引 §五 E（第 12 章）<tr><td style=text-align:center>20<td>12.4.2<td>待兄弟确认<td>系统级重写（可扩展到多人联网的单机重写）与本章「抽公共层」方向不同，只能作对照；是否入书待确认<td>素材增量索引 §五 E（第 12 章）<tr><td style=text-align:center>21<td>12.5、12.2.3~12.4.3<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）与各主题节「本节知识要点」表待第二遍补齐<td>样章 §9.6、§9.2.3 体例<tr><td style=text-align:center>22<td>章末<td>素材来源<td>「本章素材来源」段已补（泛化，不带真实日期 / 编号），第二遍按条目回填正文锚点<td>案例章要求第 10 条（原 TODO 13）</table>
 <p><strong>本章素材来源（泛化，不带真实日期 / 编号）</strong></p>
 <ul>
 <li class="">变更记录：网络层迁移、房间服务网络层抽象与重设计、服务端网络库封装、网络层抽取、前端管线增强、框架迁移、网络层重构、网络延迟、发布产物名失配修复</li>

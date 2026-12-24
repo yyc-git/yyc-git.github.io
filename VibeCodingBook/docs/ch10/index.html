@@ -1,75 +1,104 @@
-<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch10" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第10章 从零开发 VMD 物理烘焙工具 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch10 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第10章  从零开发 VMD 物理烘焙工具 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch10 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch10 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch10 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch10","name":"第10章  从零开发 VMD 物理烘焙工具","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.f2a55fab.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
+<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch10" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第10章 从零开发 VMD 物理烘焙工具 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch10 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第10章  从零开发 VMD 物理烘焙工具 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><meta data-rh=true property=og:description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch10 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch10 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch10 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch10","name":"第10章  从零开发 VMD 物理烘焙工具","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.18c12b22.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
 <symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><link rel=preload as=image href=/VibeCodingBook/img/logo.png /><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><div class=navbar__logo><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--light_NVdE"/><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"/></div><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=true href=/VibeCodingBook/docs/ch01><span class=categoryLinkLabel_W154>第一部分  理论</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role=button aria-expanded=true href=/VibeCodingBook/docs/ch07><span class=categoryLinkLabel_W154>第二部分  案例</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发多人联网游戏</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  构建自动修复 Bug 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动写博文工作流</span></a></ul></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><span class=breadcrumbs__link>第二部分  案例</span><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第10章  从零开发 VMD 物理烘焙工具</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
-<p>第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）
-标题来源：<code>contents/目录/目录_2026_12_24_修订版.md</code>（1/2 级标题逐字照抄，编号后空两格，标题末尾无标点；3 级标题按样章（第 9 章）骨架统一为五段式）
+<p>第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数
+标题来源：<code>contents/目录/目录_2026_12_24_修订版7.md</code>（1/2/3 级标题逐字照抄，编号后空两格，标题末尾无标点）
 内容来源：<code>contents/第一遍/2026-10-10-案例章大纲.md</code> 第 733~972 行（案例章 → <code>2026-10-10-案例章大纲.md</code>）
 结构：按样章（第 9 章）骨架重组——章首导读 + 学习/技能目标，正文五节，每节「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」，章末小结 + 本章 TODO
 素材增量：见 笔记/章节笔记/2026-12-21-素材增量索引（10-10至12-21）.md 与 2026-12-21-技能与机制变更.md</p>
 </blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章导读>本章导读<a href=#本章导读 class=hash-link aria-label=本章导读的直接链接 title=本章导读的直接链接 translate=no>​</a></h2>
-<p>本章是全书唯一的「算法密集型工具」从零开发案例：离线把实时运行的物理模拟烘成一段动作数据文件（Vocaloid Motion Data，VMD），让中低性能档位不必实时计算物理也能播出一致的裙摆与头发。与第 9 章只做正确性不同，本章在从零开发中同时主攻「算法正确性 + 并行与性能优化 + 开源迭代」。它回答的问题是：当优化对象自带不确定性（并行调度、浮点、引擎实现差异）时，人靠什么证明「结果等价」且「确实更快」。</p>
-<p>全章按「需求分析 → 核心实现 → 测试与验证 → 交付与开源 → 持续改进」五节展开，每节沿「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」同一条线索推进。</p>
+<p>本章是全书唯一的「算法密集型工具」从零开发案例：在离线环境里把实时运行的物理模拟烘成一段动作数据文件（Vocaloid Motion Data，VMD），让中低性能档位不必实时计算物理，也能播出一致的裙摆与头发。与第 9 章只做正确性不同，本章在从零开发中同时主攻三件事：算法正确性、并行与性能优化、开源之后的持续维护。</p>
+<p>优化对象自带不确定性，是本章与前面案例的根本差别。并行怎么调度、浮点怎么累积、同一套参数在两套引擎实现下行为是否相同，都会让「两次运行结果一致」从默认成立变成需要证明的命题。本章的取景因此落在「因」上：人给约束、定判据、做取舍，智能体穷举方案、写实现、跑取证。</p>
+<p>它回答的问题是：当优化对象自带不确定性时，人靠什么证明「结果等价」且「确实更快」。读完之后，读者应当能把这套「先立基线、再验等价、后测速度、固化为回归项」的做法搬到自己的计算密集任务上。这一套顺序与具体引擎无关，换一种逐帧产出的数据也一样成立。</p>
+<p>全章按「需求分析 → 核心实现 → 测试与验证 → 交付与开源 → 持续改进」五节展开，每节沿「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」同一条线索推进。其中「完整实战对话」按多轮迭代的过程骨架（第 N 轮）展开：分轮交代人怎么提需求、调度智能体怎么把需求写成任务说明、代码智能体怎么回应、人依据什么纠偏与验收。</p>
+<p>阅读时可以把注意力放在三处转折上：判据从观感换成可测的量，验收从一次比对变成随工具发布的方法，口径从数量换成分布。这三处转折都不是智能体自己提出的，而是人在看到现象之后改的，它们构成这一章真正的方法论部分。</p>
 <p><strong>表 10-1  本章学习路线图</strong></p>
 <table><thead><tr><th>阶段<th>目标<th>难度<tbody><tr><td>需求分析<td>从实时物理的性能与一致性痛点收敛出离线烘焙的功能与精度边界<td>★★<tr><td>核心实现<td>首帧与预热、参数语义、坐标系约定的多轮纠偏；单线程到固定并发池<td>★★★<tr><td>测试与验证<td>结果等价比对与性能基准，凸包类边界的多指标验收<td>★★★<tr><td>交付与开源<td>打包、使用说明、开源发布与按反馈迭代<td>★★★<tr><td>持续改进<td>并行度、精度、跨端一致性三条改进路径与验收口径演进<td>★★</table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=学习目标>学习目标<a href=#学习目标 class=hash-link aria-label=学习目标的直接链接 title=学习目标的直接链接 translate=no>​</a></h2>
-<p>（1）理解算法密集型工具的规格化需求分析：把性能痛点收敛成「离线烘焙」的功能与精度边界（对应 6.1.1 需求分析与规格）。</p>
-<p>（2）掌握性能类工具的验证口径：结果等价靠比对，性能达标靠基准，二者都要可复现。</p>
-<p>（3）理解并行化改动的拆解方式与风险点（竞态、超时、错误隔离），以及开源后持续迭代的形态。</p>
+<p>（1）理解算法密集型工具的规格化需求分析：把性能痛点收敛成「离线烘焙」的功能与精度边界（对应 6.1.1 需求分析与规格）。不追求功能清单齐全，只求边界清楚、判据可写，因为后面的每一轮验收都建立在这份边界上。</p>
+<p>（2）掌握性能类工具的验证口径：结果等价靠比对，性能达标靠基准，二者都要可复现。结果等价的判定要落到具体可比对的量上，性能的判定要落到能被别人复跑的基准表上。两者的记录都要能被别人复跑，否则只是当时的一种说法。</p>
+<p>（3）理解并行化改动的拆解方式与风险点（竞态、超时、错误隔离），以及开源后持续迭代的形态。并行改动之前先要能证明不改结果，开源之后迭代的主体是使用者的反馈。把这两件事看清，就能判断一个工具是在维护中还是在停摆。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=技能目标>技能目标<a href=#技能目标 class=hash-link aria-label=技能目标的直接链接 title=技能目标的直接链接 translate=no>​</a></h2>
-<p>（1）能把一个计算密集任务写成「输入 → 逐帧输出」的可比对流水线，并定义清楚可比对的量。</p>
-<p>（2）能把串行批处理改造成固定并发池，给出等价性证据与加速比数字。</p>
-<p>（3）能建立性能基准表并把它固化为可回归的验收项。</p>
+<p>（1）能把一个计算密集任务写成「输入 → 逐帧输出」的可比对流水线，并定义清楚可比对的量。具体做法是把「比什么」写成几条可判定的量：装配、帧数、姿态、位移与缩放。量定义得下来，后面的比对才有脚本可写。</p>
+<p>（2）能把串行批处理改造成固定并发池，给出等价性证据与加速比数字。并发池要带超时与错误隔离，验收顺序是先验产物一致、再测耗时。加速比要报相对倍数，并把机器与输入一起记下来，换一台机器也便于对照。这四项缺一项，对比就得重来。</p>
+<p>（3）能建立性能基准表并把它固化为可回归的验收项。基准表要连同测量口径一起记录：机器、模型、动作长度、是否冷启动。口径写全，数字才有互换的前提，也才能交给下一位执行者复跑。口径本身就是数字的一部分。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=101--需求分析>10.1  需求分析<a href=#101--需求分析 class=hash-link aria-label="10.1  需求分析的直接链接" title="10.1  需求分析的直接链接" translate=no>​</a></h2>
-<p>从「游戏里实时物理卡顿」切入，讲如何把性能痛点收敛成离线烘焙工具的功能与精度边界（对应 6.1.1 需求分析与规格）。</p>
+<p>从「游戏里实时物理卡顿」切入，讲如何把性能痛点收敛成离线烘焙工具的功能与精度边界（对应 6.1.1 需求分析与规格）。这一节按样章口径只作叙述、不展示对话轮次，重点是交代立项阶段人给约束、智能体列方案这一分工是怎么发生的，以及范围与不做清单为何要在动手之前写死。这一步的产出不是一份功能介绍，而是一份可验收的边界。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1011--背景与动机>10.1.1  背景与动机<a href=#1011--背景与动机 class=hash-link aria-label="10.1.1  背景与动机的直接链接" title="10.1.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>实时物理有两条痛点。一条是性能：单个角色的裙摆与头发由数百个刚体、数百条约束组成，一旦开启物理，帧率就往下掉，中低性能机型更明显。另一条是一致性：同一套物理参数在不同机型、不同档位下跑出的姿态并不一致，换一套引擎实现，行为还会再偏一次。两条痛点叠加的结果是，功能可以上线，体验却无法承诺，机型越多，承诺越难兑现。</p>
+<p>立项时人没有直接给出方案，而是让智能体把可选方向穷举出来：实时降频、按档位门控、精简刚体数量、离线烘焙，逐条列出代价与收益。取舍的判据收敛到一条：要不要结果可复现。实时降频与精简刚体都在「运行时算」，省的是当下的开销，机型差异依然存在；离线烘焙把「运行时算」换成「离线算一次、播放时只读数据」，结果可复现，代价是多出一条数据管线。团队据此定下以离线烘焙为主、以档位门控为辅：高档位继续实时物理，中低档位播放烘焙产物。</p>
+<p>角色的三分在立项这一步就必须说清。人给约束：结果要可复现，高档位的体验不能退化，工具不能侵入运行时的物理逻辑。调度智能体把这三条写成任务说明（Brief），再把「可行性判定 → 数据格式 → 烘焙链路」拆成可以分别交付的小任务。代码智能体承担方案枚举与实现，另按人的要求约定一条硬性分支：对没有物理数据的模型自动跳过烘焙，避免无谓的耗时。</p>
 <ul>
-<li class=""><strong>要点</strong>：实时物理有两条痛点：一是性能，单个角色数百刚体、数百约束，一开物理帧率就下降；二是一致性，不同机型、不同档位运行出的姿态不一致，同一套物理参数在两套引擎实现下行为也不同。做离线烘焙，是因为它把「运行时算」变成「离线算一次、播放时只读数据」，结果可复现。做法是让智能体穷举痛点与可选方向（降频、精简刚体、换求解器迭代、离线烘焙），再按「要不要结果可复现」收敛，并以离线烘焙为主、档位门控为辅；另约定对没有物理数据的模型自动跳过烘焙，避免无效耗时。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：四条路线（实时降频 / 档位门控 / 精简刚体 / 离线烘焙）的取舍表，说明为何以离线烘焙为主、档位门控为辅 + 无物理数据自动跳过烘焙的判定位置]</li>
 <li class=""><strong>图示</strong>：无独立图表（TODO [图表：痛点与优化路线取舍是否成图，待第二遍定]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（生成器原型、离线烘焙立项方案、物理优化调研与 A/B、档位门控）、issue（烘焙可行性、档位门控、物理耗时诊断）、记忆时间线（立项与物理优化过程）、参考资料（项目访谈整理）烘焙检查段]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1012--效果与功能>10.1.2  效果与功能<a href=#1012--效果与功能 class=hash-link aria-label="10.1.2  效果与功能的直接链接" title="10.1.2  效果与功能的直接链接" translate=no>​</a></h3>
+<p>工具的功能围绕「输入模型 + 原始动作 → 输出烘焙后的动作数据」这一条主线：输入侧读入模型与动作，中间侧可配置精度（抽帧上限、烘焙帧数）与并发数，输出侧写出一份与原始动作同构、游戏侧可以直接播放的数据文件。除逐帧烘焙之外，还提供了批量烘焙入口与浏览器内可预览的可视化烘焙页，后者用于在不启动游戏的前提下检查烘焙结果。</p>
+<p>比「做什么」更容易被忽略的是「不做什么」，项目在立项阶段就把不做清单写明了：不改游戏运行时的物理逻辑，让烘焙成为旁路而不是对运行时的侵入；不替代高档位的实时物理，实时与烘焙按档位并存。把不做的事写进范围，一方面防止实现过程自行扩张，另一方面让验收有明确边界：超出清单的功能即使做得出来，也不计入本期交付。</p>
+<p>工作流一侧同时确立了单一数据源：角色数据只有一个来源文件，新角色接入等于加一份配置、再跑一条命令走完全流程（这条流水线的六个步骤在 10.4 节展示）。单一数据源要解决的是多份数据互相覆盖的问题：当配置、模型、烘焙产物各维护一份清单时，改一个参数就要动三处，总有一处会漏；把入口收敛成一处，流程才能被一条命令复现，验收也才能对准同一份来源。</p>
 <ul>
-<li class=""><strong>要点</strong>：功能围绕「输入模型 + 原始动作 → 输出烘焙后的动作数据」这条主线：可配置精度（抽帧上限、烘焙帧数）、可配置并发的批量烘焙、浏览器内可预览的可视化烘焙页；不做的事也写明——不改游戏运行时物理逻辑，也不替代高档位的实时物理（高档位仍实时，中低档才走烘焙）。工作流侧确立单一数据源：角色数据只有一个来源文件，新角色 = 加一份配置 + 一条命令运行完全流程。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：功能清单与不做清单；可视化烘焙页的三项能力（与游戏同链路、可提速预览、多动画与多人物）]</li>
 <li class=""><strong>图示</strong>：图 10-1 烘焙工具从零开发与性能优化路线图（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（物理等价语义、压缩、可视化烘焙）、issue（可视化烘焙）、记忆时间线（工作流重构过程）、参考资料（项目访谈整理）单一数据源段]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1013--哪些功能在电子资料中可查>10.1.3  哪些功能在电子资料中可查<a href=#1013--哪些功能在电子资料中可查 class=hash-link aria-label="10.1.3  哪些功能在电子资料中可查的直接链接" title="10.1.3  哪些功能在电子资料中可查的直接链接" translate=no>​</a></h3>
+<p>工具从原型到稳定，改动数量远多于本章展开的四段。VMD 压缩与压缩加载、可视化烘焙的增强，以及凸包系列中与本章无关的部分，连同配套的 issue 与记忆时间线记录，一并整理在随书电子资料中，读者可按需查阅。</p>
+<p>查阅方式按三类来源组织：变更记录回答「改了什么、为什么改」，issue 回答「这次改动的验收判据是什么」，记忆时间线回答「当时的取舍过程是怎样的」。三类的详细清单与检索方式见电子资料：第 10 章补充记录；正文只按名称引用，不整段抄录。</p>
+<p>这样安排是为了不让正文变成功能目录。本章要讲的是这个工具被一轮轮迭代出来的方法——判据怎么定、纠偏依据什么、验收口径为什么会被改写；功能清单只用来支撑这几件事。这条界线划清之后，读正文时不会误以为本章漏了功能，查资料时也知道从哪里入手。</p>
 <ul>
-<li class=""><strong>要点</strong>：工具的其余改动（VMD 压缩与压缩加载、可视化烘焙增强、凸包系列中与本章无关的部分）连同配套的 issue 与记忆时间线记录，一并整理在随书电子资料中，读者可按需查阅。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：电子资料清单与检索方式（changes / issue / 记忆时间线三类来源）]</li>
 <li class=""><strong>图示</strong>：无独立图表</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：电子资料来源名清单（changes / issue / 记忆时间线）待第二遍核对归档位置]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1014--哪些功能接下来展示为什么选它们>10.1.4  哪些功能接下来展示，为什么选它们<a href=#1014--哪些功能接下来展示为什么选它们 class=hash-link aria-label="10.1.4  哪些功能接下来展示，为什么选它们的直接链接" title="10.1.4  哪些功能接下来展示，为什么选它们的直接链接" translate=no>​</a></h3>
+<p>本章接下来展示四段过程：10.2 核心实现、10.3 测试与验证、10.4 交付与开源、10.5 持续改进。选这四段，是因为它们分别对应算法密集型工具从零开发里跳不过去的四件事：烘焙结果正确、优化结论可证、能交给别人运行通过、开源后能持续迭代。</p>
+<p>四段之间有明确的依赖关系。没有等价证据，性能数字不成立，所以 10.2 的验收要在 10.3 固化成方法与基准；没有固化的比对与基准，交付出去的东西无法判断好坏，所以 10.3 的产物随工具一起进入 10.4；开源之后收到的每条反馈，又要回到同一套比对与基准里复现，这就是 10.5 的内容。</p>
+<p>阅读建议有两条路径。关心方法轮廓的读者可以先读 10.2.2 与 10.3.2 两段迭代骨架，再回看各自的小结与总结；关心细节的读者按节顺序读，每节末尾的总结都给出可迁移的判据与易错点。两条路径的共同结论是同一句话：先把判据写出来，再让智能体动手。</p>
 <ul>
-<li class=""><strong>要点</strong>：本章接下来展示四段过程：10.2 核心实现、10.3 测试与验证、10.4 交付与开源、10.5 持续改进。选这四段，是因为它们分别对应算法密集型工具从零开发里跳不过去的四件事：烘焙结果正确、优化结论可证、能交给别人运行通过、开源后能持续迭代。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：四段选段理由与全章路线图（图 10-1）逐段对应]</li>
 <li class=""><strong>图示</strong>：无独立图表（对应关系见图 10-1）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.2~10.5 各节素材]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=102--核心实现>10.2  核心实现<a href=#102--核心实现 class=hash-link aria-label="10.2  核心实现的直接链接" title="10.2  核心实现的直接链接" translate=no>​</a></h2>
-<p>烘焙算法实现与并行、性能优化两条线，突出「结果正确 + 运行得动」（对应原大纲 10.2.1 烘焙功能实现、10.2.2 并行处理与性能优化）。</p>
+<p>烘焙算法实现与并行处理、性能优化两条线，突出「结果正确 + 运行得动」。本节先交代两条线各自的诉求，再用一段多轮迭代骨架展示它们是谈出来的，最后给出成果与可迁移的判据。六轮迭代的走向也很清楚：先在单任务内省，再在任务之间并行。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1021--背景与动机>10.2.1  背景与动机<a href=#1021--背景与动机 class=hash-link aria-label="10.2.1  背景与动机的直接链接" title="10.2.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>烘焙主线是离线逐帧模拟：读入模型与原始动作，在 Node 环境用物理引擎（Ammo.js）逐帧推进，把每一帧的骨骼姿态写成动作数据；游戏侧关闭实时物理，直接播放这份数据。链路一旦成形，剩下的问题都落在「每一帧算得对不对」上，而这个问题在离线环境里是可以反复重算、逐帧比对的。</p>
+<p>多轮纠偏集中在四处。首帧与预热：预热会把裙子拉到稳定的偏移态，烘焙结果反而与实时表现对不上，修正方式是以绑定姿态对齐首帧。物理参数语义：阻尼等参数要与参考实现逐项对齐，名字相同不等于语义相同。坐标系与缩放约定：骨骼索引越界、刚体世界诊断这类问题，随定位一处一处收敛。引擎实现级差异：同一个参数在两套实现下行为不同，这类差异不能当作参数缺陷去修，只能作为已知差异记录下来。</p>
+<p>并行一侧分两层推进。单任务内先做降频、求解器迭代次数与档位门控：不追求每一帧都精算，把算力留给真正需要精度的地方。多任务间再做并行：把串行批处理改成固定大小的并发池，并发数可以传入，并为每个子任务加上超时与错误隔离，保证一个坏模型不会拖垮整批。这段改造的难处不在写出并发，而在证明并发之后的产物与串行一致。</p>
 <ul>
-<li class=""><strong>要点</strong>：烘焙主线是离线逐帧模拟：模型 + 原始动作 → 在 Node 环境用物理引擎（Ammo.js）逐帧推进 → 把每帧骨骼姿态写成动作数据，游戏侧关闭实时物理直接播放。多轮纠偏集中在四处：首帧与预热（预热会把裙子拉到稳定偏移态，反而让结果乱动，须以绑定姿态对齐）、物理参数语义（阻尼等要与参考实现逐个对齐）、坐标系与缩放约定、引擎间实现级行为差异（同一参数在两套实现下行为不同，不能当作参数缺陷去修）。并行一侧先做单任务内的降频、求解器迭代次数与档位门控，再做多任务间并行：把串行批处理改成固定大小的并发池，并发数可传，并为每个子任务加超时与错误隔离，保证一个坏模型不拖垮整批。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：首帧问题的现象-归因-修正最小链 + 参数对齐与「是参数问题还是引擎差异」的判定 + 串行到并发的拆解步骤（池化 / 超时 / 错误隔离 / 产物一致性校验）]</li>
 <li class=""><strong>图示</strong>：无独立图表（TODO [图表：烘焙数据流示意是否成图，待第二遍定]）；图 10-2 单线程 vs 并行烘焙耗时对比（3.5×）（TODO [需新制，基于真实基准泛化]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（离线烘焙立项方案、首帧对齐修复、骨骼索引越界修复、物理等价语义、并行烘焙）、issue（离线烘焙指标、阻尼对齐、刚体世界诊断）、作者笔记（首帧验证）、参考资料（行业资料整理）物理段、参考资料（项目访谈整理）并发提速段]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1022--完整实战对话>10.2.2  完整实战对话<a href=#1022--完整实战对话 class=hash-link aria-label="10.2.2  完整实战对话的直接链接" title="10.2.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线（第一遍只列主线，第二遍按样章 §9.2.2「第 X 轮对话」体例展开）：</p>
-<ol>
-<li class="">离线逐帧模拟链路：模型 + 原始动作 → Node 环境用物理引擎逐帧推进 → 每帧骨骼姿态写成动作数据。</li>
-<li class="">首帧与预热：预热把裙子拉到稳定偏移态，结果反而乱动，改为以绑定姿态对齐。</li>
-<li class="">物理参数语义：阻尼等参数与参考实现逐个对齐；同一参数在两套引擎实现下行为不同，判定为引擎级差异而非参数缺陷。</li>
-<li class="">坐标系与缩放约定：骨骼索引越界、刚体世界诊断等一轮轮收敛。</li>
-<li class="">单任务内性能：降频间隔、求解器迭代次数、档位门控。</li>
-<li class="">任务间并行：串行批处理改为固定大小并发池，每个子任务加超时与错误隔离，实测产物与串行逐字节一致，整批耗时约提速 3.5 倍（相对倍数）。</li>
-</ol>
+<p>下面按轮展开这段迭代的过程骨架。合并规则与全书一致：中间没有人的参与、智能体自动往下走的步骤并作一轮；只有人重新开口（提需求、给约束、报现象、做取舍）才开启新的一轮。每一轮交代四件事：人提了什么，调度智能体把任务说明写成了什么，代码智能体回应了什么，人依据什么纠偏与验收。</p>
+<p><strong>第 1 轮　建立离线逐帧模拟链路</strong></p>
+<p>人给出的需求是「离线算一次、播放时只读数据」，并附加一条可用性要求：产物要能被游戏侧直接播放。调度智能体把这条需求写成任务说明——输入是模型与原始动作，处理是在 Node 环境用物理引擎逐帧推进，输出是每帧骨骼姿态组成的动作数据；验收判据先定为「游戏侧关闭实时物理后能播出一段连续动作」。代码智能体交出第一版链路，人没有逐行核对实现，而是先看输出能否被播放，再决定是否继续扩功能。这一轮的纠偏落在范围上：只做读入、推进、写出三件事，精度配置与并发都留到后续轮次。</p>
+<p>这一轮人没有审代码，只审两件事：产物格式是否与原始动作同构、能否被播放端读入。把验收压在「能播」这条最粗的判据上，是为了让后面的纠偏有可比较的基线，手上没有一份能播的产物，姿态是否正确、精度是否够用、速度快了多少都无从谈起。反过来，第一轮就要求精度与速度同时到位，链路本身的问题会被这两项盖住，纠偏反而要花更多轮次。这个「先让主链路成立，再逐项加严」的顺序，在后面的每一节里都会重演。</p>
+<p>从骨架上看，这一轮的产出只有两样：一份写清输入、处理与输出的任务说明，和一份能播的最小产物。前者界定了后面每一轮改动的范围，后者是所有比对的起点。两样东西在后续轮次里被反复引用，说明它们的写法比实现更早定型。</p>
+<p><strong>第 2 轮　首帧与预热</strong></p>
+<p>人在预览里发现烘焙结果与实时表现不一致，裙摆有一段乱动。调度智能体先把这个现象改写成可复现的判据：同一模型、同一动作，逐帧比较烘焙结果与实时结果的第一帧。代码智能体据此归因到预热——预热会把裙子拉到稳定的偏移态，烘焙以预热结束时的状态起步，而实时是从绑定姿态起步的；修正方式是以绑定姿态对齐首帧。这一轮的教训是先把现象转成可复现的判据再动手，拿到描述就直接改代码，会把一个起算状态问题修成参数问题。</p>
+<p>这一轮的判据变化值得记住：纠偏之前先解决「怎么看到问题」。人把「预览里乱动」改写成「第一帧的差值」，代码智能体才有一处可查的位置；改完之后，同一判据进入比对清单，此后任何一次改动都要先过第一帧这一关。判据一旦成形，同一个现象就不必再靠描述重述一遍，也不会因为描述不同而被当成另一个问题。</p>
+<p>这一轮之后，「第一帧」成了固定的检查点：任何触碰起算状态的改动，都要先看第一帧有没有分叉。一个具体的现象被转成一条固定检查，是这六轮里最省力的一次沉淀。这些检查点攒起来，就是这份工具随身的验收清单。清单随轮次变长，验收也越来越省事。</p>
+<p><strong>第 3 轮　物理参数语义</strong></p>
+<p>参数对齐这一轮，人要求阻尼等参数与参考实现逐项核对，而不是整体「看起来差不多」。调度智能体把核对拆成逐参数的小任务，每个参数附一条判据：同一动作下的姿态差。代码智能体在对齐过程中发现有两处同名参数在两套引擎实现下行为不同，人据此裁定：这类差异属于引擎级差异，记录下来并在工具说明里写明，不再作为参数缺陷反复修改。这一步的边界判断省掉了一轮没有结果的返工。</p>
+<p>裁定之后还要落两件事：工具说明里写明这条已知差异，任务说明里写明不再按参数缺陷处理。写下来，下一轮的人与智能体都不必重新判断同一件事；不写下来，同一个差异会在后续轮次被第三次、第四次当成缺陷提出来，每一次都要重新取证。把裁定写成条目，判断就从个人记忆变成了可查的约定。</p>
+<p>这一轮的产出是一条写在文档里的已知差异，以及一句「不再作为参数缺陷处理」的约定。它的作用在后面看得很清楚：关于引擎差异的讨论只花了这一轮，此后的轮次没有在同一件事上再回头。把争议一次关掉，是留记录的直接收益。</p>
+<p><strong>第 4 轮　坐标系与缩放约定</strong></p>
+<p>坐标轴方向、缩放系数与骨骼索引的取法在不同模型之间并不统一，这一轮暴露出来的主要是越界与错位。人没有给方案，而是给诊断口径：先确认刚体与骨骼的对应关系，再看坐标变换是否一致。调度智能体把「刚体世界诊断」写成独立任务并附上复现输入，代码智能体逐条修正骨骼索引越界，补齐坐标与缩放约定。这类问题一轮通常不够，往往是修一处、验一处、再修下一处，直到同一批模型全部通过。</p>
+<p>这类「逐条修」的轮次最容易失控，所以人的把关点是要求每修一处就留一个可复现的最小输入。有了最小输入，同一个问题不会以另一种形态回来；没有它，修正只对当时那个模型有效，换一批模型又要从头查。检查表在这个阶段的作用也在于此：把已经修过的坐标与缩放约定记下来，避免重复定位。</p>
+<p>从过程看，这一轮是典型的多轮小步：每轮只改一处、验一处，不积压成一次大改。这类边界问题耗时最长，但每次都留下一个可复现输入，后续模型出同类问题时可以直接拿来对照。小步的好处也在这里：出错时范围小，回退的代价低。</p>
+<p><strong>第 5 轮　单任务内的性能</strong></p>
+<p>功能通了之后才谈性能。人先问的是「慢在哪一段」，而不是「能不能快十倍」。调度智能体把耗时拆成采样、求解、写出三段，要求先给出各段占比；代码智能体据此依次引入降频间隔、求解器迭代次数与档位门控，把算力留给真正需要精度的地方。这一轮的验收判据有两条：姿态差在容差之内、耗时确实下降，两条同时成立才保留改动，只满足一条就退回。</p>
+<p>退回的依据要写清：姿态差超容差说明降频过头，耗时没有下降说明改的位置不是瓶颈。两条判据各指一个方向，人因此不必回答「快多少算够」，只需判断哪一条不成立、下一步该查哪一段。这个写法也适用于其他性能改动：结果指标与速度指标同时成立，改动才算成立；只成立一条，改动的方向就还没找对。</p>
+<p>这一轮的产出是三条性能手段及其判据：降频间隔、求解器迭代次数、档位门控，各自的姿态差与耗时都要有数。三者的分工也写清了：精度优先时降频，算力不足时降迭代次数，档位决定是否启用。写得清，后面调默认值才知道该动哪一项。</p>
+<p><strong>第 6 轮　任务间并行</strong></p>
+<p>最后一步是把串行批处理改成固定大小的并发池。人给两条约束：并发数要能传入，一个坏模型不能拖垮整批。调度智能体把改造拆成池化、超时、错误隔离、产物一致性校验四步，并规定验收顺序——先证明并发产物与串行逐字节一致，再谈提速。代码智能体在实现中最容易引入的竞态集中在共享缓存与输出写入两处，人在这里的把关点是要求每个子任务独立输出、最后由入口统一合并。实测产物与串行逐字节一致，整批耗时相对串行约提速 3.5 倍（相对倍数，见图 10-2）。</p>
+<p>把竞态风险落在输出约定上，而不是落在实现细节上，是这一轮最可迁移的做法：只要每个子任务独立输出、合并由入口统一完成，并发数变化就不会影响产物。人的验收也因此只需两条：产物与串行一致，并发数可以调整。实现里用了什么池、怎么排队，都不必纳入验收口径。</p>
+<p>回头看，六轮的次序本身就是方法：先让链路成立，再对齐参考实现，再处理约定与差异，最后才谈性能与并行。反过来的做法也很常见，一上手就优化，优化的却是一个还会被推翻的实现，改完还要重来。次序本身就是一条判据。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：首帧问题的现象-归因-修正最小链 + 智能体在并行里最常引入的竞态及人的把关点 + 并行改造的验收顺序（先等价、后提速）]</li>
 <li class=""><strong>图示</strong>：图 10-2 单线程 vs 并行烘焙耗时对比（3.5×）（TODO [需新制，基于真实基准泛化]）</li>
@@ -80,32 +109,40 @@
 <p><strong>知识拓展</strong>：并行度与加速比——用阿姆达尔定律（Amdahl's law）的直觉版本说明：只有能并行的那部分才被摊薄，所以先找串行瓶颈再谈增加并发。</p>
 </blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1023--小结>10.2.3  小结<a href=#1023--小结 class=hash-link aria-label="10.2.3  小结的直接链接" title="10.2.3  小结的直接链接" translate=no>​</a></h3>
+<p>这一节的两条判据互相独立：算法正确性靠与参考实现的等价，性能靠可复现的基准。把两者混在一起看，就会出现「快了但姿态偏了」或「姿态对了却慢得不能用」却被判通过的结论，而这两种结论都会在交付后以另一种形式退回来。</p>
+<p>并行改造的先决条件是产物等价，而不是速度。顺序是先固定同一批输入与同一台机器，跑出串行基线；再让改动后的链路产出同样的数据，逐字节或按容差比对；最后才在同一环境下对比耗时。顺序反过来，速度数字就失去了参照：到底快在哪儿、有没有以牺牲结果为代价，都无从判断。</p>
+<p>把「先等价、后提速」写成可操作的步骤，就是这一节要留下的方法：定基线（输入、机器、比对口径）→ 验等价（产物一致，或差值落在容差内）→ 测速度（同环境、重复多次）→ 固化（写进基准表，作为后续的回归项）。这四步可以原样搬到其他批处理改造里。</p>
 <ul>
-<li class=""><strong>要点</strong>：算法正确性与性能是两条独立判据：正确性靠与参考实现的等价，性能靠可复现的基准；并行改造的先决条件是产物等价，而不是速度。</li>
 <li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：把「先等价、后提速」写成可操作的并行改造步骤]</li>
 <li class=""><strong>图示</strong>：无独立图表</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.2.2 各条素材]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1024--成果展示>10.2.4  成果展示<a href=#1024--成果展示 class=hash-link aria-label="10.2.4  成果展示的直接链接" title="10.2.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>产出有三件。第一件是离线烘焙链路：逐帧烘焙加上首帧与绑定姿态对齐，输出能被游戏侧直接播放的动作数据。第二件是固定并发池的批量烘焙入口：并发数可传入，子任务带超时与错误隔离，产物与串行一致。第三件是浏览器内的可视化烘焙页，补上了「改完立刻看」这个环节，让迭代不必每次都等整批跑完。</p>
+<p>可视化页有三项能力：与游戏同链路，预览用的就是游戏侧的播放逻辑，避免出现预览对了、游戏里不对；可提速预览，长动作不必等完整烘焙结束就能看效果；支持多动画与多人物，便于一次核对一批角色。这三项能力合起来，把「比对」从写脚本变成了随手可做的一步。</p>
+<p>可复用物的形态是「产物 + 入口」：动作数据是产物，命令入口是复现方式。读者迁移时不必照抄实现，要照抄的是两条：产物可入版本、入口可一条命令复跑。缺了前者，比对没有对象；缺了后者，比对无法重复。换个项目同样成立：产物与入口两样都在，回归才有抓手。</p>
 <ul>
-<li class=""><strong>要点</strong>：产出为离线烘焙链路（逐帧烘焙 + 首帧与绑定姿态对齐）、固定并发池的批量烘焙入口、浏览器内可视化烘焙页（与游戏同链路、可提速预览、多动画与多人物）。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：成果形态与可复用物清单（烘焙产物、并发入口、可视化页）]</li>
 <li class=""><strong>图示</strong>：图 10-1 烘焙工具从零开发与性能优化路线图（TODO [需新制]）；图 10-2 单线程 vs 并行烘焙耗时对比（3.5×）（TODO [需新制，基于真实基准泛化]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（离线烘焙立项方案、物理等价语义、并行烘焙、可视化烘焙）、issue（可视化烘焙、离线烘焙指标）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1025--总结>10.2.5  总结<a href=#1025--总结 class=hash-link aria-label="10.2.5  总结的直接链接" title="10.2.5  总结的直接链接" translate=no>​</a></h3>
+<p>迁移判据是两句话：优化前先固定「产物等价」的基线，再动性能；并行只摊薄能并行的部分，先找串行瓶颈，再谈增加并发。这两句话适用于一切批处理改造，与具体引擎无关。判据不写，优化就变成谁话说得响；判据写了，改与不改都有依据。</p>
+<p>易错点有两类。第一类是把引擎实现差异误判为参数缺陷：识别方法是换一个参考实现，同一参数、同一动作各跑一次，若两侧行为同步偏移，说明差异来自实现而非参数，应当记录并说明，而不是反复调参。第二类是预热帧改变了初始状态：识别方法是对比第一帧，若烘焙结果在第一帧就与实时分叉，先查起算状态，再查算法。</p>
+<p>两类误判的共同点是「看起来像参数问题」，而实际取证的位置在更前面。应对方式是把顺序固定为取证、归因、修改：先拿到两个实现或两帧的差值，再判断差异来源，最后才决定改哪里。这个顺序写进任务说明，就不会在第一批模型上耗掉几轮。</p>
 <ul>
-<li class=""><strong>要点</strong>：迁移判据：优化前先固定「产物等价」基线，再动性能；并行只摊薄能并行的部分，先找串行瓶颈。易错点：TODO [第二遍展开：把引擎实现差异误判为参数缺陷、预热帧改变初始状态这两类误判的识别方法]</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节方法流程图（对应样章 §9.2.5 的流程图回顾）]</li>
 <li class=""><strong>图示</strong>：无独立图表（方法流程图待第二遍定）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.2.2 各条素材]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=103--测试与验证>10.3  测试与验证<a href=#103--测试与验证 class=hash-link aria-label="10.3  测试与验证的直接链接" title="10.3  测试与验证的直接链接" translate=no>​</a></h2>
-<p>性能类工具的核心验证是「结果等价 + 性能达标」，本节建立可复现的比对与基准（对应原大纲 10.3.1 烘焙结果比对、10.3.2 性能与边界测试）。</p>
+<p>性能类工具的核心验证是「结果等价 + 性能达标」，本节建立可复现的比对与基准，覆盖烘焙结果比对与性能、边界测试。比对回答「算得对不对」，基准回答「快了多少」，边界测试回答「在哪些输入上会失效」，三件事各有一套判据。前者要能自动复跑，后两者要有可查的记录。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1031--背景与动机>10.3.1  背景与动机<a href=#1031--背景与动机 class=hash-link aria-label="10.3.1  背景与动机的直接链接" title="10.3.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>比对对象是「游戏内实时物理结果 vs 离线烘焙结果」，顺序从粗到细：先比装配，刚体数与约束数是否全零差异；再按帧比姿态，比较位移与缩放。比对要能自动化，前提是游戏侧有插桩捕获运行时姿态，并且预热帧与播放首帧对齐——首帧对不齐，后面每一帧都会带着同一个偏差，比对结果就无从判断是算法问题还是起算问题。</p>
+<p>跨角色比较不能只看单个角色。只调好一个角色就宣布通过，是本项目早期的一种假通过：单个角色通过，可能只是参数恰好适配。做法是用中位数、标准差与离群点建立基线，看一批角色的整体分布，离群的角色单独归因。性能一侧则压测大模型与长动作，同时记录耗时、内存与并行加速比，并把数字连同测量口径（机器、模型、动作长度、是否冷启动）一起固化为可回归的基准表；口径不随数字记录，下一次就无法复现。</p>
+<p>边界不只在模型大小。物理包络（hull，即凸包）系列是最典型的一类，此外还有动作缩放系数、标准骨骼补充与正向运动学（Forward Kinematics，FK）拓扑排序这类看着是数据、坏起来却像算法的问题。凸包这一类问题在本书分两处讲：本章取工具侧，即数据生成与多指标验收；第 8 章取修复侧，见 8.6 认识反例（影响范围失控与根除）。详细的比对清单与基准表结构见电子资料：烘焙结果比对清单。</p>
 <ul>
-<li class=""><strong>要点</strong>：比对对象是「游戏内实时物理结果 vs 离线烘焙结果」：先比装配（刚体数与约束数是否全零差异），再按帧、按姿态比位移与缩放；为了让比对能自动化，要给游戏侧加插桩捕获运行时姿态，并对齐预热帧与播放首帧；跨角色比较用中位数 + 标准差 + 离群点做基线，避免只调单个角色造成的假通过。性能一侧则压测大模型与长动作，同时记录耗时、内存与并行加速比，并把数字固化为可回归的基准表；边界不只在模型大小，物理包络（hull，即凸包）系列是最典型的一类，此外还有动作缩放系数、标准骨骼补充与正向运动学（Forward Kinematics，FK）拓扑排序这类「看着是数据、坏起来像算法」的问题。另需说明边界：凸包一类问题在本书分两处讲，本章只取工具侧（数据生成与多指标验收），第 8 章只取修复侧（第 8 章 8.2、8.4 的碰撞与运行时代价），两章不互相重复。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：比对清单逐项（装配 / 帧数 / 姿态 / 位移 / 缩放系数）+ 插桩捕获方法的最小步骤 + 性能基准的测量口径（机器 / 模型 / 动作长度 / 是否冷启动）]</li>
 <li class=""><strong>图示</strong>：图 10-3 「游戏内实时物理 vs 烘焙结果」比对流程（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（装配参数复刻、烘焙重构、性能优化、凸包系列、缩放系数、标准骨骼补充）、issue（烘焙对比、可视化烘焙、帧率与处理器压测、刚体精简、三角区修复）、作者笔记（插桩捕获方法、预热姿态对齐）、参考资料（项目访谈整理）凸包与缩放段]</li>
@@ -114,15 +151,31 @@
 <p><strong>课堂互动</strong>：并行加速比怎么量才可信？同一台机器上，你会固定哪些变量、重复几次、取什么统计量？</p>
 </blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1032--完整实战对话>10.3.2  完整实战对话<a href=#1032--完整实战对话 class=hash-link aria-label="10.3.2  完整实战对话的直接链接" title="10.3.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线（第一遍只列主线，第二遍按样章 §9.2.2「第 X 轮对话」体例展开）：</p>
-<ol>
-<li class="">装配比对：游戏侧与离线侧装配参数复刻，刚体数与约束数全零差异。</li>
-<li class="">逐帧姿态比对：按帧比位移与缩放；游戏侧加插桩捕获运行时姿态，对齐预热帧与播放首帧。</li>
-<li class="">跨角色基线：中位数 + 标准差 + 离群点，避免只调单个角色造成的假通过。</li>
-<li class="">性能基准：大模型与长动作压测，记录耗时、内存与并行加速比，固化为可回归基准表。</li>
-<li class="">凸包系列边界：分区分类、按部件门控、前向符号自适应、多版本多缺陷修复、计算搬进 worker，以及「动画期保留降频间隔、禁每帧复算」的节流规则。</li>
-<li class="">数据类边界：动作缩放系数按模型自动计算；标准骨骼补充与 FK 拓扑排序。</li>
-</ol>
+<p>这一节的迭代同样按轮展开，合并规则与 10.2.2 相同。六轮里前四轮在建比对与基准，后两轮在处理两类边界；边界轮次的特点是人给判定口径、智能体给实现，判据比代码更早定下来。这也决定了这些轮次的验收先看口径对不对，再看实现。</p>
+<p><strong>第 1 轮　装配比对</strong></p>
+<p>人先提出「两边要能对得上」，调度智能体把它拆成最小的一步：在游戏侧与离线侧复刻同一套装配参数，比较刚体数与约束数。代码智能体交出参数复刻的入口，人核对的结果是刚体数与约束数全零差异。这一步不涉及姿态，只确认两边搭的是同一个东西；数量对不上时，后面的任何比对都没有意义，所以它被排在第一位。</p>
+<p>这一轮留在方法层面的是「先对齐、再比对」：两个系统要比较输出，先要确认输入与装配一致；装配不一致时，姿态差异里混着两套变量的影响，任何结论都不可靠。同样的道理可以搬到其他比对场景：先把「搭的是同一个东西」证明掉，再谈算得一样不一样。把这一步单独成轮，也让它日后成为每次回归的第一道检查。</p>
+<p>这一轮的产出是一份装配复刻清单：刚体数、约束数、参数取值，逐项与游戏侧对齐。清单独立成文之后，换一个模型也可以照着走，不必重新问一遍当时用的是什么参数。清单在，比对能重复，也能交给别人接手；不在，每次都从问参数开始。</p>
+<p><strong>第 2 轮　逐帧姿态比对</strong></p>
+<p>装配一致之后，比对粒度推到帧：按帧比较位移与缩放。要让比对可重复，游戏侧必须先能吐出运行时姿态，于是给游戏侧加了插桩捕获，并规定预热帧与播放首帧对齐。调度智能体把这一轮写成两件可验收的事：插桩能导出指定帧的姿态，比对脚本能按帧输出差值。人在这里的纠偏是拒绝「看着一样」的结论，只承认逐帧输出的差值。</p>
+<p>插桩是这一轮唯一要动游戏侧代码的地方，也因此最需要边界：只捕获、不改逻辑，捕获开关由工具一侧控制。把这类改动限制在可开可关的观测点上，游戏侧的行为才不受影响，比对结果也才说明问题。边界一旦放开，游戏侧的改动与烘焙的改动就会混在一起，出问题时无法判断是哪一侧变了，只能把两边都回退重来。</p>
+<p>这一轮定下了插桩的两条约束：只观测、不改变逻辑；开关放在工具一侧。两条约束让游戏侧保持原样，也让比对结果能归因到烘焙一侧。此后的比对都建立在这个前提上。前提一破，比对跑得再快也没有结论。约束写进任务说明，才不靠人记。</p>
+<p><strong>第 3 轮　跨角色基线</strong></p>
+<p>单角色比对通过后，人主动加码：换一批角色再比。这一轮暴露出只调一个角色的假通过风险——个别角色通过并不代表参数通用。调度智能体把跨角色比较的要求写成统计口径，要求给出中位数、标准差与离群点，离群的角色单独列出。代码智能体把统计加进比对脚本，人据此决定是修参数还是改模型：分布整体偏移说明参数有问题，个别离群说明模型或数据有问题。</p>
+<p>统计口径写进比对脚本之后，跨角色比较从一次性的排查动作变成了每次改动都会跑的一项。人的判断因此更省力：不必逐个角色看，只看分布与离群名单有没有变化。名单里出现新角色，说明改动影响了它；只有整体偏移，说明改的是参数本身。分布口径把「通用性」从主观判断换成了可重复的读数。</p>
+<p>这一轮之后，跨角色基线成了改动后的固定动作：参数一动，先看分布，再看离群名单。人的判断从「这个角色对不对」变成「这批角色整体有没有偏」，排查成本明显下降。把范围问题变成分布问题，是统计口径最值得留下的原因。</p>
+<p><strong>第 4 轮　性能基准</strong></p>
+<p>比对稳定之后才开始测性能。人要求压测用大模型与长动作，并且同时记录耗时、内存与并行加速比，而不是只报一个最好的数字。调度智能体把测量口径固定下来：同一台机器、同一批输入、同样的冷启动状态，重复多次取统计量。产出的数字连同口径一起固化成基准表，此后每次改动按表复跑，而不是临时挑一个模型测一次。</p>
+<p>基准表在这里的作用不是记录一个最好成绩，而是把「同一条件」固定下来。条件写全了，数字才有可比性；条件缺一项，下一次的对比就退化成两次不同条件下的数字相减。机器、模型、动作长度、是否冷启动四项，属于最容易缺、也最容易造成误判的几项。表一旦成形，改动是否真的更快就不再需要争论，复跑一次即可。</p>
+<p>这一轮的产出是一张带口径的基准表：机器、模型、动作长度、冷启动状态与数字写在同一行。表的好处是争论变少，快与不快由复跑决定，不再由谁的印象决定。这条好处在多人协作里更明显，因为每个人的机器条件都不一样。</p>
+<p><strong>第 5 轮　凸包系列边界</strong></p>
+<p>凸包是这一段周期最长的边界：分区分类、按部件门控、前向符号自适应、多版本多缺陷修复，以及把计算搬进 worker。调度智能体的作用是把问题逐个转成可判定的输入与期望输出，避免笼统地要求「修准一点」；代码智能体逐项实现，人负责验收判据。验收不只看数量，还看体积与面积分布，因为只看数量会出现修对了数量、形状仍然不对的情况。另有一条节流规则在这一轮确定：动画期保留降频间隔，禁止每帧复算。</p>
+<p>多指标验收在这一轮的代价最明显：单看数量，修对数量而形状不对的结果会被判通过，这类通过要到下游才暴露，改回来的成本比当初多验一个指标高得多。人的把关点因此是把「形状」也写成可判定的量，而不是留在肉眼判断里；判不了就量成数字，量不了就说明口径还没写完。这条规则对一切几何类数据都成立：验收要盯住最终被看见的那个属性。</p>
+<p>这一轮的产出是把多指标写进了验收流程：数量、体积、面积分布各有一条判据，任何一项不达标都退回。此后的几何类改动都按这三条验收，不再只看一个数字。判据提前写好，比事后争论省力，也不容易被印象带偏。指标多一个，结论就少一处可争的地方。</p>
+<p><strong>第 6 轮　数据类边界</strong></p>
+<p>最后两类问题看起来是数据问题，坏起来却像算法问题：动作缩放系数要按模型自动计算，不再由人逐模型填；标准骨骼的补充与 FK 拓扑排序的顺序会让整段动作变形。调度智能体把它们拆成独立任务，各自附一个能复现的最小输入，代码智能体逐条修，人在回归里确认旧模型不受影响。这类改动的验收要点是「旧结果不变、新结果正确」，两者都要验。</p>
+<p>顺序上先验旧结果不变，再验新结果正确：旧模型的结果变了，说明改动的影响面超出预期，此时讨论新结果没有意义。这条顺序在数据类改动上尤其重要，因为一次改动往往同时触及一批模型，影响面不写清就会在下一批模型上重新出现。回归里保留一批旧模型，正是为了让「旧结果不变」这条有据可查。</p>
+<p>这一轮的产出是一份改动前后的对照：旧模型结果不变、新模型结果正确，两组数据一起进回归。数据类改动的影响面因此有据可查，下一批模型出错时也能先排除这批改动。先看旧结果、再看新结果，是数据类改动的标准顺序。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：比对方法的最小步骤 + 凸包系列为什么必须多指标验收（单维度全绿的代价）+ 基准表测量口径]</li>
 <li class=""><strong>图示</strong>：表 10-2 烘焙结果比对清单（TODO [需新制]）；表 10-3 性能基准表（机型 / 模型 / 加速比）（TODO [需新制]）；表 10-4 凸包系列问题与处置表（TODO [需新制，基于参考资料]）</li>
@@ -130,46 +183,70 @@
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1033--小结>10.3.3  小结<a href=#1033--小结 class=hash-link aria-label="10.3.3  小结的直接链接" title="10.3.3  小结的直接链接" translate=no>​</a></h3>
+<p>等价性要证明到看得见的结果上：装配、帧、姿态，缺一层就会出现「参数一样但结果不同」的悬空。性能要用同一台机器、同一批输入的基准表证明。两者缺一，优化结论就不成立；两者都只有一次记录、没有复跑，结论也无法作为回归依据。</p>
+<p>只盯一个指标会出现单维度全绿。凸包问题上，「数量达标而体积与面积分布不达标」是最典型的一种：数字好看了，效果仍然不可用。多指标验收不是把指标列得越多越好，而是让每个指标都能单独证伪一个结论——数量证伪「漏了没有」，分布证伪「形状对不对」，两者各管一件事。</p>
+<p>这一节的方法落到操作上只有三步：把比对写成脚本，把基准写成表，把两类边界写成处置条目。三步都不依赖具体引擎，换一条逐帧产出的管线，替换的只是比对对象与容差，脚本结构、表格列与处置条目的写法都可以照用。</p>
 <ul>
-<li class=""><strong>要点</strong>：等价性要证明到看得见的结果上（装配、帧、姿态），性能要用同一机器、同一输入的基准表证明；两者缺一，优化结论就不成立。</li>
 <li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：把「单维度全绿」的假通过与多指标验收的差别写成一个对照例]</li>
 <li class=""><strong>图示</strong>：无独立图表</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.3.2 各条素材]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1034--成果展示>10.3.4  成果展示<a href=#1034--成果展示 class=hash-link aria-label="10.3.4  成果展示的直接链接" title="10.3.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>可复用物有四件：烘焙结果比对脚本与比对清单、性能基准表、凸包系列问题与处置表、跨角色基线对比检测方法。比对清单见电子资料：烘焙结果比对清单，基准表与处置表的结构分别见表 10-3 与表 10-4。清单是给人看的，表是给回归用的。</p>
+<p>使用方式各不相同。比对脚本的输入是一次烘焙产物与一段实时姿态捕获，输出是逐帧差值；基准表的输入是同一批模型与动作，输出是耗时、内存与加速比；处置表不改代码，只记录「这类边界该用什么判据验收」；跨角色基线方法最省事也最容易被跳过——换一批角色再跑一次，看分布而不是看单个结果。</p>
+<p>这四件可复用物的共同点是：它们都能脱离本次项目单独使用。换一个需要逐帧比对的其他数据管线，比对清单与基准表的结构仍然成立，需要替换的只是比对对象与容差。这也是判断一件可复用物是否合格的简单办法：换掉对象还能不能用。</p>
 <ul>
-<li class=""><strong>要点</strong>：可复用物为烘焙结果比对脚本与比对清单、性能基准表、凸包系列问题与处置表、跨角色基线对比检测方法。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：可复用物清单与使用方式（脚本入口、输入、输出）]</li>
 <li class=""><strong>图示</strong>：图 10-3 「游戏内实时物理 vs 烘焙结果」比对流程（TODO [需新制]）；表 10-2 烘焙结果比对清单（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（装配参数复刻、物理性能优化）、issue（烘焙对比、帧率与处理器压测）、作者笔记（插桩捕获方法、预热姿态对齐）、参考资料（项目访谈整理）跨角色基线段]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1035--总结>10.3.5  总结<a href=#1035--总结 class=hash-link aria-label="10.3.5  总结的直接链接" title="10.3.5  总结的直接链接" translate=no>​</a></h3>
+<p>迁移判据：先定义「哪些输出必须逐位一致、哪些允许容差」，再谈优化。逐位一致适合数据产物，容差适合含浮点累积的姿态；两者混用，会出现「差一点点也算过」的宽松结论，而这类结论在回归里几乎拦不住任何问题。逐位一致与容差各自的适用范围，最好在动手前写进任务说明。</p>
+<p>易错点是单维度全绿：只看帧率或只看数量，指标都达标，实际效果却仍然不可用。识别方法是主动找一个与主指标不同向的指标——数量之外看分布，速度之外看等价——若新指标不达标，结论就不成立。这一步要在提出验收方案时就定，等到出了问题再补，前面的通过记录全部要重跑。</p>
+<p>基准表固化为可回归验收项的做法很朴素：把机器、输入、口径与数字写成一行，每次改动后复跑一次；数字变差时不看解释，先复现。复现不了的数字，下一次就会被用来做错误的判断。基准表写成一行一行之后，看表比看谁的解释都省事。</p>
 <ul>
-<li class=""><strong>要点</strong>：迁移判据：先定义「哪些输出必须逐位一致、哪些允许容差」，再谈优化；只盯一个指标（帧率或数量）就会出现单维度全绿。易错点：TODO [第二遍展开：单维度全绿的识别与多指标验收的落地写法]</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节方法流程图 + 基准表如何固化为可回归验收项]</li>
 <li class=""><strong>图示</strong>：无独立图表（方法流程图待第二遍定）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.3.2 各条素材]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=104--交付与开源>10.4  交付与开源<a href=#104--交付与开源 class=hash-link aria-label="10.4  交付与开源的直接链接" title="10.4  交付与开源的直接链接" translate=no>​</a></h2>
-<p>打包、使用说明、开源发布与后续迭代；展示开源后依据使用者与字符编码反馈继续修正。</p>
+<p>打包、使用说明、开源发布与后续迭代；展示开源后依据使用者与字符编码反馈继续修正。这一节回答两个问题：工具怎么交到别人手里，交出去之后怎样继续变好。工具的生命周期就在这两问之间被拉长。这一节的六轮迭代也说明了这一点：交付之后仍有六轮反馈在改同一个工具。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1041--背景与动机>10.4.1  背景与动机<a href=#1041--背景与动机 class=hash-link aria-label="10.4.1  背景与动机的直接链接" title="10.4.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>交付形态是「命令行入口 + 一份说明文档 + 一个可在浏览器里试的示例」。三者各有作用：入口让流程可复跑，说明让陌生人不问人也能走通，示例让人不必先装环境就能判断这个东西合不合自己的用处。说明要覆盖的最短路径只有一条：新角色接入等于加一份配置，再用一条命令走完全流程。</p>
+<p>说明文档的常见问题有两类：漏前置依赖，参数不解释。前者让使用者在第一步就失败，对方往往会以为工具本身坏了；后者让人只能照抄示例而不敢改参数，工具的适用范围因此被压到最小。同类工具（减面工具）走的也是这套路线：说明文档、许可、在线示例、命令行入口，四件齐了才算交付。</p>
+<p>开源不是终点。开源之后的迭代几乎都来自使用者反馈：他们遇到的环境与用法不在作者的假设里，反馈因此比内部测试更容易暴露漏项。这类反馈把「反馈 → 复现 → 修正 → 加回归」的循环拉长，工具的周期从「交出去」变成「持续维护」。承担这些轮次的仍是原来的三方：使用者提现象，人做取舍与复现，调度智能体写任务说明，代码智能体改实现。</p>
 <ul>
-<li class=""><strong>要点</strong>：交付形态是「命令行入口 + 一份说明文档 + 一个可在浏览器里试的示例」，说明要覆盖「新角色接入 = 加一份配置 + 一条命令运行完全流程」这条最短路径。说明文档的常见问题是漏依赖、参数不解释；同类工具（减面工具）走的也是这套路线：说明文档 + 许可 + 在线示例 + 命令行入口。开源后的迭代几乎都来自使用者反馈，这说明开源不是终点，而是把「反馈 → 复现 → 修正 → 加回归」的循环拉长。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：打包产物与说明文档漏项实录（漏了哪个依赖、对方怎么失败）+ 新角色接入流程的最小步骤]</li>
 <li class=""><strong>图示</strong>：图 10-4 工具流水线 step-1~6 工作流（单一数据源）（TODO [需新制，基于参考资料]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：代码路径（工具仓库根目录：打包与说明）、issue（工具快照、开源交付、减面工具开源）、参考资料（项目访谈整理）新角色接入段]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1042--完整实战对话>10.4.2  完整实战对话<a href=#1042--完整实战对话 class=hash-link aria-label="10.4.2  完整实战对话的直接链接" title="10.4.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线（第一遍只列主线，第二遍按样章 §9.2.2「第 X 轮对话」体例展开）：</p>
-<ol>
-<li class="">打包与说明：命令行入口、说明文档、可在浏览器试用的示例。</li>
-<li class="">开源发布：从项目内工具转为独立开源仓库，配套许可与说明。</li>
-<li class="">新角色接入：加一份配置 + 一条命令运行完 step-1~6（单一数据源工作流）。</li>
-<li class="">开源后反馈一：动作缩放系数改为按模型自动计算，不再由使用者手填。</li>
-<li class="">开源后反馈二：烘焙帧数写死导致的姿态偏离，改为按动作长度取帧数上限。</li>
-<li class="">开源后反馈三：不同区域机器的字符集差异触发解析报错，补字符集处理。</li>
-</ol>
+<p>这一节六轮：前三轮把工具交出去（打包、发布、接入路径），后三轮是开源之后的三条反馈。三条反馈的共同结构是「使用者报现象 → 人复现 → 改判据 → 改实现 → 留用例」，可以当作反馈处理的标准轮次来看。</p>
+<p><strong>第 1 轮　打包与说明</strong></p>
+<p>人提出的要求是「别人拿到要能跑起来」。调度智能体把交付拆成三件：命令行入口、说明文档、浏览器可试的示例，并给出验收判据——找一台没参与开发的环境，按说明走一遍。代码智能体补打包脚本与说明文档，人负责扮演陌生使用者：缺哪个依赖、哪一步要靠猜，就补哪一处。这一轮暴露的漏项都落在依赖与环境上，不涉及算法。</p>
+<p>人在这里扮演陌生使用者，要求自己不看源码、只按说明操作。这个约束看着简单，实际是最有效的检查：一旦需要看源码或开口问人，就说明说明里缺了一步。补完之后，说明里多出的每一条都对应一次真实的受阻，而这类受阻在作者自己的环境里永远不会出现。交付前多走一遍这条路径，修的是文档，省的是后续几十次重复问答。</p>
+<p>这一轮的产出是一份能按着做的说明，以及一条判断说明是否够用的依据：不看源码能否走通。这个依据此后一直用来判断要不要补文档，而不是靠感觉判断文档够不够细。这条依据写进交付判据，交付就少一层争论、少一轮返工。</p>
+<p><strong>第 2 轮　开源发布</strong></p>
+<p>从项目内工具转成独立开源仓库，配套许可与说明。人在这里的决策是发布边界：哪些脚本随工具走，哪些属于项目内部配置、不随仓库发布。调度智能体把发布整理成清单，代码智能体完成仓库拆分与入口整理，人核对陌生环境能否独立运行。发布边界必须在发布前定，否则仓库里会不断混进只对内部有意义的东西。</p>
+<p>发布这一轮不改功能，只改「谁能拿到、拿到什么」。判断标准是：一个与项目无关的人克隆仓库后，能否按说明跑通示例。能跑通，发布边界才算划对；跑不通，缺的往往不是功能，而是随仓库一起发布的配置示例与依赖说明。把发布当成一次以陌生使用者为对象的验证，比把它当成一次上传动作更接近它的实质。</p>
+<p>这一轮的产出是公开与不公开两份清单。清单分开之后，仓库里只留公开部分，内部配置另行保存，使用者克隆之后看到的与说明描述一致。两者混放，说明就永远写不准，陌生人只能读源码。分开之后，仓库才像一个能交给别人的项目。</p>
+<p><strong>第 3 轮　新角色接入</strong></p>
+<p>开源之后被问得最多的是「怎么加一个自己的角色」。这一轮把流程收敛成一条最短路径：加一份配置、跑一条命令走完 step-1~6 的六个步骤，中间不需要手改中间产物。单一数据源在这里第一次以使用方式出现：角色数据只有一个来源文件，其余产物都由命令生成。人验证的方式是再加一个角色，确认同一条命令能重复执行。</p>
+<p>把接入路径压到「一份配置加一条命令」，本质上是在压缩使用者需要理解的概念数量。需要理解的步骤越少，反馈的质量越高：他们提出的会是功能与结果的问题，而不是流程问题。流程类问题最消耗维护精力，因为每一条都要单独解释一遍，解释完还不一定进文档。</p>
+<p>这一轮的产出是六个步骤的流水线与一份配置样例。使用者只需改配置，六个步骤由命令串起来；每多一个要靠人记住的步骤，反馈里就会多一条流程问题。这条路径越短，工具能被使用的范围越广。流水线的价值在于不必解释。</p>
+<p><strong>第 4 轮　反馈一：动作缩放系数</strong></p>
+<p>使用者反馈按说明填的缩放系数不对，动作整体偏大或偏小。人复现后判断这项不该由使用者承担：缩放系数本来就该由模型算出。调度智能体把改动写成「由模型计算缩放系数」并附对比判据，代码智能体实现自动计算，人用此前手填过的角色逐一比对，确认自动结果与正确的手填值一致。旧办法不是错，只是把本可自动化的判断交给了使用者。</p>
+<p>这类反馈的判断依据是「这项信息谁掌握」：缩放系数由模型决定，就该由工具算；由使用者填，等于把一个可由数据推出的事实变成了记忆负担。反馈处理时最先要问的就是这一句：把判断交回工具，还是把信息写进说明。两种处理方式都能止住反馈，但前者让工具更稳，后者只是让人更小心。</p>
+<p>这一轮的产出是一次判据式修复：由模型计算缩放系数，并与手填值逐一比对。做法把「这项信息谁掌握」作为判断依据，同类反馈处理时可以直接照用。问题也就从「谁填错了」变成「这项该由谁算」，问法一变，修法就清楚了。</p>
+<p><strong>第 5 轮　反馈二：烘焙帧数写死</strong></p>
+<p>另一条反馈是姿态偏离。复现后确认是烘焙帧数写死导致的：动作长度各不相同，帧数却固定，长动作的结果就被截断或拉伸。修正方式改为按动作长度取帧数上限。这条反馈的价值在判据的写法：不写「支持长动作」，而写「不同长度的动作，帧数随长度变化且姿态不偏离」。</p>
+<p>判据的写法直接影响修正的形态：写「支持长动作」，实现可能只把常量调大；写「帧数随长度变化」，实现就必须从动作长度推导。同一个反馈，判据不同，改出来的东西也不同，后续回归能拦住的问题也不同。写反馈时多花的一分钟，往往决定了这个反馈以后会不会再回来。</p>
+<p>这一轮的产出是一条按动作长度推导的规则和一条对应的回归用例。用例的写法比修复本身更值得抄：它把「不同长度」写进了输入，而不是把长短交给感觉。输入写得具体，回归才有意义；输入模糊，等于没有用例。用例的输入是它能拦住问题的前提。</p>
+<p><strong>第 6 轮　反馈三：字符集差异</strong></p>
+<p>使用者所在区域的机器字符集与作者不同，读取文件时解析报错。这类问题在作者环境里复现不出来，只能按反馈给出的环境信息去还原。调度智能体把字符集处理列为独立修复项并要求补一条回归用例，代码智能体补上字符集处理，人确认在差异环境下不再报错。环境类反馈要同时修三处：代码、说明里的前置条件、回归用例。</p>
+<p>作者环境复现不出来的问题，靠的是把使用者给出的环境信息当作输入，而不是当作抱怨。环境条件写进说明之后，同类反馈会减少；写不进说明的环境假设，等于把问题留给下一位使用者。三条反馈里最容易被拖着不修的正是这一类，因为它不影响作者本人的使用。判断它是否修好的标准也因此要写在别人的环境里。</p>
+<p>这一轮的产出是一条在差异环境下可复跑的用例，以及说明里的一行前置条件。环境类问题修到这里才算修完，因为只有别人能跑通，才说明它真的被修掉了。作者机器上不报错只是一个本地结论，别人的环境才是判据。这条反馈也是靠这一点才被判成真问题。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：3 条开源后反馈 → 复现 → 修正 → 固化用例的最小闭环]</li>
 <li class=""><strong>图示</strong>：图 10-4 工具流水线 step-1~6 工作流（单一数据源）（TODO [需新制，基于参考资料]）</li>
@@ -177,44 +254,62 @@
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1043--小结>10.4.3  小结<a href=#1043--小结 class=hash-link aria-label="10.4.3  小结的直接链接" title="10.4.3  小结的直接链接" translate=no>​</a></h3>
+<p>开源不是终点：使用者反馈是持续输入，每条反馈要走完「复现 → 修正 → 加回归」才算闭环。三条反馈的共同点是，每一条都既改了工具，也在工具里留下一条可复跑的用例；只改代码不留用例，同一条反馈会以另一种形式回来。</p>
+<p>反馈的分诊有固定顺序：先复现，再判定是不是配置问题（使用者填错、环境不同），最后才认定是实现问题。跳过复现直接改代码，容易把一个配置问题修成两个新问题；复现之后仍要留用例，因为使用者的环境分布在作者看不见的地方。</p>
+<p>反馈处理还有一个容易漏的收尾动作：把说明里该补的内容与代码一起改。三条反馈里有两条最终落在说明与配置上，缩放系数改为自动计算，字符集写进前置条件；只改代码不改说明，下一位使用者仍会走同一条弯路。说明与代码不同步，工具用起来就只剩作者一个人能跑通。</p>
 <ul>
-<li class=""><strong>要点</strong>：开源不是终点：使用者反馈是持续输入，每条反馈要走完「复现 → 修正 → 加回归」才算闭环。</li>
 <li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：开源后反馈的分诊顺序（先复现、再判定是否为配置问题）]</li>
 <li class=""><strong>图示</strong>：无独立图表</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.4.2 各条素材]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1044--成果展示>10.4.4  成果展示<a href=#1044--成果展示 class=hash-link aria-label="10.4.4  成果展示的直接链接" title="10.4.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>产出为打包产物、说明文档、独立开源工具与浏览器内示例；工作流侧产出 step-1~6 的单一数据源流水线。仓库形态是一个入口脚本加一份说明，示例页随仓库提供，不依赖本地环境。对使用者来说，仓库里最该显眼的是入口与说明两件。</p>
+<p>打包产物与说明文档是一对：打包解决「有哪些文件」，说明解决「先做什么后做什么」。目录结构上把入口、配置示例与说明文档分开，使用者要改的只有配置，要读的只有说明。读写路径分开，能减少「改错了文件」这类返工，也能让回归用例知道该盯哪个路径。</p>
+<p>这一节的交付判据可以压成一句可检查的话：在陌生环境按说明跑通示例，再加一个自己的角色，得到的产物能被比对脚本读入。三条都成立，交付才算完成；任一条不成立，交付就停在「作者机器上能跑」。这句话可以直接抄进交付类任务说明，作为验收判据。</p>
 <ul>
-<li class=""><strong>要点</strong>：产出为打包产物 + 说明文档 + 独立开源工具（泛化描述，不写仓库名与协议细节）+ 浏览器内示例；工作流侧产出 step-1~6 的单一数据源流水线。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：成果形态与目录结构（打包脚本、说明文档、示例页）]</li>
 <li class=""><strong>图示</strong>：图 10-4 工具流水线 step-1~6 工作流（单一数据源）（TODO [需新制，基于参考资料]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：代码路径（工具仓库根目录）、issue（开源发布、开源交付）、变更记录（烘焙开源与重构）、参考资料（项目访谈整理）新角色接入段]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1045--总结>10.4.5  总结<a href=#1045--总结 class=hash-link aria-label="10.4.5  总结的直接链接" title="10.4.5  总结的直接链接" translate=no>​</a></h3>
+<p>迁移判据：交付以「陌生使用者照着说明运行通过」为准，开源以「反馈能进入修正循环」为准。两个判据都不能由交付者自评——前者要一个未参与开发的人来走一遍，后者要看有没有人真的在用、反馈有没有被处理。两个判据都可以用一条动作检查：陌生环境走一遍、反馈列表翻一遍。</p>
+<p>易错点有两类：说明文档漏项（前置依赖、参数含义）与区域设置差异引起的解析报错。前者靠扮演陌生使用者走一遍来发现；后者靠把环境假设写进说明，并在差异环境里验一次。两者都不是算法问题，却足以让使用者判断工具不可用。</p>
+<p>两类问题的共同应对方式是把环境与前提写到显眼处：依赖、字符集、路径约定都要写明，并给一条最小自检命令。使用者第一步就能判断环境是否合适，反馈的质量也会随之提高。自检命令的作用也在于此：把「环境是否合适」的判断交给一条命令，而不是交给对话。</p>
 <ul>
-<li class=""><strong>要点</strong>：迁移判据：交付以「陌生使用者照着说明运行通过」为准，开源以「反馈能进入修正循环」为准。易错点：TODO [第二遍展开：说明文档两类漏项（前置依赖、参数含义）+ 区域设置差异引起的解析报错]</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节方法流程图]</li>
 <li class=""><strong>图示</strong>：无独立图表（方法流程图待第二遍定）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.4.2 各条素材]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=105--持续改进>10.5  持续改进<a href=#105--持续改进 class=hash-link aria-label="10.5  持续改进的直接链接" title="10.5  持续改进的直接链接" translate=no>​</a></h2>
-<p>总结性能工具的持续改进路径（并行度、精度、跨端一致性），沉淀基准与脚本。</p>
+<p>总结性能工具的持续改进路径（并行度、精度、跨端一致性），沉淀基准与脚本。这一节还交代一件容易被忽略的事：验收标准本身也会随使用场景变化，需要跟着修订。本节把这个容易被忽略的对象单列出来讲，因为它决定旧结论是否还成立。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1051--背景与动机>10.5.1  背景与动机<a href=#1051--背景与动机 class=hash-link aria-label="10.5.1  背景与动机的直接链接" title="10.5.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>改进路径有三条。并行度：梳理还有哪些环节能搬出主线程或搬进 worker，并评估必要性，不是所有计算都值得并行。精度：烘焙精度与数据体积的取舍，帧数、采样密度与数据体积之间存在明确的换算关系，精度加一档，体积与耗时都跟着长。跨端一致性：不同机型与引擎实现下结果要一致，这条路径最慢，因为它依赖前两条先稳定。</p>
+<p>方法论上要记住一点：工具的验收标准会随使用场景上升，从「数量达标」上升到「体积与面积分布达标」，验收口径本身也要迭代。旧口径在当时成立，是因为当时的场景只关心数量；场景一变，同一份达标的数据就会显得不可用。口径的修订与实现的修订一样，都要有现象作依据。</p>
+<p>三条路径的推进顺序并不并列：并行度与精度决定单机能否跑完，跨端一致性决定跑完的结果是否可信。顺序错了，会在一批还需要重跑的数据上做一致性验证，白做一轮。可复用的判据是：先让单机跑得动，再让多端跑得一样。</p>
 <ul>
-<li class=""><strong>要点</strong>：改进路径有三条：并行度（还有哪些环节能搬出主线程或搬进 worker）、精度（烘焙精度与数据体积的取舍）、跨端一致性（不同机型与引擎结果一致）。方法论上要记住：工具的验收标准会随使用场景上升，从「数量达标」上升到「体积与面积分布达标」，验收口径本身也要迭代。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：把「验收标准会随使用场景上升」写成可教学的方法论小节（三阶段口径演进）]</li>
 <li class=""><strong>图示</strong>：无独立图表（凸包系列处置表见表 10-4）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：项目文档（凸包资料汇总、凸包算法方案、碰撞检测多线程必要性分析）、变更记录（烘焙重构）、记忆时间线（收尾过程）、参考资料（项目访谈整理）凸包段；素材缺口：增量窗口内无烘焙新素材，相邻素材（新示例的程序化物理）只能作对照，是否入书待确认]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1052--完整实战对话>10.5.2  完整实战对话<a href=#1052--完整实战对话 class=hash-link aria-label="10.5.2  完整实战对话的直接链接" title="10.5.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线（第一遍只列主线，第二遍按样章 §9.2.2「第 X 轮对话」体例展开）：</p>
-<ol>
-<li class="">并行度：梳理还有哪些环节能搬出主线程或搬进 worker，并评估必要性。</li>
-<li class="">精度：烘焙精度与数据体积的取舍。</li>
-<li class="">跨端一致性：不同机型、不同引擎实现下结果保持一致。</li>
-<li class="">验收口径演进：从「数量达标」到「体积与面积分布达标」，验收指标本身也被反复修订。</li>
-</ol>
+<p>这一节四轮。前两轮讨论「还能改进什么」，第三轮做验证，第四轮改的是判据本身。第四轮没有改实现，却改变了此前所有结论是否成立，这也是把它单列一轮的原因。判据也是产物，同样需要维护与版本，这一轮就是它的维护记录。</p>
+<p><strong>第 1 轮　并行度</strong></p>
+<p>人提出「还有哪些地方能更快」，但没有指定对象。调度智能体先把候选环节列出来，逐个说明哪部分可并行、哪部分不能，并要求补上必要性评估：搬进 worker 之后数据传递的成本是否抵消收益。代码智能体按评估结论推进，人选优先级。这一轮的方法要点是让智能体先出候选与评估，再动手，避免并行成一个更慢的版本。</p>
+<p>必要性评估的结论允许是「不值得」：有些环节计算量小，搬出主线程的数据传递成本高于收益。把「不做」也作为结论记录下来，后续才不会再提一遍同一个方案。改进类轮次的产出因此不只有改动清单，还有一份评估后不做的清单，它同样要写依据，否则下一轮还会有人重新提议。</p>
+<p>这一轮的产出是一份并行候选清单，每项标明可并行部分、不可并行部分与必要性评估。清单既记录做过的改动，也记录评估后不做的项，后续不必重提。两份记录放在一起，才是完整的改进台账，也更能说明取舍。台账留下来，改进才有前后可对照的线索。</p>
+<p><strong>第 2 轮　精度与体积</strong></p>
+<p>精度一侧的取舍要由人定：精度与数据体积、烘焙耗时、播放端内存三者的关系要先摆出来。调度智能体把可选档位与各自代价列成表，代码智能体实现档位配置，人按目标机型的余量定默认值。这一轮的结论不是某个具体档位，而是「档位可配、默认值有依据」——默认值随目标机型变化，配置项不变。</p>
+<p>默认值要有依据，指的是依据机型余量而不是主观偏好：余量小取低精度档，余量足再取高精度档。默认值一旦有依据，使用者改它的时候才知道自己在改什么，也才知道改坏的代价落在体积还是落在姿态上。把「为什么取这个默认值」写进说明，比在说明里建议使用者自己试着调更有用。</p>
+<p>这一轮的产出是档位配置、默认值与其依据。三者一起写进说明，使用者改档位时能一眼看到代价落在体积、耗时还是姿态上。代价写得明白，改配置的人才不会把精度当成免费项。这句话本身也该写进说明。</p>
+<p><strong>第 3 轮　跨端一致性</strong></p>
+<p>不同机型、不同引擎实现下结果保持一致，这一轮以验证为主：同一批输入在两类环境各跑一次，比较差值分布。调度智能体要求把环境信息与差值一起记录，避免「在作者机器上一致」被当成结论。出现差异时先判定来源——参数、精度还是实现差异——再决定是否修，这与 10.2.2 第 3 轮的裁定口径一致。</p>
+<p>验证类轮次的产出是记录，不是代码：环境信息、差值分布、判定结论三样齐了，一致性才有据可查；只有一句「两边一致」，换一台机器就要从头再验一遍。记录写进文档，下一轮讨论才有对象，不必依赖谁的记忆。一致性这类没有改动却要结论的工作，最容易因为「看起来没问题」而被跳过。</p>
+<p>这一轮的产出是一份环境与差值的对照记录。它把一致从一次性的观察变成可查的数据，也让后续的跨端差异有地方归档。记录攒下来，环境差异就有了可比的历史，下次先查记录再动手。没有记录，一致性只能靠一次次重验。</p>
+<p><strong>第 4 轮　验收口径演进</strong></p>
+<p>最后被修订的是验收口径本身：旧口径看数量，新口径看体积与面积分布。人提出新口径的动因是「数量达标但形状不对」，调度智能体据此改写验收判据并同步更新处置表。这一轮代码智能体没有改实现，因为改的是判据而不是算法。旧结论是否重跑、按新口径重判为不通过的条目怎么处理，都在这一轮定下来。</p>
+<p>旧结论重判会产生一批「按新口径不通过」的条目，这些条目是本轮真正的产出：它们指出了旧口径下被漏掉的问题，也给下一版处置表提供了输入。改判据而不改实现的轮次看起来产出最少，实际影响面最大，因此更要把结论写清楚，写清哪一批数据需要重判、按什么判据重判。</p>
+<p>这一轮结束后，验收判据与处置表一起改，旧结论按新口径重判。判据、表与重判记录三样同步，是这一轮留下的做法；缺了重判记录，改动就只是一句新的说法。三样同步写进同一份记录，口径才算真正换掉，旧账新账不会混着。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三阶段验收口径演进的最小案例（旧口径 → 新口径 → 为什么旧口径不够）]</li>
 <li class=""><strong>图示</strong>：无独立图表（凸包系列处置表见表 10-4）</li>
@@ -222,49 +317,48 @@
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1053--小结>10.5.3  小结<a href=#1053--小结 class=hash-link aria-label="10.5.3  小结的直接链接" title="10.5.3  小结的直接链接" translate=no>​</a></h3>
+<p>验收口径本身是迭代对象：场景一变，旧口径就会给出「达标但不可用」的结论。判断该换口径的信号很直接——数字都在范围内，实际效果仍然不达标；此时继续调参收益很低，因为参数并没有算错，是判据没覆盖到问题。此时该回头改判据，而不是把参数再调一轮。</p>
+<p>换口径的流程也要留痕：写明旧口径为什么不够（哪个现象它抓不到）、新口径抓什么、旧结论是否需要重判。口径一改，此前的验收结论就应重跑，否则同一批数据会同时存在两套结论，回归时无从取舍。口径的修订因此要有版本：旧版本留着，才知道哪些结论被推翻了。</p>
+<p>口径修订的分工也要说清：提出换口径的是人，因为只有人能看到「数字达标但效果不对」；把新口径写成可判定条文的是调度智能体；按新口径重跑的是脚本。三方各做一段，口径才不会停在口头，也才有据可查。口径的修订记录应与改动记录放在同一处，方便下一次按现象回溯。</p>
 <ul>
-<li class=""><strong>要点</strong>：验收口径本身是迭代对象：场景一变，旧口径就会给出「达标但不可用」的结论。</li>
 <li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：判断「该换验收口径」的信号（数字达标而实际效果不达标）]</li>
 <li class=""><strong>图示</strong>：无独立图表</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.5.2 各条素材]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1054--成果展示>10.5.4  成果展示<a href=#1054--成果展示 class=hash-link aria-label="10.5.4  成果展示的直接链接" title="10.5.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>产出为凸包资料汇总、凸包修复汇总、凸包算法方案、碰撞检测多线程必要性分析等文档类可复用物。这些文档的形态是记录而非结论：汇总给出现象与处置的对应关系，算法方案给出判据与取舍，必要性分析回答「这个环节是否值得并行」。</p>
+<p>文档类产出中可迁移的部分不在结论，而在口径与检查表：哪些指标要一起看、什么现象对应哪条判据、什么情况下换口径。读者迁移时拿走的是这套判断顺序，而不是本项目的具体数字与阈值。换句话说，可迁移的是判断方法，不可迁移的是结论本身。</p>
+<p>文档类产出还有一个用处：让下一次讨论有起点。同一批数据出现新现象时，先查汇总里有没有同类条目，再判断是新问题还是旧问题的另一种形态。这一步能省掉把旧问题重查一遍的轮次，也让处置表真正被用起来。文档写到能被查、能被对照，才算产出。</p>
 <ul>
-<li class=""><strong>要点</strong>：产出为凸包资料汇总、凸包修复汇总、凸包算法方案、碰撞检测多线程必要性分析等文档类可复用物。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：文档类产出中可迁移的部分（口径、检查表）]</li>
 <li class=""><strong>图示</strong>：无独立图表（凸包系列处置表见表 10-4）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：项目文档（凸包资料汇总、凸包算法方案）、参考资料（项目访谈整理）凸包段]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1055--总结>10.5.5  总结<a href=#1055--总结 class=hash-link aria-label="10.5.5  总结的直接链接" title="10.5.5  总结的直接链接" translate=no>​</a></h3>
+<p>迁移判据：当数字达标而实际效果仍不可用，先怀疑验收口径，而不是继续调参。口径落后于场景时，调参只是在旧判据里打转，改得越多离实际要求越远。这句话很考验人：调参有手感，改判据没有，但改判据才有用。这一条也是这一节最想留给读者的。</p>
+<p>易错点是口径落后于场景，典型表现有三种：指标齐全但与观感无关；离群样本被平均值掩盖；一次改动只在一个场景验证过就宣布通用。修订流程是「看到现象 → 确认现有口径抓不到 → 补指标或换口径 → 重跑旧结论」。这四步与修实现的流程同形，只是对象从代码换成了判据。</p>
+<p>本章讲的是一个工具的迭代，下一章把复杂度再推一层：从工具到系统，从单机到多端，难点也从「结果是否正确」转向「系统能否稳定交付」。方法上接续的仍是同一条线：判据先写清，再让智能体动手。换到下一章，对象变了，判据先行的顺序不变。</p>
 <ul>
-<li class=""><strong>要点</strong>：迁移判据：当数字达标而实际效果仍不可用，先怀疑验收口径，而不是继续调参。易错点：TODO [第二遍展开：口径落后于场景的典型表现与修订流程]</li>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节方法流程图 + 与第 11 章（系统复杂度）的衔接句]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节方法流程图]</li>
 <li class=""><strong>图示</strong>：无独立图表（方法流程图待第二遍定）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.5.2 各条素材]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=106--本章小结>10.6  本章小结<a href=#106--本章小结 class=hash-link aria-label="10.6  本章小结的直接链接" title="10.6  本章小结的直接链接" translate=no>​</a></h2>
-<p>本章用一个「算法密集型工具」的从零开发，走完了需求分析 → 核心实现 → 测试与验证 → 交付与开源 → 持续改进。回头看，可以带走的是「当优化对象自带不确定性时，如何证明结果等价、且确实更快」。</p>
+<p>本章用一个「算法密集型工具」的从零开发，走完了需求分析 → 核心实现 → 测试与验证 → 交付与开源 → 持续改进。回头看，可以带走的是「当优化对象自带不确定性时，如何证明结果等价、且确实更快」。五节里反复出现的做法只有一条：先把判据写出来，再让智能体动手；判据不够用，就改判据，而不是改数字。</p>
+<p>这一章的方法论可以压成三个动作：定判据、留取证、改口径。三者对应五节里反复出现的三类转折，判据从观感改成分叉位置，取证从「跑通了」改成逐帧差值，口径从数量改成分布。读者迁移时带走的应是这三个动作，而不是烘焙的算法细节。放回全书来看，三章案例的复杂度各有侧重：第 9 章的难点在正确性与交付，本章的难点在并行与性能的不确定性，第 11 章的难点在系统复杂度。</p>
 <p><strong>本章讲解了哪些知识点</strong></p>
-<ul>
-<li class="">算法密集型工具的从零开发：规格与边界先行，算法正确性与性能优化并行推进，最后以开源发布收束。</li>
-<li class="">性能验证方法论：结果等价靠逐帧比对（装配 / 帧数 / 姿态 / 位移）证明，性能达标靠基准表证明；两者都必须可复现。</li>
-<li class="">口径要点：验收口径会随使用场景上升，从「数量达标」到「体积与面积分布达标」，口径本身也要迭代。</li>
-<li class="">复杂度定位：本章难点在并行与性能的不确定性，第 9 章难点在正确性与交付，第 11 章难点在系统复杂度。</li>
-</ul>
-<p>TODO [第二遍：按样章 §9.6 口径，把「本章讲解了哪些知识点」扩写为完整段落]</p>
+<p>本章围绕这个工具项目讲解了以下知识点：算法密集型工具的规格化需求分析，如何把性能痛点收敛成「功能与精度边界」，以及不做清单为什么要在动手前写死；离线逐帧模拟链路的实现路径，以及首帧与预热、参数语义、坐标系与缩放、引擎实现差异四类纠偏；单任务内的性能手段（降频间隔、求解器迭代次数、档位门控）与任务间的固定并发池（池化、超时、错误隔离、产物一致）；等价性比对的方法（装配、帧、姿态、跨角色基线）与性能基准表的测量口径；凸包类边界的多指标验收，以及验收口径本身如何随场景修订；工具交付、开源发布与按使用者反馈修正的循环。这些方法不依赖具体项目，可以迁移到其他计算密集、结果需要证明的工程任务。</p>
 <p><strong>3句方法论金句</strong></p>
-<p>（1）「智能体自报通过 ≠ 真通过。」TODO [第二遍：补本章对应说明]
-（2）「AI 是发动机，方向盘在驾驶员手里。」TODO [第二遍：补本章对应说明]
-（3）「从写代码变成了判断代码。」TODO [第二遍：补本章对应说明]</p>
+<p>（1）「智能体自报通过 ≠ 真通过。」 烘焙结果是否等价、提速是否成立，要由调度智能体跑比对与基准来判定；执行方自报的「跑通了」只能算待验。比对与基准由调度智能体组织、由脚本执行，结论才有可能被独立复现。</p>
+<p>（2）「AI 是发动机，方向盘在驾驶员手里。」 精度与体积的取舍、要不要接受引擎实现差异、哪些反馈值得改，都由人决定；智能体负责穷举方案、写实现、跑取证。判定权在人不等于智能体无用，而是说取舍这一层不能被替代。</p>
+<p>（3）「从写代码变成了判断代码。」 人不再逐行核对烘焙算法，而是判断比对口径是否够严、基准是否可复现、反馈是否真的被修掉。判断的对象是三样：判据、证据与结论。三样都指得出来，判断才站得住；指不出来，就还是跟着感觉走。</p>
 <p><strong>核心工作流回顾</strong></p>
-<p>规格与精度边界 → 逐帧烘焙 → 等价比对 → 性能基准 → 打包开源 → 按反馈迭代。TODO [第二遍：补核心工作流回顾段落与流程图，对应样章 §9.2.5 体例]</p>
-<p><strong>本章电子资料</strong></p>
-<p>工具的其余改动（压缩与压缩加载、可视化烘焙增强、凸包系列中与本章无关的部分）与配套记录一并整理在随书电子资料中。TODO [电子资料位置：条目名与索引口径待补]</p>
+<p>规格与精度边界 → 逐帧烘焙 → 等价比对 → 性能基准 → 打包开源 → 按反馈迭代。前两步确定「算什么、算到多准」，中间两步确定「算得对不对、快了多少」，最后两步确定「能不能交给别人、交出去之后怎么变好」。这条链路里，人的工作集中在三处：下约束、定判据、做取舍；调度智能体负责把约束写成任务说明并组织验收；代码智能体负责实现与取证。</p>
+<p><strong>本章电子资料</strong>：本章随书电子资料集中如下，读者可按需查阅：工具其余改动的变更记录、配套 issue 与记忆时间线记录，以及本章引用的比对清单、性能基准表、凸包系列处置表等。详细规则与标准见电子资料：第 10 章补充记录；名称与附录 A.2 一致，随本书配套仓库按章发布。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章-todo-与待补清单>本章 TODO 与待补清单<a href=#本章-todo-与待补清单 class=hash-link aria-label="本章 TODO 与待补清单的直接链接" title="本章 TODO 与待补清单的直接链接" translate=no>​</a></h2>
-<p><strong>表 11-X  本章 TODO 与待补清单</strong></p>
-<p>（表号顺延待第二遍统一：章首第一张表为表 10-1 学习路线图，正文表格按大纲「四、图表规划」顺延为表 10-2~表 10-4；章末本表编号第二遍统一排定。）</p>
-<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>现约 11.0k 字 → 第二遍扩写（开源书，不卡页数）<td>第一遍只给结构<tr><td style=text-align:center>2<td>10.2.2、10.3.2、10.4.2、10.5.2<td>案例<td>各节「完整实战对话」的 AI 交互展示待第二遍按样章 §9.2.2「第 X 轮对话」体例补<td>模板写作约定第 10 条<tr><td style=text-align:center>3<td>10.1.1~10.1.4<td>案例<td>需求分析节（10.1）原属旧 10.1.1/10.1.2 的对话展示，重组后需并入本节（样章 §9.1 口径为叙述式，不设对话轮次）<td>原草稿 10.1.1、10.1.2 的「AI 交互展示」行<tr><td style=text-align:center>4<td>章首 表 10-1<td>图表<td>学习路线图占表 10-1，与大纲图表规划的「表 10-1 烘焙结果比对清单」撞号，正文已按大纲规划顺延（比对清单 → 表 10-2，基准表 → 表 10-3，凸包处置表 → 表 10-4），第二遍统一编号<td>大纲「四、图表规划」<tr><td style=text-align:center>5<td>10.1.1、10.1.2、10.2.1、10.2.2、10.3.1、10.3.2、10.4.1、10.5.1<td>素材锚点<td>需从参考资料（项目访谈整理，本期素材最富段）与参考资料（行业资料整理，物理段）抽出可引用原文锚点，正文现仅一句摘要<td>大纲 §五 #1（素材已补齐）<tr><td style=text-align:center>6<td>章级<td>待兄弟确认<td>本章已由「美术工具案例」收窄为「从零开发 VMD 物理烘焙工具」，骨骼转换移入第 9 章<td>大纲 §五 #2<tr><td style=text-align:center>7<td>10.4 / 9.4<td>待兄弟确认<td>PMX 减面工具归属：本章 10.4 与第 9 章 9.4 均可承载，需定一处为主<td>大纲 §五 #3<tr><td style=text-align:center>8<td>10.3.2、10.4.1<td>待兄弟确认<td>开源仓名称与许可细节（正文泛化）；性能基准数字是否入书（现用相对倍数 3.5×，建议脱敏）<td>大纲 §五 #4<tr><td style=text-align:center>9<td>10.3.2、10.5<td>待兄弟确认<td>凸包 hull 系列工程边界：当前按「工具侧数据生成」归本章、「运行时碰撞优化」归第 8 章，需定案<td>大纲 §五 #5<tr><td style=text-align:center>10<td>10.1.1、10.2.1<td>图表<td>痛点与路线取舍图、烘焙数据流图是否成图待定<td>大纲「四、图表规划」无对应项<tr><td style=text-align:center>11<td>10.2.2<td>素材缺口<td>首帧与预热问题只写到结论，缺现象-归因-修正的最小实录<td>代码笔记（首帧验证），无逐轮对话素材<tr><td style=text-align:center>12<td>10.3.2<td>素材缺口<td>游戏内插桩捕获方法与首帧对齐仅有笔记标题，需补最小步骤<td>代码笔记（插桩捕获方法、预热姿态对齐）<tr><td style=text-align:center>13<td>10.3.2<td>图表<td>表 10-4 凸包系列处置表覆盖面大，需筛出与本章相关的最小集（其余与第 8 章交叉）<td>大纲 §五 #5<tr><td style=text-align:center>14<td>10.2、10.3、10.4<td>图表<td>图 10-1<del>12-4、表 10-2</del>12-4 全部待新制（图 10-2 需按真实基准泛化）<td>大纲「四、图表规划」<tr><td style=text-align:center>15<td>10.1.3、10.1.4<td>素材锚点<td>电子资料清单（changes / issue / 记忆时间线来源名）与归档位置待核对<td>无素材<tr><td style=text-align:center>16<td>全章 3 级标题<td>待兄弟确认<td>3 级标题已按样章（第 9 章）五段式重排，若 <code>contents/目录/目录_2026_12_24_修订版.md</code> 第 10 章仍为旧 3 级标题，需同步更新目录<td>硬要求「目录结构应与样章一致」<tr><td style=text-align:center>17<td>本章 TODO 表<td>图表<td>正文表号已顺延、章末本表编号第二遍统一排定<td>硬要求「表号按大纲规划顺延」<tr><td style=text-align:center>18<td>10.5<td>素材增量<td>窗口增量 0：增量窗口内无 VMD 烘焙新素材；相邻素材（新 demo 的程序化物理，骨骼与刚体约束规模）只能作对照，是否入书待确认<td>素材增量索引 §五 D（第 10 章）<tr><td style=text-align:center>19<td>全章<td>边界声明<td>凸包素材归属：本章只取工具侧（数据生成与多指标验收），第 8 章只取修复侧（碰撞与运行时代价）；两侧边界句已写入 10.3.1 与 8.6.1，归属仍待决定<td>审核报告 Y5（待兄弟确认）<tr><td style=text-align:center>20<td>10.6、10.2.3~10.5.3<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）与各主题节「本节知识要点」表待第二遍补齐<td>样章 §9.6、§9.2.3 体例</table>
+<p><strong>表 10-5  本章 TODO 与待补清单</strong></p>
+<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>现约 11.0k 字 → 第三遍扩写（开源书，不卡页数）<td>骨架遍只立要点，扩写留第三遍<tr><td style=text-align:center>2<td>10.2.2、10.3.2、10.4.2、10.5.2<td>案例<td>各节「完整实战对话」的 AI 交互展示待第二遍按样章 §9.2.2「第 X 轮对话」体例补<td>模板写作约定第 10 条<tr><td style=text-align:center>3<td>10.1.1~10.1.4<td>案例<td>需求分析节（10.1）原属旧 10.1.1/10.1.2 的对话展示，重组后需并入本节（样章 §9.1 口径为叙述式，不设对话轮次）<td>原草稿 10.1.1、10.1.2 的「AI 交互展示」行<tr><td style=text-align:center>4<td>章首 表 10-1<td>图表<td>学习路线图占表 10-1，与大纲图表规划的「表 10-1 烘焙结果比对清单」撞号，正文已按大纲规划顺延（比对清单 → 表 10-2，基准表 → 表 10-3，凸包处置表 → 表 10-4），第二遍统一编号<td>大纲「四、图表规划」<tr><td style=text-align:center>5<td>10.1.1、10.1.2、10.2.1、10.2.2、10.3.1、10.3.2、10.4.1、10.5.1<td>素材锚点<td>需从参考资料（项目访谈整理，本期素材最富段）与参考资料（行业资料整理，物理段）抽出可引用原文锚点，正文现仅一句摘要<td>大纲 §五 #1（素材已补齐）<tr><td style=text-align:center>6<td>章级<td>待兄弟确认<td>本章已由「美术工具案例」收窄为「从零开发 VMD 物理烘焙工具」，骨骼转换移入第 9 章<td>大纲 §五 #2<tr><td style=text-align:center>7<td>10.4 / 9.4<td>待兄弟确认<td>PMX 减面工具归属：本章 10.4 与第 9 章 9.4 均可承载，需定一处为主<td>大纲 §五 #3<tr><td style=text-align:center>8<td>10.3.2、10.4.1<td>待兄弟确认<td>开源仓名称与许可细节（正文泛化）；性能基准数字是否入书（现用相对倍数 3.5×，建议脱敏）<td>大纲 §五 #4<tr><td style=text-align:center>9<td>10.3.2、10.5<td>待兄弟确认<td>凸包 hull 系列工程边界：当前按「工具侧数据生成」归本章、「运行时碰撞优化」归第 8 章，需定案<td>大纲 §五 #5<tr><td style=text-align:center>10<td>10.1.1、10.2.1<td>图表<td>痛点与路线取舍图、烘焙数据流图是否成图待定<td>大纲「四、图表规划」无对应项<tr><td style=text-align:center>11<td>10.2.2<td>素材缺口<td>首帧与预热问题只写到结论，缺现象-归因-修正的最小实录<td>代码笔记（首帧验证），无逐轮对话素材<tr><td style=text-align:center>12<td>10.3.2<td>素材缺口<td>游戏内插桩捕获方法与首帧对齐仅有笔记标题，需补最小步骤<td>代码笔记（插桩捕获方法、预热姿态对齐）<tr><td style=text-align:center>13<td>10.3.2<td>图表<td>表 10-4 凸包系列处置表覆盖面大，需筛出与本章相关的最小集（其余与第 8 章交叉）<td>大纲 §五 #5<tr><td style=text-align:center>14<td>10.2、10.3、10.4<td>图表<td>图 10-1<del>10-4、表 10-2</del>10-4 全部待新制（图 10-2 需按真实基准泛化）<td>大纲「四、图表规划」<tr><td style=text-align:center>15<td>10.1.3、10.1.4<td>素材锚点<td>电子资料清单（changes / issue / 记忆时间线来源名）与归档位置待核对<td>无素材<tr><td style=text-align:center>16<td>全章 3 级标题<td>待兄弟确认<td>3 级标题已按样章（第 9 章）五段式重排，若 <code>contents/目录/目录_2026_12_24_修订版7.md</code> 第 10 章仍为旧 3 级标题，需同步更新目录<td>硬要求「目录结构应与样章一致」<tr><td style=text-align:center>17<td>本章 TODO 表<td>图表<td>正文表号已顺延为表 10-2~表 10-4，章末本表编号为表 10-5<td>已收口<tr><td style=text-align:center>18<td>10.5<td>素材增量<td>窗口增量 0：增量窗口内无 VMD 烘焙新素材；相邻素材（新 demo 的程序化物理，骨骼与刚体约束规模）只能作对照，是否入书待确认<td>素材增量索引 §五 D（第 10 章）<tr><td style=text-align:center>19<td>全章<td>边界声明<td>凸包素材归属：本章只取工具侧（数据生成与多指标验收），第 8 章只取修复侧（8.6 认识反例：影响范围失控与根除）；两侧边界句已写入 10.3.1 与 8.6.1，归属仍待决定<td>审核报告 Y5（待兄弟确认）<tr><td style=text-align:center>20<td>10.6、10.2.3~10.5.3<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）与各主题节「本节知识要点」表待第二遍补齐<td>样章 §9.6、§9.2.3 体例</table>
 <p><strong>本章素材来源（仅来源名，不带日期与编号）</strong></p>
 <ul>
 <li class="">changes：VMD 生成器原型、VMD 物理烘焙立项方案、首帧与绑定姿态对齐修复、物理等价语义、VMD 压缩、压缩加载、物理优化 A/B、物理性能优化、档位门控实时物理、物理优化调研、step-5 并行烘焙、可视化烘焙、可视化烘焙增强、烘焙装配参数复刻、烘焙开源、烘焙重构、由模型计算缩放系数、烘焙帧数修复、字符集修复、凸包系列变更、骨骼索引越界修复</li>

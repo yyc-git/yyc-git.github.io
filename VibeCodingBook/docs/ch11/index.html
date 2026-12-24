@@ -1,62 +1,60 @@
-<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch11" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第11章 从零开发多人联网游戏 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch11 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第11章  从零开发多人联网游戏 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch11 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch11 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch11 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch11","name":"第11章  从零开发多人联网游戏","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.f2a55fab.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
+<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch11" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第11章 从零开发多人联网游戏 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch11 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第11章  从零开发多人联网游戏 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><meta data-rh=true property=og:description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch11 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch11 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch11 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch11","name":"第11章  从零开发多人联网游戏","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.18c12b22.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
 <symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><link rel=preload as=image href=/VibeCodingBook/img/logo.png /><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><div class=navbar__logo><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--light_NVdE"/><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"/></div><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=true href=/VibeCodingBook/docs/ch01><span class=categoryLinkLabel_W154>第一部分  理论</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role=button aria-expanded=true href=/VibeCodingBook/docs/ch07><span class=categoryLinkLabel_W154>第二部分  案例</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发多人联网游戏</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  构建自动修复 Bug 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动写博文工作流</span></a></ul></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><span class=breadcrumbs__link>第二部分  案例</span><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第11章  从零开发多人联网游戏</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
-<p>第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）
-标题来源：<code>contents/目录/目录_2026_12_24_修订版.md</code>（1/2/3 级标题<strong>逐字照抄</strong>，编号后空两格，标题末尾无标点）
+<p>第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数
+标题来源：<code>contents/目录/目录_2026_12_24_修订版7.md</code>（1/2/3 级标题逐字照抄，编号后空两格，标题末尾无标点）
 内容来源：<code>contents/第一遍/2026-10-10-案例章大纲.md</code> 第 973<del>1181 行
-结构口径：按样章第 9 章骨架重排——11.1 为需求类四小节，11.2</del>11.4 为主题节五小节，11.5/11.6 为章末两节
+结构口径：按样章第 9 章骨架重排——11.1 为需求类四小节，11.2</del>11.4 为主题节五小节，11.5 为章末小节
 素材增量：见 笔记/章节笔记/2026-12-21-素材增量索引（10-10至12-21）.md 与 2026-12-21-技能与机制变更.md</p>
 </blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章导读>本章导读<a href=#本章导读 class=hash-link aria-label=本章导读的直接链接 title=本章导读的直接链接 translate=no>​</a></h2>
-<p>多人联网游戏是本书复杂度最高的从零开发对象：多端 + 服务器 + 玩法，验证难度远高于单机。</p>
-<p>本章只讲「一个人如何用 Vibe Coding 驾驭这样一个系统」——怎么拆、怎么指挥、怎么协作、怎么部署验证（因），不讲联网实现细节（果）。</p>
-<p>读完本章应能理解：复杂系统上线靠的不是智能体一次生成，而是任务分阶段交接、验证兜底与人的持续纠偏。</p>
-<p>第 12 章会把本章游戏里的网络能力提炼成可复用框架，本章先把游戏本体做到能上线。</p>
+<p>第 10 章讲完单个工具的不确定性，本章把对象换成多端系统。多人联网游戏是本书复杂度最高的从零开发对象：多端、服务器与玩法三者叠加，同一局状态要在多个客户端之间保持一致，验证难度远高于单机工具。单机的问题可以在一台机器上反复复现，联机的问题往往要等几个人、几台设备、几次网络抖动之后才出现一次。</p>
+<p>本章只讲一件事：一个人如何用 Vibe Coding 驾驭这样一个系统，怎么拆、怎么指挥、怎么协作、怎么部署验证。这些是「因」；联网的实现细节，诸如通信协议、同步算法与数据结构，是「果」，本章不展开，只在必要处点名。它回答的问题是：当系统复杂度超过一个人一次能想清的范围，人靠什么把它切成能逐段交付的活。</p>
+<p>读完本章应能理解：复杂系统上线靠的不是智能体一次生成，而是任务分阶段交接、验证兜底与人的持续纠偏。全章的「完整实战对话」按多轮迭代的过程骨架展开，每轮交代人提了什么、调度智能体怎么把需求写成任务说明、代码智能体怎么回应、人在哪里纠偏与独立复验。</p>
+<p>第 12 章会把本章游戏里的网络能力提炼成可复用框架，本章先把游戏本体做到能上线。两章的分工是：本章展示系统的复杂度如何被驾驭，第 12 章展示反复出现的公共部分如何被抽出来。两章连起来读能看清一条路径：一个系统先在一个人手里做到能上线，再把可复用的部分交给下一个人。</p>
 <p><strong>表 11-1  本章学习路线图</strong></p>
 <table><thead><tr><th>阶段<th>目标<th>难度<tbody><tr><td>规划<td>用 AI 把玩法想法收敛成最小可行版本，并完成技术选型决策<td>★★<tr><td>基础版<td>用分阶段交接的方式做出场景、角色与状态同步<td>★★★<tr><td>部署上线<td>按部署检查清单上线，用 E2E 回归兜底<td>★★★<tr><td>持续改进<td>把长任务交接、多智能体协作与全量回归固化下来<td>★★★</table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=学习目标>学习目标<a href=#学习目标 class=hash-link aria-label=学习目标的直接链接 title=学习目标的直接链接 translate=no>​</a></h2>
-<p>（1）能用 AI 把一个模糊的多人玩法想法收敛成有边界的最小可行版本（Minimum Viable Product，MVP），并说明哪些能力本期不做。</p>
-<p>（2）能做一个有依据的技术选型决策：让 AI 并列对比方案、人补项目约束后定夺。</p>
-<p>（3）掌握复杂系统的验证兜底：端到端（End-to-End，E2E）自动化 + 全量回归 + 部署检查清单。</p>
-<p>（4）理解长任务分阶段交接与多智能体分工，能识别智能体的上下文溢出、口头答应未落地等失效并纠偏。</p>
+<p>（1）能用 AI 把一个模糊的多人玩法想法收敛成有边界的最小可行版本（Minimum Viable Product，MVP），并说明哪些能力本期不做。收敛的产出是一份清单而不是一份愿望：清单上的每一项都能对应到验收，清单外的每一项都写明本期不做的理由。</p>
+<p>（2）能做一个有依据的技术选型决策：让 AI 并列对比方案、人补项目约束后定夺。对比只是输入，真正的决定要靠人补上运维成本与既有设施这两类约束。方案由智能体并列列出，取舍由人定：哪些约束是项目真实拥有的、哪些代价是团队承受不起的，只有人能回答。</p>
+<p>（3）掌握复杂系统的验证兜底：端到端（End-to-End，E2E）自动化 + 全量回归 + 部署检查清单。三者分工明确：E2E 负责把用户路径走通，全量回归负责改动之后不倒退，部署检查清单负责上线前该确认的事一样不漏。</p>
+<p>（4）理解长任务分阶段交接与多智能体分工，能识别智能体的上下文溢出、口头答应未落地等失效并纠偏。识别失效的依据不是感觉，而是复验：交付物里有没有可核对的东西。交付物里有可指认的改动、可复跑的判据，才算通过；只有一句「改好了」，就还在等下一轮。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=技能目标>技能目标<a href=#技能目标 class=hash-link aria-label=技能目标的直接链接 title=技能目标的直接链接 translate=no>​</a></h2>
-<p>（1）能为一个长任务写出可交接的任务说明，并拆成多轮可验证的小任务。</p>
-<p>（2）能针对多人场景列出值得反复回归的用户路径，并写成回归场景集。</p>
-<p>（3）能按部署检查清单完成上线前自检、上线后回归与线上问题的闭环处理。</p>
+<p>（1）能为一个长任务写出可交接的任务说明，并拆成多轮可验证的小任务。任务说明要能让接手的执行方不必读上一轮的完整上下文，也能知道验收的依据。拆到一轮一验收，任务说明的长度自然压下来，交接也不必依赖谁记得清楚。</p>
+<p>（2）能针对多人场景列出值得反复回归的用户路径，并写成回归场景集。场景条目要来自真实用户路径，而不是来自功能清单。一个场景对应一条能走通的路径：进房、开局、结算、离开，每条都能独立执行，也都能独立判定。</p>
+<p>（3）能按部署检查清单完成上线前自检、上线后回归与线上问题的闭环处理。清单条目从线上失效反推而来，每一条都能追到一次真实的失效。所谓闭环是四步：发现、定位、修复、补条目；少一步都算没结束，下一个人接手时也接不上。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=111--需求分析与整体规划>11.1  需求分析与整体规划<a href=#111--需求分析与整体规划 class=hash-link aria-label="11.1  需求分析与整体规划的直接链接" title="11.1  需求分析与整体规划的直接链接" translate=no>​</a></h2>
-<p>本节从「一个人用 AI 做多人游戏」的处境切入，讲玩法收敛与技术选型这两件「因」，重点在于把一个大系统先分解为可阶段推进的开发计划（对应 5.1 工作流全景、5.2.2 编写任务说明）。</p>
+<p>本节从「一个人用 AI 做多人游戏」的处境切入，讲玩法收敛与技术选型这两件「因」，重点在于把一个大系统先分解为可阶段推进的开发计划（对应 5.1 工作流全景、5.2.2 编写任务说明）。功能范围与技术方案在立项阶段同时定下，两者都以「本期做／本期不做」的清单收口，后续每一轮开发与验收都从这两份清单出发。</p>
 <blockquote>
 <p><strong>知识链接</strong>：长任务的阶段划分与任务说明写法，参见 5.1 工作流全景、5.2.2 编写任务说明（智能体任务说明，Agent Brief）。</p>
 </blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1111--背景与动机>11.1.1  背景与动机<a href=#1111--背景与动机 class=hash-link aria-label="11.1.1  背景与动机的直接链接" title="11.1.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>多人联网游戏的交付对象是多端、服务器与玩法三者叠加而成的系统，验证难度远高于单机工具：同一局状态在多个客户端之间必须一致，故障难以复现。一个人要用 AI 驾驭这样的系统，起点不是写代码，而是把模糊的玩法想法收敛成有边界的范围，并在动手之前把大系统拆成可以逐段交接、逐段验证的开发计划。</p>
+<p>多人联网游戏的交付对象是多端、服务器与玩法三者叠加而成的系统，验证难度远高于单机工具：同一局状态在多个客户端之间必须一致，故障难以复现。单机的问题可以在一台机器上反复跑，联机的问题往往要等几个人、几台设备、几次网络抖动之后才出现一次，靠临时撞见既慢又不可靠。</p>
+<p>一个人要用 AI 驾驭这样的系统，起点不是写代码，而是把模糊的玩法想法收敛成有边界的范围。原因很直接：范围不清时，智能体只能按通用做法补全，补出来的东西常常超出一个人当下能验收的容量。一个人能带的项目，第一约束不是算力，而是注意力与可验证的宽度，超出这个宽度的功能做得出来也验不过来。</p>
+<p>在动手之前把大系统拆成可以逐段交接、逐段验证的开发计划，是第二个动作。开发计划按阶段写清每段的输入、输出与验收判据，使每一段都能独立交付、独立暂停；进度与质量因此可以分开放，不必靠智能体的自述判断到了哪一步。阶段分得清还有一个好处：某一段卡住时其他段的成果不受影响，项目不会整体停摆。</p>
+<p>角色在这一步定清：人定玩法边界与技术决策、在分歧处做取舍；调度智能体把边界写成任务说明、拆阶段、组织验收；代码智能体做实现与取证。三方混写会让责任漂移，尤其是「谁来判断做到没做到」这一句，必须由调度智能体承担。分工写在任务说明的开头一段，比写在末尾有效，因为它决定后面每一段怎么写。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：「一个人用 AI 做多人游戏」的处境如何交代；为何先做玩法收敛与技术选型，而非直接生成代码]</li>
 <li class=""><strong>图示</strong>：图 11-1 复杂联网系统从零开发路线图（玩法→选型→基础版→部署→运营）（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：系列博文（多人玩法实践 3 篇）、记忆时间线（联机早期）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1112--效果与功能>11.1.2  效果与功能<a href=#1112--效果与功能 class=hash-link aria-label="11.1.2  效果与功能的直接链接" title="11.1.2  效果与功能的直接链接" translate=no>​</a></h3>
-<p>MVP 最终呈现为：玩家在浏览器中进入房间，与其他玩家同局对战；房间有列表与随机加入，对局有明确的回合与胜负，单房间人数有上限。功能范围与支撑它的技术方案在立项阶段同时定下，两者都以「本期做／本期不做」的清单收口。</p>
+<p>MVP 最终呈现为：玩家在浏览器中进入房间，与其他玩家同局对战；房间有列表与随机加入，对局有明确的回合与胜负，单房间人数有上限。这些描述同时也是验收依据：进入、同局、胜负、上限四件事各能被一次操作验证，功能是否达成就无需争论。</p>
+<p>功能范围与支撑它的技术方案在立项阶段同时定下，两者都以「本期做／本期不做」的清单收口。同时定下的原因是二者互相约束：人数上限影响房间服务的形态，通信方式影响对局的节奏；先定功能再选型，容易得到一份无法实现的范围表，先选型再定功能，又容易得到一个装不满的能力集合。</p>
+<p>两份清单的用法也要写明：本期做清单逐项进任务说明，并各配一条验收判据；本期不做清单只写名称与理由，不进排期。写清之后，后续轮次里再有人提出同一件事，只需回看清单，不必重新讨论一遍边界。清单省掉的不只是讨论，还有因记忆不同造成的分歧：当时谁说过什么，都不再影响判断。</p>
+<p>玩法收敛这一步，把「多人一起玩什么」收窄为三件必须定死的事——回合、胜负、人数上限，并列出「本期不做」清单，由人逐项确认边界。让 AI 先提范围时，它习惯于做加法：多给几种玩法、多留几个可选模式，看起来更完整。人的动作是逐项划掉，把留下的三项写进「本期做」，把划掉的理由写进「本期不做」；划掉不是否定，而是把「这次不验证」这件事也写成字面。</p>
+<p>技术方案选型这一步，让 AI 并列对比备选方案（整体架构、通信方式、房间服务与对局服务的边界），人补上运维成本与既有设施这两类约束后定夺。对比只是输入：AI 能列出各方案的代价，但哪些代价是团队承受得住的、哪些设施是手上已经有的，只有人知道。决策一旦做出，结论与理由要回写进任务说明，后面每一期的边界都从这份结论出发；协议与实现细节不展开，留到具体轮次里再定。</p>
 <ul>
-<li class=""><strong>玩法收敛</strong>：把「多人一起玩什么」收窄为三件必须定死的事——回合、胜负、人数上限，并列出「本期不做」清单，由人逐项确认边界。<!-- -->
-<ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：玩法收敛的对话过程、AI 主动增加的「做加法」项、人如何划掉并写入边界]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「MVP 功能范围与本期不做清单」对照]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：方案（玩法范围收敛）、变更记录（大厅功能、结算重置）]</li>
-</ul>
-</li>
-<li class=""><strong>技术方案选型</strong>：让 AI 并列对比备选方案（整体架构、通信方式、房间服务与对局服务的边界），人补充运维成本与既有设施等约束后定夺；本节只讲如何做这个决策，协议与实现细节不展开。<!-- -->
-<ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：备选方案对比矩阵、被否决方案的理由、决策结论如何回写进任务说明]</li>
-<li class=""><strong>图示</strong>：TODO [图表：需新制「技术方案对比矩阵」示意]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（多人联机拆分）、方案（自建服务端与通信库选型、多人联机部署方案、合入单机的可行性分析）、系列博文（技术选型地图）、issue（回归场景批量跑通）]</li>
-</ul>
-</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：玩法收敛的对话过程、「做加法」的项如何被划掉；备选方案对比矩阵、被否决方案的理由、决策结论如何回写进任务说明]</li>
+<li class=""><strong>图示</strong>：TODO [第二遍新制图表：「MVP 功能范围与本期不做清单」对照、「技术方案对比矩阵」示意]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：方案（玩法范围收敛、自建服务端与通信库选型、多人联机部署方案、合入单机的可行性分析）、变更记录（大厅功能、结算重置、多人联机拆分）、系列博文（技术选型地图）、issue（回归场景批量跑通）]</li>
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1113--哪些功能在电子资料中可查>11.1.3  哪些功能在电子资料中可查<a href=#1113--哪些功能在电子资料中可查 class=hash-link aria-label="11.1.3  哪些功能在电子资料中可查的直接链接" title="11.1.3  哪些功能在电子资料中可查的直接链接" translate=no>​</a></h3>
 <p>从早期的房间与数据库联调，到上线后的功能追加，多人联网游戏的改动数量远多于正文展开的段落。未进入正文的部分——大厅功能增强、版本号与版本历史、后台管理面板、数据库同步审计、房间数据库重构、房间状态持久化等——按改动记录整理在随书电子资料中，读者可按需查阅。</p>
+<p>电子资料的编排按功能族而不是按时间：大厅与版本管理一族、数据库同步与重构一族、房间状态持久化一族、加入与结算类修复一族。按功能族编排的好处是，同一个问题在不同时期以不同形态出现时，读者能一次看完它的演变；按时间排列，看到的只是一串互不相干的改动。</p>
+<p>本章正文只取能讲清方法的三段（11.2 至 11.4）与 11.1 的规划部分，其余按名称引用。功能族的详细清单与检索方式见电子资料：第 11 章补充记录，正文不逐条罗列，以免把章节写成改动流水账。这条界线与第 10 章的处理一致：正文讲方法，资料给清单，读者按需去查。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：按功能族给出电子资料清单与查阅指引]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「功能族与电子资料条目对照表」]</li>
@@ -64,52 +62,80 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1114--哪些功能接下来展示为什么选它们>11.1.4  哪些功能接下来展示，为什么选它们<a href=#1114--哪些功能接下来展示为什么选它们 class=hash-link aria-label="11.1.4  哪些功能接下来展示，为什么选它们的直接链接" title="11.1.4  哪些功能接下来展示，为什么选它们的直接链接" translate=no>​</a></h3>
 <p>本章接下来深入展示三段过程。11.2 基础版开发：从场景与角色做到状态同步，展示复杂系统如何拆成可交接的小任务并由人逐轮验收。11.3 部署与上线：展示「能本地跑」与「能对外服务」的差别，部署检查清单与部署后回归由此产生。11.4 持续改进：展示长任务分阶段交接、多智能体协作与全量回归如何固化为可复用方法。</p>
-<p>选择这三段的理由是：它们分别对应复杂系统交付中不可缺少的一项方法——任务拆分与交接、部署验证、协作与回归的固化。这三项掌握之后，后续的功能迭代只是在既有节奏上增加轮次。</p>
+<p>选择这三段的理由是：它们分别对应复杂系统交付中不可缺少的一项方法——任务拆分与交接、部署验证、协作与回归的固化。这三项掌握之后，后续的功能迭代只是在既有节奏上增加轮次。方法掌握之后，功能的多寡只是工作量问题，不再决定交付质量。</p>
+<p>三段之间是递进关系：11.2 的小任务能不能交接，决定 11.3 的部署问题能不能被复现；11.3 的失效能不能沉淀成清单，决定 11.4 的机制有没有内容可固化。跳过其中一段直接谈机制，得到的往往是一份脱离实际问题的条目表。</p>
+<p>阅读路线有两条。第一次读按节顺序，把 11.2.2、11.3.2、11.4.2 三节的多轮迭代骨架连起来看，能看清一个人如何从「提一句现象」走到「写出一条判据」；已经在做项目的人可以先读 11.4，再回头看前两节的做法。两条路线的目标不同：一条求全，一条求用。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三段过程的选取理由与阅读路线建议]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「正文三段与方法对应关系」示意，可复用图 11-1 骨架]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（版本、部署优化、类型严格化）、issue（回归场景批量跑通、健康检查类）]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=112--基础版开发>11.2  基础版开发<a href=#112--基础版开发 class=hash-link aria-label="11.2  基础版开发的直接链接" title="11.2  基础版开发的直接链接" translate=no>​</a></h2>
-<p>本节把场景、角色与状态同步作为基础版，重点展示 AI 协同开发长任务的方法（拆任务、交接、验收），实现细节不作展开。</p>
+<p>本节把场景、角色与状态同步作为基础版，重点展示 AI 协同开发长任务的方法（拆任务、交接、验收），实现细节不作展开。基础版的验收顺序很朴素：先能看到同一个世界，再谈同步得准不准，最后才谈在不同网络条件下表现如何。这个顺序会写进任务说明，也会写进验收；先说什么后说什么，都有依据。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1121--背景与动机>11.2.1  背景与动机<a href=#1121--背景与动机 class=hash-link aria-label="11.2.1  背景与动机的直接链接" title="11.2.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>基础版要回答的问题是「多个客户端能不能看到同一个世界」。场景与角色的搭建、朝向与位置的一致、房间与房主状态的正确性，任何一项不到位，后续功能都无从验证。这一阶段任务粒度最细、返工最多，也是观察「人如何把一句现象描述改写成可复现的验收判据」的最佳样本。</p>
+<p>基础版要回答的问题是「多个客户端能不能看到同一个世界」。场景与角色的搭建、朝向与位置的一致、房间与房主状态的正确性，任何一项不到位，后续功能都无从验证。这类问题有一个共同特征：它们不影响程序能不能跑起来，只影响结果对不对，所以只能在具体操作里被发现。</p>
+<p>这一阶段任务粒度最细、返工最多，也是观察「人如何把一句现象描述改写成可复现的验收判据」的典型样本。同一句「角色朝向不对」，在加载失败、位置错位、数值单位混用三种成因下需要完全不同的改法，判据写得越早，返工越少。把现象写成判据是这一阶段要练的手艺：判据里只留可观测的量，不留形容词。</p>
+<p>顺序上先把场景与角色跑通，再谈同步。原因是验证层级会叠加：场景不通就看不到角色，角色不正确则同步无从比对；先做同步等于在一层还不稳定的地基上加层，出了问题分不清是哪一层的责任。层次分明，出问题时才判断得出该看哪一层，不必三层一起查。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：基础版的范围界定；为什么先把场景与角色跑通再谈同步]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「基础版范围与验证顺序」示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（版本、本地联机缺陷修复）、代码路径（多人联机前端包）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1122--完整实战对话>11.2.2  完整实战对话<a href=#1122--完整实战对话 class=hash-link aria-label="11.2.2  完整实战对话的直接链接" title="11.2.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 5 条：</p>
-<ol>
-<li class="">场景与角色基础搭建：按「AI 生成 + 人跑通验证」的循环推进，不要求一次生成即正确。</li>
-<li class="">观感类故障的多轮纠偏：黑屏、出生点错位、相机跟随、方向同步（弧度与角度混用）等问题在反馈中暴露并收敛。</li>
-<li class="">房间与房主状态的一致：空房间加入无房主、房主用户名错位、已满员房间仍可加入等数据正确性问题。</li>
-<li class="">状态同步的验收口径：把「卡不卡」的观感改写成慢网络下可测的指标，再决定插值预测与客户端预测做到什么程度。</li>
-<li class="">协作失效与纠偏：智能体上下文溢出后遗忘前置约束、口头答应却未落地时，人如何拆轮交付并独立复验。</li>
-</ol>
+<p>这一节按五轮展开，合并规则与全书一致：中间没有人的参与、智能体自动往下走的步骤并作一轮，只有人重新开口（提需求、报现象、给约束、做取舍）才开启新的一轮。五轮有一个共同点：每一轮都从一句现象开始，结束于一条能被别人复跑的判据。轮次与人重新开口一一对应，读者照着数，就能数出这段协作里人做了几次判断。</p>
+<p><strong>第 1 轮　场景与角色基础搭建</strong></p>
+<p>人提出的目标是「多个客户端能看到同一个场景里的角色」，没有指定实现方式。调度智能体把目标写成任务说明：先让场景能加载、角色能显示，再补输入与移动；验收判据只有一条，打开页面能看到自己的角色站在场景里。代码智能体按说明生成场景与角色的基础代码，人负责跑通验证，不要求一次生成即正确。这一轮是循环而不是一次交付：生成一次、人跑一次、报一次现象、改一次。</p>
+<p>人的纠偏方式是把「不对」说得更具体：黑屏是加载失败还是渲染问题，角色不见是位置错了还是根本没有创建。描述越具体，代码智能体定位的范围越小；把一句笼统的「跑不起来」改成「打开后一直是空白」，是从人的猜测转向可查的证据的第一步。</p>
+<p>这一轮的产出是一条能被重复执行的最小路径：打开页面、看到场景、看到角色。后面所有轮次都在这条路径上加步骤，任何一次改动跑不通它，就说明发生了退化，要先退回去修，而不是继续加功能。把退化优先修写成规则，是为了避免一种局面：功能越加越多，能跑通的最小路径反而越来越少。</p>
+<p>换到别的项目，这一轮可以照搬的是顺序：先把目标压成一条最小路径，再让智能体生成，人只跑不替它想实现。「打开就能看到」这句话看着简单，它同时决定了验收只有一条判据，也决定了后面加功能时有可对照的基准。小路径同时是回归的第一条。</p>
+<p><strong>第 2 轮　观感类故障的多轮纠偏</strong></p>
+<p>黑屏、出生点错位、相机跟随、方向同步（弧度与角度混用）等问题在反馈中暴露并收敛。这些现象都属于观感类：一眼能看出不对，成因却分散在加载、坐标与数值单位三处，靠描述无法定位，只能一轮轮把现象收紧成可测的条件。</p>
+<p>调度智能体在这一轮的做法是要求先定性、再定因：属于加载失败还是坐标错误，属于绘制问题还是数值问题。代码智能体按定性后的范围修改，人再验一次。方向同步是其中典型的一例：同一个角度在两侧各存一份，一侧用弧度、一侧用角度，旋转就对不上，判据也随之从「转得怪」改成「两侧的朝向数值相等」。</p>
+<p>这一轮的产出是一批可复现的输入：出生点在哪、相机跟着谁、朝向差多少。它们后来成了基础版回归里最常跑的几个场景，因为观感类问题最容易在别的改动之后重新出现。可复现的输入是它们能被反复使用的条件，也是后来那张回归场景表的雏形。</p>
+<p>迁移时要注意：观感类问题的判据必须落到数值或状态上，否则下一轮又会退回描述。把「转得怪」写成「两侧朝向数值相等」，等于把一次判断固化成了以后每轮都能复用的检查。这一句写得越具体，后面的轮次越省，复用的次数也越多。</p>
+<p><strong>第 3 轮　房间与房主状态的一致</strong></p>
+<p>接下来是数据正确性问题：空房间加入无房主、房主用户名错位、已满员房间仍可加入等。它们有一个共同点——状态在多端之间不一致，界面上不一定立刻看出来，等到开局才发现，代价比当场发现高得多。状态类问题越早发现越便宜，这条经验在所有多端系统里都成立。</p>
+<p>人在这几轮里逐步把判据从「房间看起来对不对」改成「每个客户端看到的成员列表、房主标记与人数是否一致」。调度智能体把每条判据拆成一次可执行的操作：新建空房间并加入、以房主身份进入再看用户名、凑满人数再加一人。代码智能体按操作逐条修，人按操作逐条验。</p>
+<p>这一轮之后，状态一致性以一组检查项的形式留下来：加入路径、房主标记、人数上限、成员列表。检查项的共同写法是「从谁的角度看，应该看到什么」，这个写法此后一直沿用到部署之后的回归里。写法统一，检查项就能合并成一张表；各写各的，检查就只能靠人临时回忆。</p>
+<p>这种写法也适用于其他多端状态问题：从每个客户端各自的视角出发，写清「我应该看到什么」。视角一多，判据自然变成一组检查项，而不是一句笼统的「状态对不对」。检查项能逐条验，笼统的话只能争论，也落不到操作上。</p>
+<p><strong>第 4 轮　状态同步的验收口径</strong></p>
+<p>人最初的说法是「有点卡」，这句话没法验收。调度智能体把它转成慢网络下可测的指标：给定延迟与丢包条件，角色从 A 点到 B 点的位置误差、画面与状态的偏差、操作到生效的时间。有了指标，才谈得上插值预测与客户端预测各自做到什么程度。</p>
+<p>这一轮的取舍由人做：预测做多少、插值做多少、要不要容忍局部回拉。代码智能体按取舍实现，人按指标验收。任务粒度的划分也在这一轮定下：先做位置同步，再做朝向同步，最后做输入预测；一次只改一处，出错时才知道代价落在哪一处。</p>
+<p>这一轮的产出是一份可复跑的验收口径：网络条件、观测指标、判定阈值。此后的同步改动都按同一份口径验，稳不稳、顺不顺由复跑结果说话，而不是由谁在某个网络下试过一次的感觉决定。口径写下来，同步的争论才有共同的尺子，讨论的重点也从「算不算卡」转到「有没有过线」。</p>
+<p>把观感换成指标的做法换到别的场景同样成立：先说清在什么条件下观测什么量，再谈做到什么程度。条件与量都写下来，讨论才有落点；写不下来，讨论只会回到「我觉得卡」。这是把主观感受转成工程条件的全过程，每一步都要留下字面。</p>
+<p><strong>第 5 轮　协作失效与纠偏</strong></p>
+<p>协作层面的失效也在这一阶段出现过：智能体上下文溢出后遗忘前置约束，把已经定下的边界重新改掉；口头答应修改，交付里却没有对应的改动。这两类失效与实现无关，多写几行代码解决不了。它们要靠流程改：拆轮、写明前提、独立复验。</p>
+<p>人的纠偏动作有两个：把长任务拆轮交付，每轮的任务说明写明上一轮的前提；对「已完成」的汇报独立复验，确认改动真的落在产物里。前者把遗忘的范围限制在一轮之内，后者让口头承诺无法通过验收。两条都不复杂，难在每一轮都做。</p>
+<p>这一轮的产出后来成了 11.4 的起点：分阶段交接的写法、独立复验的习惯，都是在这里被迫形成的。失效暴露得越早，沉淀成机制的代价越小。这一轮不产出功能，产出的是此后每轮都要用的两条规则：写明前提、独立复验。</p>
+<p>这一轮提醒的是流程层面的经验：上下文越长，前提越要写下来；承诺越多，越要独立复验。换到别的项目也能照用，因为它们防的不是某一次失误，而是长任务里必然出现的遗忘。写完这两句，这一轮的迁移点就说完了，也是本章后半的主线。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：主线 2 的纠偏轮次与验收判据改写；主线 4 的同步任务拆分粒度与慢网络验收判据；主线 5 的失效表现与纠偏动作]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：第 2 轮的纠偏轮次与验收判据改写；第 4 轮的同步任务拆分粒度与慢网络验收判据；第 5 轮的失效表现与纠偏动作]</li>
 <li class=""><strong>图示</strong>：图 11-2 长任务分阶段交接示意（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（方向同步、结算重置、房间状态类修复、网络延迟）、issue（取根节点报错类）、方案（状态同步插值预测、客户端预测）、决策记录（就绪状态延迟分析）、记忆时间线（联调期）]</li>
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1123--小结>11.2.3  小结<a href=#1123--小结 class=hash-link aria-label="11.2.3  小结的直接链接" title="11.2.3  小结的直接链接" translate=no>​</a></h3>
-<p>这一节的方法可以概括为一句话：长任务按可验证的小步交接，每一小步都先把「做到什么程度算到位」写清楚，再让智能体动手。</p>
+<p>这一节的方法可以概括为一句话：长任务按可验证的小步交接，每一小步都先把「做到什么程度算到位」写清楚，再让智能体动手。五轮迭代里，每一步的判据都写在动手之前，而不是写在验收之后。判据写在验收之后，就成了对既成结果的解释，解释得再好也拦不住下一次。</p>
+<p>写清判据有两个作用。一是让执行方有明确的目标，不必靠猜；二是让验收有据可依，不必靠争论。人把「有点卡」改成「慢网络下位置误差不超过某个范围」，看起来只是措辞变化，实际改变的是整轮的收敛方式：此前每轮都在争「算不算卡」，此后每轮只回答「有没有过线」。</p>
+<p>另一点是复验的位置。基础版的每一轮都由人跑一遍，跑不通就报现象；这条习惯在本章后面两节会被放大成制度：部署之后由人跑回归，交付之前由调度智能体独立复验。复验不等于不信任，而是让同一条判据由不同角色各跑一遍，两边结论一致才算通过。</p>
 <ul>
 <li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 <li class=""><strong>图示</strong>：无独立图表（表号待第二遍统一）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（方向同步、房间房主错位）、方案（状态同步插值预测）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1124--成果展示>11.2.4  成果展示<a href=#1124--成果展示 class=hash-link aria-label="11.2.4  成果展示的直接链接" title="11.2.4  成果展示的直接链接" translate=no>​</a></h3>
-<p>基础版交付的是一个可同局游玩的版本：场景与角色正常加载显示，朝向与位置在各客户端一致，进入房间后房主与成员列表正确，慢网络下的移动表现达到事先约定的验收口径。</p>
+<p>基础版交付的是一个可同局游玩的版本：场景与角色正常加载显示，朝向与位置在各客户端一致，进入房间后房主与成员列表正确，慢网络下的移动表现达到事先约定的验收口径。四条各对应一次可执行的操作：开两个客户端、点一次进入、看一次成员、限一次网络。</p>
+<p>这个版本的价值不在功能多，而在每一项都能被操作验证：打开两个客户端就能看到同局，进房间能看到成员与房主，限制网络条件就能复现慢网络下的表现。能验证，才能作为后续改动的地基；不能验证的功能，改起来只能靠猜。</p>
+<p>交付形态上是「一个能同局玩的版本 + 一组可复跑的检查项」。前者给人看，后者给回归用；两者合起来才算基础版完成。缺了检查项，下一次改动就只能从头手工验一遍。版本与检查项一起交付，基础版才算真的立住；只交版本，等于把验证留给下一位。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：逐条效果对应的截图与可复现操作路径]</li>
 <li class=""><strong>图示</strong>：TODO [截图：需新制「同局游玩界面」「房主与成员列表」「慢网络下的移动」三张]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（版本、方向同步、房间状态、网络延迟）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1125--总结>11.2.5  总结<a href=#1125--总结 class=hash-link aria-label="11.2.5  总结的直接链接" title="11.2.5  总结的直接链接" translate=no>​</a></h3>
-<p>迁移到读者项目的判据：凡是「多个客户端必须看到同一状态」的功能，都应先写出可复现的验收判据，再拆成若干轮可独立确认的小任务。</p>
+<p>迁移到读者项目的判据：凡是「多个客户端必须看到同一状态」的功能，都应先写出可复现的验收判据，再拆成若干轮可独立确认的小任务。这类功能的共同点是状态要从一端传到另一端，任何一端出错都能被看见，判据因此必须可复跑。</p>
+<p>这条判据可以拆成三步操作：第一步把「看到什么算对」写成一句话；第二步把这句拆成单客户端就能执行的操作；第三步为每个操作配上期望结果。三步做完，一个模糊需求就变成了可以逐轮交接的清单。三步做完，接手的执行方不看上一轮的过程也能开工，因为该知道的都写进了判据。</p>
+<p>易错的地方集中在判据写得晚：先动手，等看到问题再补判据。此时前面的轮次缺少统一的验收依据，改到哪一步算好没有标准，返工量成倍增长；判据写得早，改动的范围与轮次的数量都会下降。判据写得晚，还会让已通过的轮次失去意义：判据一改，前面的通过记录全要重跑。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：常见问题；本节流程回顾图（按样章 §9.2.5 体例）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「基础版开发流程回顾」流程图]</li>
@@ -119,68 +145,114 @@
 <p><strong>课堂互动</strong>：请读者列出自己项目里最值得反复回归的用户路径（如进出房间、开局与结算、断线重连）。</p>
 </blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=113--部署与上线>11.3  部署与上线<a href=#113--部署与上线 class=hash-link aria-label="11.3  部署与上线的直接链接" title="11.3  部署与上线的直接链接" translate=no>​</a></h2>
-<p>本节从「能本地跑」推进到「能对外服务」，只讲部署过程与验证方法，不讲服务器架构细节。</p>
+<p>本节从「能本地跑」推进到「能对外服务」，只讲部署过程与验证方法，不讲服务器架构细节。这一段的核心认知是把「部署成功」与「交付成功」分开，并把线上失效逐条沉淀成清单。这两句话在这一节里会被反复用到：部署的成败由人来判，清单的条目由失效来喂。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1131--背景与动机>11.3.1  背景与动机<a href=#1131--背景与动机 class=hash-link aria-label="11.3.1  背景与动机的直接链接" title="11.3.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>部署阶段的真实处境是：人只知道自己要的结果（线上能访问），不清楚过程（打包、上传、配置凭据）。而部署环境的差异会让本地正常的功能一到线上就失效，因此本节的核心认知是把「部署成功」与「交付成功」分开：前者是命令执行的结果，后者是生产环境真实可用的证据。</p>
+<p>部署阶段的真实处境是：人只知道自己要的结果（线上能访问），不清楚过程（打包、上传、配置凭据）。这种「知道要什么、不知道怎么做」的局面恰好适合交给智能体：由人给目标与边界，智能体给步骤与执行。这类分工的好处是人对结果负责、智能体对步骤负责，双方都不必替对方想清楚。</p>
+<p>部署环境的差异会让本地正常的功能一到线上就失效，所以本节的核心认知是把「部署成功」与「交付成功」分开：前者是命令执行的结果，后者是生产环境真实可用的证据。命令成功只说明动作走完了，不说明页面能打开、房间能进、对局能开。三件事任缺一件，线上就只是「有个地址」。</p>
+<p>第一次部署还有一批未知项：平台的边界、凭据的形态与权限、构建产物落在哪里、环境变量在哪个环节注入。这些未知项只能在动手过程中逐个确认。人的职责是做决定——用哪个凭据、允许访问哪些资源；调度智能体把这些决定写进任务说明，并在部署完成后组织验收。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：首次部署前的未知项；「部署成功」与「交付成功」在联网场景中的具体差别]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「本地—预发—生产三环境差异」示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：方案（部署全流程记录、云开发平台部署方案）、决策记录（部署架构分析）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1132--完整实战对话>11.3.2  完整实战对话<a href=#1132--完整实战对话 class=hash-link aria-label="11.3.2  完整实战对话的直接链接" title="11.3.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 5 条：</p>
-<ol>
-<li class="">首次部署全流程：从部署目标与边界确认，到方案产出，再到凭据提供与执行。</li>
-<li class="">环境差异与隔离：本地、预发、生产三态不同，配置注入遗漏会让功能在线上整段失效，部署后必须重跑回归。</li>
-<li class="">前端拆分与部署优化：多人联机前端独立成包后的构建与发布口径。</li>
-<li class="">线上问题的集中修复：由线上失效反推清单条目，部署检查清单由此长成。</li>
-<li class="">上线后的运营迭代：按玩家反馈处理房间、延迟、断线重连；房主转移、页面卸载替代退出消息，以及错误处理缺失导致线上数据不一致的教训。</li>
-</ol>
+<p>这一节五轮：前三轮解决「怎么上去」，后两轮解决「上去之后」。五轮里有一种情况反复出现——同一类问题在不同轮次以不同形态回来，这也正是清单与回归产生的直接原因。每一轮结束时会留下两样东西：一次修复，和一条以后不会再犯的记录。</p>
+<p><strong>第 1 轮　首次部署全流程</strong></p>
+<p>人给出的目标是「线上能访问」，边界是「先不动多余资源」。调度智能体把这件事拆成四步：确认部署目标与边界、产出部署方案、请人提供凭据、执行并回报。代码智能体按方案执行，人只在自己该决定的环节出现。这种分工让人的注意力集中在少数几个不可替代的判断上。</p>
+<p>这一轮里最需要人配合的是凭据与权限：哪些凭据可用、允许访问哪些资源，属于只有人才能决定的事。把这类决定集中起来一次讲清，比在执行中被反复询问省事，也避免凭据被写进任务说明而留在记录里。凭据不进文档是一条必须守住的边界：任务说明会留在仓库里，凭据不该跟着留。</p>
+<p>这一轮的产出是一份部署全流程的记录：每一步做了什么、依赖什么、失败会看到什么。记录跟着方案走，第二次部署就不必重新摸索，接手的人也能照记录复看。记录里「失败会看到什么」这一栏最有用，它把上次为什么不行变成了可查的句子。</p>
+<p>换一个项目同样如此：第一次部署时先把目标、边界、凭据与执行四件事排开，让决定集中一次做完，执行交给智能体。记录留下来，第二次部署的成本就低很多。这份记录也是后来检查清单的底稿，条目从记录里挑，不必从记忆里找。</p>
+<p><strong>第 2 轮　环境差异与隔离</strong></p>
+<p>本地、预发、生产三态不同，配置注入遗漏会让功能在线上整段失效。这一类问题的特点是本地完全正常，上线之后才暴露，而暴露的位置往往离原因很远。离原因远，意味着报错的地方通常不是要改的地方，只能顺着注入链往回找。</p>
+<p>调度智能体把环境差异写成一张对照表：三态各自的访问地址、配置来源、数据存储位置与访问权限。代码智能体按表核对注入点，人确认哪些配置允许放在哪里。三态分开写，才不会出现「本地改一处配置、线上也跟着变」这类连带影响。三态写成一张表，也便于新人看懂哪一栏只在本机生效。</p>
+<p>这一轮定下一条规矩：部署之后必须重跑回归。回归的目的不是验证部署命令，而是验证生产环境上的用户路径，两者的结论经常不同——命令成功而页面报错的情况并不少见。所以回归要在生产环境上跑，而不是在本地跑完再推断线上一样。</p>
+<p>这条规矩可以原样搬到任何有环境的系统：本地、预发、生产各一张表，谁读哪份配置写清楚，部署后按用户路径跑一遍。环境差异是部署问题的主要来源，也是这张表存在的理由。表在手，问题就能按行对号，而不是凭印象排查。</p>
+<p><strong>第 3 轮　前端拆分与部署优化</strong></p>
+<p>多人联机前端独立成包之后，构建与发布的路径与之前不同。人提出的是「上线要稳定、发版要能回退」，没有指定构建方式。人不给实现方式，只给结果要求，这一步的分工就很清楚。结果要求能写成三条口径，实现方式不必约定。</p>
+<p>调度智能体把口径定成三条：产物能独立发布、每次发布的版本可区分、失败能回到上一版。代码智能体按口径调整构建与发布方式，人核对发布产物与访问路径是否一致。核对的是两件事：访问到的文件是不是这一次构建的，路径有没有因为拆分而失效。</p>
+<p>这一轮的产出是发布口径而不是某一次发布：版本怎么区分、产物放在哪里、回退怎么做。后续每一次发版都按这套口径走，发布就从一次性动作变成了可重复的流程。口径写清，回退也成了常规动作，而不是紧急情况下的临时决定。</p>
+<p>发布口径的三条要求也适用于其他交付物：可独立发布、版本可区分、能回退。能发、能认、能退，是发布这件事的最小闭环，缺一条发布就变成了一次冒险。三条口径写在发布说明里，谁发版都照它走，风险因此可控。</p>
+<p><strong>第 4 轮　线上问题的集中修复</strong></p>
+<p>线上出现失效之后集中修一轮，由失效反推清单条目：哪个环境差异没检查、哪个配置没注入、哪条用户路径没回归。部署检查清单就是从这里开始长出来的。反推的好处是每条清单都带着出处，不必先写一份通用的再往里填。</p>
+<p>调度智能体的做法是把每条线上失效改写成一条检查项，并写明「检查什么、怎么判断通过」。检查项只写可执行的动作，不写原则：写原则的清单下次还是会被跳过，写动作的清单才能照着做。条目还要短，一条只判一件事；一条里塞三件事，执行的人往往只做第一件。</p>
+<p>这一轮的产出是一份初版部署检查清单。它的条目全部来自真实失效，每一条后面都能追到一次真实的故障，这也是它比通用清单更有用的原因。通用清单条目多而泛，读的人记不住；失效反推的清单条目少，每条都有人记得为什么在。</p>
+<p>失效反推清单的做法值得抄：每条来自一次真实故障，写明检查什么、怎么判断通过。清单长在事故上，长度有限而命中率高；凭想象写出来的清单条目多，执行的人记不住。所以清单的条目数应当少到能背下来，每一条都能说清来由。</p>
+<p><strong>第 5 轮　上线后的运营迭代</strong></p>
+<p>上线之后，输入变成玩家反馈：房间、延迟、断线重连。人把这些反馈收敛成可排期的任务，调度智能体写成任务说明，代码智能体逐项实现。反馈进来时先分诊：能复现的进任务说明，不能复现的先补信息，别急着改。分诊写在反馈处理的第一步。</p>
+<p>这一轮里迭代出的几项做法值得记下：房主离开时转移房主、用页面卸载替代退出消息、补齐错误处理。补错误处理的动因是线上数据不一致：写入失败没有被处理，状态就停在半截，事后很难复原。数据不一致的修复成本远高于当次发现成本，这也是错误处理不能省的原因。</p>
+<p>玩家反馈的处理遵循同一套顺序：先复现，再判断是配置、流程还是实现问题，最后才改。反馈收敛成任务时最好附上复现条件，否则下一轮又要重新问一遍现场。复现条件是反馈里最值钱的部分，它决定这一轮能不能定位。缺它就只是现象。</p>
+<p>运营期的经验可以归成三句：反馈要能复现，修复要能验证，静默故障要优先查。这三条构成了上线之后的工作节奏，也决定下一轮迭代从哪里开始。节奏定下来，反馈就不会挤成一次大改，也不会散成一串零散修补。</p>
 <ul>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：主线 4 的清单条目如何由线上失效反推而来；主线 5 的玩家反馈如何收敛成可排期任务，断线重连与房主转移的迭代轮次]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：第 4 轮的清单条目如何由线上失效反推而来；第 5 轮的玩家反馈如何收敛成可排期任务，断线重连与房主转移的迭代轮次]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「运营期问题闭环流程」示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：方案（部署全流程记录、云开发平台部署方案）、决策记录（部署架构、前端部署优化、线上问题修复、错误处理、页面卸载替代退出消息、主机转移）、变更记录（部署优化、联机拆分、房间持久化、对局服务退役）、记忆时间线（云数据库写入失败排查）、issue（存档写入错误处理）]</li>
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1133--小结>11.3.3  小结<a href=#1133--小结 class=hash-link aria-label="11.3.3  小结的直接链接" title="11.3.3  小结的直接链接" translate=no>​</a></h3>
-<p>一句话：部署的验收标准不是命令执行成功，而是生产环境上的回归证据；部署检查清单是线上失效的沉淀物。</p>
+<p>一句话：部署的验收标准不是命令执行成功，而是生产环境上的回归证据；部署检查清单是线上失效的沉淀物。两句话都把证据放在中心：没有证据的部署，只是动作完成了而已。证据这件事，在部署阶段同样成立，而且更难糊弄。</p>
+<p>这两个说法各对应一个动作：部署后立刻跑回归，失效后立刻补清单。前者防「以为上了其实没上」，后者防「同一个问题再出一次」。两个动作都发生在人这一侧，因为只有人能决定「这样算不算交付完成」。智能体可以跑回归、可以出报告，但判定权在人手上。</p>
+<p>清单的写法也有讲究：每条写出检查对象、通过标准与失败时的处理，三者缺一，条目就会在执行时被跳过。写不出通过标准的条目，说明还没想清要防什么，这样的条目应当先改判据再入清单。条目写成动作、动作配上标准，清单才有可能被照着执行。</p>
 <ul>
 <li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 <li class=""><strong>图示</strong>：无独立图表（表号待第二遍统一）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：方案（部署全流程记录）、决策记录（线上问题修复）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1134--成果展示>11.3.4  成果展示<a href=#1134--成果展示 class=hash-link aria-label="11.3.4  成果展示的直接链接" title="11.3.4  成果展示的直接链接" translate=no>​</a></h3>
-<p>这一节交付的是可对外服务的线上版本，以及一份可复用的部署检查清单（表 11-2）。运营期的问题闭环同样被固定下来，成为后续迭代的常规流程。</p>
+<p>这一节交付的是可对外服务的线上版本，以及一份可复用的部署检查清单（表 11-2）。运营期的问题闭环同样被固定下来，成为后续迭代的常规流程。从这一节起，上线之后的工作有了固定起点：先看反馈，再看清单。起点固定，处理顺序就不依赖谁值班。</p>
+<p>线上版本与清单是一对：版本证明系统此刻能对外服务，清单证明下一次还能对外服务。只有版本没有清单，换一个人接手时，前面遇到过的失效就要再遇一遍。人换了、环境换了、平台也升级了，清单是唯一能带走的经验。人与环境都会变，条目不会。</p>
+<p>清单的条目来源是线上失效，因此它天然是活的：每出一次新问题，清单多一条。把新增条目当作修复的一部分一起交付，清单才不会停在初版；把补清单当成额外工作，它几天之后就会过期。把补条目写进修复的验收里，清单才会随版本一起长。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：清单条目来源与逐条核对]</li>
 <li class=""><strong>图示</strong>：表 11-2 部署 Checklist（可复用成果物）（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：方案（部署全流程记录）、决策记录（部署架构分析、线上问题修复）、变更记录（部署优化）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1135--总结>11.3.5  总结<a href=#1135--总结 class=hash-link aria-label="11.3.5  总结的直接链接" title="11.3.5  总结的直接链接" translate=no>​</a></h3>
-<p>迁移判据：任何「本地正常、线上失效」的故障，都应回写为检查清单的一个条目，并在每次部署后按清单重跑回归。</p>
+<p>迁移判据：任何「本地正常、线上失效」的故障，都应回写为检查清单的一个条目，并在每次部署后按清单重跑回归。这句话有两个动作：入口是失效要进清单，出口是每次部署照清单跑。进出口都有人负责，判据才不会空转，清单也才活得起。</p>
+<p>这条判据适用于任何存在环境差异的交付：配置来源、凭据、路径、构建产物。凡是「换一个环境就可能变」的东西，都值得在清单里占一条；反过来，与环境无关的检查项，应当留在回归里而不是清单里。分工清楚，清单才不会被塞成一本操作手册。</p>
+<p>易错点是把清单当成文档而不是流程：写完放进仓库，部署时不照着做。让清单出现在部署任务的验收环节，每一条后面跟着「已确认」或「不通过」，它才会被真正执行。执行留痕还有一个好处：下次出问题时，能查到当时是哪一条被跳过了。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：常见问题；本节流程回顾图（按样章 §9.3.6 体例）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「部署上线流程回顾」流程图]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：决策记录（部署架构分析、线上问题修复）、记忆时间线（云数据库写入失败排查）]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=114--持续改进>11.4  持续改进<a href=#114--持续改进 class=hash-link aria-label="11.4  持续改进的直接链接" title="11.4  持续改进的直接链接" translate=no>​</a></h2>
-<p>本节总结复杂系统的持续改进方法——长任务分阶段交接、多智能体协作、E2E 全量回归——并引出「把公共部分提炼成框架」的动机，衔接第 12 章。</p>
+<p>本节总结复杂系统的持续改进方法——长任务分阶段交接、多智能体协作、E2E 全量回归——并引出「把公共部分提炼成框架」的动机，衔接第 12 章。这一节的对象不是某个功能，而是做法本身：把反复起作用的做法固化成机制。这一节说的机制都很小：一份模板、一份清单、一张场景表，但都要进流程。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1141--背景与动机>11.4.1  背景与动机<a href=#1141--背景与动机 class=hash-link aria-label="11.4.1  背景与动机的直接链接" title="11.4.1  背景与动机的直接链接" translate=no>​</a></h3>
-<p>基础版与部署阶段反复暴露的问题，多数与实现细节无关，而与协作方式有关：长任务缺少交接、验证依赖智能体自报、回归范围靠临时挑选。把这些做法固化成机制，是复杂系统持续交付的前提；同时，同一批网络逻辑在游戏里被反复修改，把公共部分提炼成框架的动机也由此产生。</p>
+<p>基础版与部署阶段反复暴露的问题，多数与实现细节无关，而与协作方式有关：长任务缺少交接、验证依赖智能体自报、回归范围靠临时挑选。这三类问题各对应一种做法，把它们固化成机制，是复杂系统持续交付的前提。机制的意义在于不依赖谁的记性：换一个人、隔一个月，做法还在。</p>
+<p>三者的表现分别值得看一眼。长任务缺少交接，表现为智能体在长上下文里遗忘前置约束；验证依赖自报，表现为「完成了」与「真的变了」之间没有核对；回归靠临时挑选，表现为每次改动后只跑几个临时想到的场景，漏掉的要靠下一次事故发现。三者的共同点是把判断交给了执行方的记忆。</p>
+<p>同时，同一批网络逻辑在游戏里被反复修改，把公共部分提炼成框架的动机也由此产生。这一动机不是设计冲动，而是重复劳动的结果：同一段逻辑改三处、验三处，每次都要重新想一遍，抽出来能省多少才会变得显而易见。抽框架的动机因此来自成本，而不是来自架构偏好。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三类问题各自的典型事件；为何把「做法固化」列为持续改进的对象]</li>
 <li class=""><strong>图示</strong>：图 11-3 多智能体协作（开发/验证/调度）分工图（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：系列博文（工作流改进方案、开发模式经验沉淀、外部项目调研）、决策记录（联机代码审核清单）、素材增量（三层验收方案）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1142--完整实战对话>11.4.2  完整实战对话<a href=#1142--完整实战对话 class=hash-link aria-label="11.4.2  完整实战对话的直接链接" title="11.4.2  完整实战对话的直接链接" translate=no>​</a></h3>
-<p>本轮对话主线 5 条：</p>
-<ol>
-<li class="">长任务分阶段交接：把大任务拆成多轮，每轮独立立项、写明上一轮前提，防止智能体在长任务中遗忘前置约束。</li>
-<li class="">多智能体协作：开发、验证与调度分工，由调度方独立复验，不采信执行方的自报结果。</li>
-<li class="">代码审核清单与回归固化：审核清单随实战补项；E2E 场景集与健康检查批量跑通，形成全量回归的入口。</li>
-<li class="">性能验证方法论：只取其中体现工作流的部分（如何让验证可重复），单机性能优化主体不属本章范围。</li>
-<li class="">验收体系升级：多人项目按三层验收推进——集成测试固化根因、无头代打验证病象、端到端兜底；顺序上先打多人项目里的单机模式。</li>
-</ol>
+<p>这一节五轮，改动都不在功能代码里，而在做法上。它们看起来比功能改动抽象，落地的形态却很具体：一份交接模板、一份审核清单、一张回归场景集。三者都不改功能，却决定了功能能不能被稳定地继续加。这一句也就是全节的理由。</p>
+<p><strong>第 1 轮　长任务分阶段交接</strong></p>
+<p>人提出的是「同一个任务跑几轮就忘了前面说过什么」。调度智能体把这件事写成规则：把大任务拆成多轮，每轮独立立项、在任务说明里写明上一轮的前提，只带必要的上下文。拆轮的粒度不用很小，只要能一轮一验收就可以。</p>
+<p>规则落地后有两条要点：每轮的交付物要能被下一轮独立拿去用；每轮的验收要在本轮完成，不留给下一轮补。这样即使上下文丢失，损失也被限制在一轮之内，而不是让整条链路重来。前提写清还有一层用处：下一轮的人能判断这条前提还成不成立。</p>
+<p>这一轮的产出是一份交接模板：上一轮的前提、本轮的边界、本轮的验收判据。模板写下来之后，交接从个人习惯变成了流程要求，新人接手也照同一份模板写。模板的字段只有三行，少到不需要培训就能照填。</p>
+<p>交接模板换到别的项目也成立：每轮写清上一轮前提、本轮边界与本轮判据，长度不必长。它让上下文可以裁剪，而不是让文档变厚，这才是它被反复使用的原因。模板常被抄，正因为它短，短到能当场填完，填完就能派工。</p>
+<p><strong>第 2 轮　多智能体协作</strong></p>
+<p>人把「做」与「验」分开：开发、验证与调度各有分工，由调度方独立复验，不采信执行方的自报结果。这个分工不是增加人手，而是增加一道独立判断。独立判断的价值在于它能推翻执行方的结论，而不是复述一遍。能推翻，才叫复验。</p>
+<p>调度智能体的职责是写任务说明、拆阶段、组织验收与独立复验；代码智能体负责实现与取证。两边不替对方下结论：实现方给证据，验收方判断证据是否支持结论。职责边界写清，争论才从「你到底做了没」变成「这条证据够不够」。争论对象的改变，是分工带来的最直接收益。</p>
+<p>这一轮的产出是分工边界：谁能认定完成、谁能改判据、谁能在失败时决定重来。三个问题各有一个答案，协作就不会卡在互相等待上。三问写进流程：谁认定完成、谁改判据、谁决定重来。三问没有答案，流程就停在口头，责任也落不到人。</p>
+<p>分工的三问在任何协作场景都成立：谁认定完成、谁改判据、谁决定重来。写清之后，问题会更快落到具体角色上，而不是停在互相等待。这是分工最直接的收益；等待的成本高过返工，因为它不产生信息，只消耗时间。</p>
+<p><strong>第 3 轮　代码审核清单与回归固化</strong></p>
+<p>审核清单随实战补项：每次审核发现同类问题，就把它写成清单里的一个条目；人要求审核不看感觉，按清单逐条过。审核的产出是条目而不是分数：分数没法执行，条目可以逐条销掉。销掉一条，就少一类问题，清单也因此可信。</p>
+<p>与此同时，回归范围被固定下来：E2E 场景集与健康检查批量跑通，形成全量回归的入口。此前回归靠临时挑选，漏掉的场景只能等下一次事故来提醒。全量回归的入口一旦建好，跑全部场景的成本就低于挑着跑的心力。</p>
+<p>这一轮的产出是两项可复用物：一份持续增长的审核清单，和一套能批量跑的回归场景。两者的共同点是随每次改动复用，而不是每次重造；清单长在实战里，场景长在用户路径里。两者都随改动更新：审核新问题补清单，新路径补场景。</p>
+<p>清单与场景的做法同样可迁移：审核发现的新问题补进清单，用户新走的路径补进场景集。两者都会长，但长得有方向，也能被新人接住。清单与场景各有出处：出处在实战，用途在下次改动，这就是可复用。</p>
+<p><strong>第 4 轮　性能验证方法论</strong></p>
+<p>这一轮只取与工作流有关的部分：如何让验证可重复。人关心的是同一个结论能不能被别人复跑、能不能在改动后重算，而不是某个数字能压到多低。取这个角度是因为它决定验证能不能当证据用。证据能不能用，比数字好不好看重要。</p>
+<p>调度智能体把可重复的条件写清：同一环境、同一输入、同样的观测位置，重复多次取统计量，并记录测量条件。代码智能体把观测与取样过程脚本化，人核对结论是否可复现。条件写不下来，说明验证还没有成形。脚本化之后，同一个人在不同时间跑也能得到可对照的结果。</p>
+<p>这一轮的产出是一条判据：结论要么可复跑，要么不算结论。单机性能优化的主体不属本章范围，这里留下的是「重复」这个要求本身。要求虽小，却把这一轮与单机性能的内容分开了。分界线写清，读者才知道该往哪一章找。</p>
+<p>只取可重复这一层，是这一轮的方法取舍：性能数字属于项目，可重复的条件属于方法。迁移时带走的应是条件怎么定、怎么记、怎么交给别人复跑。三条都是写法，不是结论：写法能搬，结论不能搬，这是本章反复出现的分界。</p>
+<p><strong>第 5 轮　验收体系升级</strong></p>
+<p>多人项目按三层验收推进：集成测试固化根因、无头代打验证病象、端到端兜底。顺序上先打多人项目里的单机模式，因为单机路径不依赖网络，跑得快、定位准。先钉住不依赖网络的部分，是三层验收最省力的一种排法。排法同样是方法。</p>
+<p>三层各有分工：集成测试盯住「问题还回不回来」，无头代打盯住「用户看到的现象还在不在」，端到端盯住「整条路径能不能走通」。缺一层，就会有一类问题漏网；三层齐了，问题的位置与性质都能分开判断。分工写在验收方案里，跑的时候才不会三层重复跑同一件事。</p>
+<p>这一轮的产出是验收体系的升级：从「跑一遍看看」到「三层各管一段」。它同时解释了为什么先跑单机模式——先把不依赖网络的部分钉住，再让网络相关的问题在剩下的范围里暴露。这一轮把验收从一次检查变成了一套结构。</p>
+<p>三层验收的排法也可以照搬：先跑不依赖外部条件的部分，再跑依赖网络的部分。顺序对了，定位成本会明显下降，跑一遍就能知道问题出在哪一层。定位快了，修复的轮次就少，回归也敢多跑。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：多智能体分工边界、代码审核清单的演化、性能验证方法论的取舍（双窗口采样等单机性能素材归第 8 章或不用）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「长任务分阶段交接模板」表]</li>
@@ -188,21 +260,27 @@
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1143--小结>11.4.3  小结<a href=#1143--小结 class=hash-link aria-label="11.4.3  小结的直接链接" title="11.4.3  小结的直接链接" translate=no>​</a></h3>
-<p>一句话：复杂系统的持续改进，是把每一次遇到的问题固化成清单、场景与分工机制。</p>
+<p>一句话：复杂系统的持续改进，是把每一次遇到的问题固化成清单、场景与分工机制。这句话的重点在固化：不固化，同样的问题会以不同形式重复出现，每次都要重新想办法。固化就是把办法提前写好，下次照着做，不必重新想。</p>
+<p>固化的判断标准是「下次还会不会用」：一份写着不用、也不必看的模板，不算沉淀；一份每次改动都要过的清单，才算机制。可复用物的价值取决于它被使用的频率，而不是它写得多完整。所以宁要三条天天过的清单，不要三十条没人看的规范。</p>
+<p>机制与工具的区别也在这里：工具帮你做一次，机制让下一次按同样的顺序做。交接模板、审核清单、回归场景集三者之所以可复用，是因为它们嵌进了日常流程，而不是躺在文档目录里。嵌进流程的标志是：不做它就过不了验收。</p>
 <ul>
 <li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
 <li class=""><strong>图示</strong>：无独立图表（表号待第二遍统一）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：决策记录（联机代码审核清单）、系列博文（工作流改进方案）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1144--成果展示>11.4.4  成果展示<a href=#1144--成果展示 class=hash-link aria-label="11.4.4  成果展示的直接链接" title="11.4.4  成果展示的直接链接" translate=no>​</a></h3>
-<p>可复用物有三件：长任务分阶段交接模板、部署检查清单（见 11.3.4），以及一张覆盖核心用户路径的 E2E 回归场景集（表 11-3）。</p>
+<p>可复用物有三件：长任务分阶段交接模板、部署检查清单（见 11.3.4），以及一张覆盖核心用户路径的 E2E 回归场景集（表 11-3）。三件都已落地，各自对应本节开头那三类协作失效。一一对应，说明它们不是凑出来的。</p>
+<p>三件可复用物各自解决一类失效：交接模板解决遗忘，部署检查清单解决环境差异，回归场景集解决漏测。它们的字段都很少，写的都是「用它的人下一步该看什么」，这一点决定了它们会不会被真的用起来。字段少、指向明确的物品，才可能被放在手边天天用。</p>
+<p>使用方式上，三件物品分别插在三个环节：立项与派发时用交接模板，部署前用检查清单，改动后用回归场景集。插进环节才不会被遗忘；只写进文档，等于没有。三个环节各有固定时点：立项、部署前、改动后。时点固定，物品才不会被忘。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三件成果物的字段与使用方式]</li>
 <li class=""><strong>图示</strong>：表 11-3 E2E 回归场景集（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：issue（回归场景类、健康检查类、保存流程类）、决策记录（联机代码审核清单）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1145--总结>11.4.5  总结<a href=#1145--总结 class=hash-link aria-label="11.4.5  总结的直接链接" title="11.4.5  总结的直接链接" translate=no>​</a></h3>
-<p>迁移判据：当一个任务连续多轮仍不收敛，先检查是否缺少交接与验收口径，再考虑增加智能体。</p>
+<p>迁移判据：当一个任务连续多轮仍不收敛，先检查是否缺少交接与验收口径，再考虑增加智能体。这条判据的顺序很重要：先修判断依据，再换执行方；顺序反过来，往往白换一遍。这一句也适用于换模型、换工具：换之前先看判据。</p>
+<p>这条判据的理由是：不收敛的常见原因不是能力不足，而是判断依据缺失。交接缺了，每一轮都在重新解释前提；口径缺了，每一轮都在争论做没做到。这两件事都属于调度层面的工作，增加执行方解决不了。调度层面的问题要用调度层面的办法：写清前提、定下判据、组织复验。</p>
+<p>落到操作上是一张排查清单：上一轮的前提还在不在、验收判据写没写、回归有没有跑、失败后谁来决定重来。四项里只要有一项缺，就先补这一项，再谈别的。排查清单可以贴在派工的地方，每次开工前看一眼。看一眼，比事后复盘省力。</p>
 <ul>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：常见问题；本节流程回顾图（按样章 §9.5.5 体例）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：需新制「持续改进流程回顾」流程图]</li>
@@ -210,23 +288,19 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=115--本章小结>11.5  本章小结<a href=#115--本章小结 class=hash-link aria-label="11.5  本章小结的直接链接" title="11.5  本章小结的直接链接" translate=no>​</a></h2>
 <p>本章在「一个人用 Vibe Coding 做多人联网游戏」的处境下，走完了需求收敛 → 基础版开发 → 部署上线 → 持续改进。回头看，可以带走的不只是玩法怎么实现，而是复杂系统如何被拆开、逐段交付。</p>
+<p>这一章的三条主线可以各自成句：范围先收敛，选型有依据；长任务分轮交接，每轮都有可复跑的判据；部署以回归为准，机制以固化收束。三条都不是靠更强的模型解决的，而是靠把判断标准写在动手之前。这三条谁都能做，难的是每次都做。</p>
+<p>从取景上说，本章讲的是「因」：怎么拆、怎么指挥、怎么协作、怎么验。联网的实现细节属于「果」，留给需要的读者按电子资料查阅；下一章要把其中反复出现的公共部分抽成框架。框架的来源在下一章会讲清：不是设计出来的，而是从重复里抽出来的。</p>
 <p><strong>本章讲解了哪些知识点</strong></p>
-<ul>
-<li class="">复杂联网系统的难点不在实现细节，而在「能不能稳定交付」：玩法先收敛、选型有依据、基础版分阶段交接、上线靠回归兜底。</li>
-<li class="">智能体会上下文溢出、会口头答应未落地，所以人必须按轮交付、独立复验；测试与部署清单是复杂系统的兜底网。</li>
-<li class="">游戏里反复出现的网络公共逻辑，正是下一章提炼网络框架的输入。</li>
-</ul>
-<p>TODO [第二遍：按样章 §9.6 口径，把「本章讲解了哪些知识点」扩写为完整段落]</p>
+<p>本章围绕这个多人联网游戏讲解了以下知识点：复杂联网系统的难点不在实现细节，而在能不能稳定交付——玩法先收敛、选型有依据、基础版分阶段交接、上线靠回归兜底；玩法收敛与技术选型为什么在立项阶段同时完成，两者为什么都以「本期做／本期不做」清单收口；智能体会上下文溢出、会口头答应未落地，所以人必须按轮交付、独立复验；测试与部署清单是复杂系统的兜底网，清单条目由线上失效反推而来；长任务分阶段交接、多智能体分工与三层验收如何固化成机制；以及游戏里反复出现的网络公共逻辑，正是下一章提炼网络框架的输入。</p>
 <p><strong>3句方法论金句</strong></p>
-<p>（1）「你是主厨，不是一般厨师。」TODO [第二遍：补本章对应说明]
-（2）「AI 是发动机，方向盘在驾驶员手里。」TODO [第二遍：补本章对应说明]
-（3）「智能体自报通过 ≠ 真通过。」TODO [第二遍：补本章对应说明]</p>
+<p>（1）「你是主厨，不是一般厨师。」 玩法边界、技术选型、要不要重来，这些决定由人做；智能体负责备料与执行，出菜的顺序由人定。本章里这条体现在三处：范围谁定、选型谁决、上线谁定。三处都由人，责任才在，决定也有人担。</p>
+<p>（2）「AI 是发动机，方向盘在驾驶员手里。」 实现与取证可以交给智能体，方向与取舍不能交：范围清单、验收判据、上线与否都在人手里。模型能写实现、能跑回归，但要不要交付这一句，只能由人说。这一句没有替代者。</p>
+<p>（3）「智能体自报通过 ≠ 真通过。」 上下文溢出会遗忘前置约束，口头答应的改动可能并未落地；所以由调度智能体独立复验，按轮交付。这一条在本章出现了两次：一次在基础版，一次在协作机制。两次都由独立复验收尾。</p>
 <p><strong>核心工作流回顾</strong></p>
-<p>玩法收敛 → 技术选型 → 分阶段交接的基础版 → 部署检查清单与回归 → 协作与验收固化。TODO [第二遍：补核心工作流回顾段落与流程图，对应样章 §9.2.5 体例]</p>
-<p><strong>本章电子资料</strong></p>
-<p>多人联网游戏的改动数量远多于正文展开的段落，未进入正文的部分按改动族整理在随书电子资料中。TODO [电子资料位置：条目名与索引口径待补]</p>
+<p>玩法收敛 → 技术选型 → 分阶段交接的基础版 → 部署检查清单与回归 → 协作与验收固化。前两步确定做什么与用什么做，第三步确定怎么把大任务切成交接得下去的小任务，第四步确定上线前后各检查什么，第五步把前四步里反复起作用的做法固化成机制。这条链路里，人的位置始终在三处：定边界、做取舍、验结果。</p>
+<p><strong>本章电子资料</strong>：本章的改动数量远多于正文展开的段落，未进入正文的部分按功能族整理在随书电子资料中，读者照搭自己的多人联网项目时可按功能族回查原始改动与配置，包括大厅与版本管理、数据库同步与重构、房间状态持久化、加入与结算类修复，以及部署与回归相关的配置与示例。详细规则与标准见电子资料：第 11 章补充记录；名称与附录 A.2 一致，随本书配套仓库按章发布。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章-todo-与待补清单>本章 TODO 与待补清单<a href=#本章-todo-与待补清单 class=hash-link aria-label="本章 TODO 与待补清单的直接链接" title="本章 TODO 与待补清单的直接链接" translate=no>​</a></h2>
-<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>现约 9.2k 字 → 第二遍扩写（开源书，不卡页数）<td>第一遍只给结构<tr><td style=text-align:center>2<td>11.1.2、11.2.2、11.3.2<td>待兄弟确认<td>「不写联网实现细节」的边界：状态同步须以因（任务/协作/验收）为主线，果（协议/算法）压缩到最小<td>大纲 §五 第 1 条<tr><td style=text-align:center>3<td>全章<td>待兄弟确认<td>素材视角冲突：原素材主体是单机性能优化与数据安全，不是多人联网开发；本章只取其中体现 Vibe Coding 工作流的部分，单机性能主体归第 8 章或不取<td>大纲 §五 第 2 条<tr><td style=text-align:center>4<td>全章<td>待兄弟确认<td>系列博文 7 篇中哪些进正文、哪些只作背景（当前全部列入候选）<td>大纲 §五 第 3 条<tr><td style=text-align:center>5<td>全章<td>待兄弟确认<td>多人联网相关 changes 共 37 个（候选池口径），正文精选数量待定<td>大纲 §五 第 4 条<tr><td style=text-align:center>6<td>11.1.2、11.2.2、11.3.2、11.4.2<td>案例<td>各节「AI 交互展示」按样章 §9.2.2「第 X 轮对话」体例补多轮对话<td>大纲 §二 必备要素 4；案例章要求<tr><td style=text-align:center>7<td>11.1.2、11.2.2<td>素材缺口<td>玩法收敛、黑屏/出生点纠偏、同步验收的对话原文锚点<td>无对话素材，仅有 changes 摘要<tr><td style=text-align:center>8<td>11.1.1、11.1.3<td>素材缺口<td>背景叙述与电子资料清单缺原文锚点（系列博文与 changes 条目需逐一摘录）<td>大纲 §三 11.1 素材索引<tr><td style=text-align:center>9<td>11.1.2、11.1.3、11.2.2、11.3.2<td>图表<td>「技术方案对比矩阵」「功能族与电子资料对照表」「同步验收口径」「运营期问题闭环」四张示意图待新制<td>大纲 §四 未列，正文缺图<tr><td style=text-align:center>10<td>11.1.1、11.2.2、11.4.1、11.3.4、11.4.4<td>图表<td>图 11-1 路线图、图 11-2 阶段交接、图 11-3 多智能体分工、表 11-2 部署 Checklist、表 11-3 E2E 回归场景集待新制<td>大纲 §四 图表规划（需新制）<tr><td style=text-align:center>11<td>11.3.2<td>素材缺口<td>真实玩家反馈样本（房间/延迟/断线重连）缺来源；数据清零类事件缺脱敏素材<td>大纲 §三 11.3.2 内容级素材（需脱敏）<tr><td style=text-align:center>12<td>11.4.2<td>素材缺口<td>性能验证方法论只取工作流部分，缺「双窗口采样」与工作流结合的叙述锚点<td>大纲 §三 11.4 内容级素材（部分无过程存档）<tr><td style=text-align:center>13<td>11.3.4、11.4.4<td>素材锚点<td>部署 Checklist 与 E2E 回归场景集的完整条目需回原仓库核对后列出<td>仅方案/issue 名，无条目全文<tr><td style=text-align:center>14<td>全章<td>图表<td>表号顺延待第二遍统一：学习路线图占用表 11-1，大纲图表规划的表 11-1/13-2 顺延为表 11-2/13-3；其余新增示意图暂不编号<td>模板约定（表 X-1 为学习路线图）<tr><td style=text-align:center>15<td>全章<td>素材锚点<td>本章素材清单（changes / issue / 记忆时间线来源名）需在第二遍逐条落到正文对应小节<td>案例章要求第 10 条<tr><td style=text-align:center>16<td>11.1.3<td>待兄弟确认<td>电子资料清单的范围口径：列出全部 37 项 changes，还是只列功能族<td>大纲 §五 第 4 条延伸<tr><td style=text-align:center>17<td>11.1~11.4 各节「总结」<td>素材缺口<td>各节「总结」的常见问题（迁移判据之外的失效表现与应对）尚未成文<td>无对应素材<tr><td style=text-align:center>18<td>11.2.4、11.3.4、11.4.4<td>图表<td>成果展示所需的界面截图与清单表待补；截图需脱敏<td>无截图素材<tr><td style=text-align:center>19<td>11.2.3、11.3.3、11.4.3、11.2.5、11.3.5、11.4.5<td>图表<td>各节「小结」知识要点表与「总结」流程回顾图按样章 §9.2.3／§9.2.5 体例新制<td>结构口径要求（主题节五小节）<tr><td style=text-align:center>20<td>11.4.1、11.4.2<td>素材增量<td>多人项目三层验收方案（集成测试 → 无头代打 → 端到端，先打多人项目里的单机模式）待第二遍展开为验收体系升级的最小案例<td>素材增量索引 §五 E（第 11 章）<tr><td style=text-align:center>21<td>11.4<td>待兄弟确认<td>多人线在增量窗口内仅此一条新素材，本章素材窗口实际已闭合；后续是否仍有新增待确认<td>素材增量索引 §五 E（第 11 章）<tr><td style=text-align:center>22<td>11.5、11.2.3~11.4.3<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）与各主题节「本节知识要点」表待第二遍补齐<td>样章 §9.6、§9.2.3 体例<tr><td style=text-align:center>23<td>章末<td>素材来源<td>「本章素材来源」段已补（泛化，不带真实日期 / 编号），第二遍按条目回填正文锚点<td>案例章要求第 10 条（原 TODO 14）</table>
+<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>现约 9.2k 字 → 第三遍扩写（开源书，不卡页数）<td>第一遍只给结构<tr><td style=text-align:center>2<td>11.1.2、11.2.2、11.3.2<td>待兄弟确认<td>「不写联网实现细节」的边界：状态同步须以因（任务/协作/验收）为主线，果（协议/算法）压缩到最小<td>大纲 §五 第 1 条<tr><td style=text-align:center>3<td>全章<td>待兄弟确认<td>素材视角冲突：原素材主体是单机性能优化与数据安全，不是多人联网开发；本章只取其中体现 Vibe Coding 工作流的部分，单机性能主体归第 8 章或不取<td>大纲 §五 第 2 条<tr><td style=text-align:center>4<td>全章<td>待兄弟确认<td>系列博文 7 篇中哪些进正文、哪些只作背景（当前全部列入候选）<td>大纲 §五 第 3 条<tr><td style=text-align:center>5<td>全章<td>待兄弟确认<td>多人联网相关 changes 共 37 个（候选池口径），正文精选数量待定<td>大纲 §五 第 4 条<tr><td style=text-align:center>6<td>11.1.2、11.2.2、11.3.2、11.4.2<td>案例<td>各节「AI 交互展示」按样章 §9.2.2「第 X 轮对话」体例补多轮对话<td>大纲 §二 必备要素 4；案例章要求<tr><td style=text-align:center>7<td>11.1.2、11.2.2<td>素材缺口<td>玩法收敛、黑屏/出生点纠偏、同步验收的对话原文锚点<td>无对话素材，仅有 changes 摘要<tr><td style=text-align:center>8<td>11.1.1、11.1.3<td>素材缺口<td>背景叙述与电子资料清单缺原文锚点（系列博文与 changes 条目需逐一摘录）<td>大纲 §三 11.1 素材索引<tr><td style=text-align:center>9<td>11.1.2、11.1.3、11.2.2、11.3.2<td>图表<td>「技术方案对比矩阵」「功能族与电子资料对照表」「同步验收口径」「运营期问题闭环」四张示意图待新制<td>大纲 §四 未列，正文缺图<tr><td style=text-align:center>10<td>11.1.1、11.2.2、11.4.1、11.3.4、11.4.4<td>图表<td>图 11-1 路线图、图 11-2 阶段交接、图 11-3 多智能体分工、表 11-2 部署 Checklist、表 11-3 E2E 回归场景集待新制<td>大纲 §四 图表规划（需新制）<tr><td style=text-align:center>11<td>11.3.2<td>素材缺口<td>真实玩家反馈样本（房间/延迟/断线重连）缺来源；数据清零类事件缺脱敏素材<td>大纲 §三 11.3.2 内容级素材（需脱敏）<tr><td style=text-align:center>12<td>11.4.2<td>素材缺口<td>性能验证方法论只取工作流部分，缺「双窗口采样」与工作流结合的叙述锚点<td>大纲 §三 11.4 内容级素材（部分无过程存档）<tr><td style=text-align:center>13<td>11.3.4、11.4.4<td>素材锚点<td>部署 Checklist 与 E2E 回归场景集的完整条目需回原仓库核对后列出<td>仅方案/issue 名，无条目全文<tr><td style=text-align:center>14<td>全章<td>图表<td>表号顺延待第二遍统一：学习路线图占用表 11-1，大纲图表规划的表 11-1 顺延为表 11-2、表 11-2 顺延为表 11-3；其余新增示意图暂不编号<td>模板约定（表 X-1 为学习路线图）<tr><td style=text-align:center>15<td>全章<td>素材锚点<td>本章素材清单（changes / issue / 记忆时间线来源名）需在第二遍逐条落到正文对应小节<td>案例章要求第 10 条<tr><td style=text-align:center>16<td>11.1.3<td>待兄弟确认<td>电子资料清单的范围口径：列出全部 37 项 changes，还是只列功能族<td>大纲 §五 第 4 条延伸<tr><td style=text-align:center>17<td>11.1~11.4 各节「总结」<td>素材缺口<td>各节「总结」的常见问题（迁移判据之外的失效表现与应对）尚未成文<td>无对应素材<tr><td style=text-align:center>18<td>11.2.4、11.3.4、11.4.4<td>图表<td>成果展示所需的界面截图与清单表待补；截图需脱敏<td>无截图素材<tr><td style=text-align:center>19<td>11.2.3、11.3.3、11.4.3、11.2.5、11.3.5、11.4.5<td>图表<td>各节「小结」知识要点表与「总结」流程回顾图按样章 §9.2.3／§9.2.5 体例新制<td>结构口径要求（主题节五小节）<tr><td style=text-align:center>20<td>11.4.1、11.4.2<td>素材增量<td>多人项目三层验收方案（集成测试 → 无头代打 → 端到端，先打多人项目里的单机模式）待第二遍展开为验收体系升级的最小案例<td>素材增量索引 §五 E（第 11 章）<tr><td style=text-align:center>21<td>11.4<td>待兄弟确认<td>多人线在增量窗口内仅此一条新素材，本章素材窗口实际已闭合；后续是否仍有新增待确认<td>素材增量索引 §五 E（第 11 章）<tr><td style=text-align:center>22<td>11.5、11.2.3~11.4.3<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）与各主题节「本节知识要点」表待第二遍补齐<td>样章 §9.6、§9.2.3 体例<tr><td style=text-align:center>23<td>章末<td>素材来源<td>「本章素材来源」段已补（泛化，不带真实日期 / 编号），第二遍按条目回填正文锚点<td>案例章要求第 10 条（原 TODO 14）</table>
 <p><strong>本章素材来源（泛化，不带真实日期 / 编号）</strong></p>
 <ul>
 <li class="">变更记录：多人联机拆分、大厅功能与版本管理、数据库同步与重构、房间持久化、方向同步、结算重置、房间状态类修复、部署优化、类型严格化、发布产物名失配修复</li>

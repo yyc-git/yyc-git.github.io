@@ -1,96 +1,113 @@
-<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch06" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第6章 工程化规范与测试体系 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch06 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第6章  工程化规范与测试体系 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch06 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch06 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch06 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch06","name":"第6章  工程化规范与测试体系","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.f2a55fab.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
+<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch06" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第6章 工程化规范与测试体系 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch06 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第6章  工程化规范与测试体系 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><meta data-rh=true property=og:description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch06 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch06 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch06 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch06","name":"第6章  工程化规范与测试体系","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.18c12b22.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
 <symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><link rel=preload as=image href=/VibeCodingBook/img/logo.png /><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><div class=navbar__logo><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--light_NVdE"/><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"/></div><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role=button aria-expanded=true href=/VibeCodingBook/docs/ch01><span class=categoryLinkLabel_W154>第一部分  理论</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=true href=/VibeCodingBook/docs/ch07><span class=categoryLinkLabel_W154>第二部分  案例</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发多人联网游戏</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  构建自动修复 Bug 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动写博文工作流</span></a></ul></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><span class=breadcrumbs__link>第一部分  理论</span><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第6章  工程化规范与测试体系</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
-<p>第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）
-标题来源：<code>contents/目录/目录_2026_12_21_修订版.md</code>（1/2/3 级标题<strong>逐字照抄</strong>，编号后空两格，标题末尾无标点）
+<p>第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数
+标题来源：<code>contents/目录/目录_2026_12_24_修订版7.md</code>（1/2/3 级标题逐字照抄，编号后空两格，标题末尾无标点）
 内容来源：<code>contents/第一遍/2026-10-10-理论章大纲.md</code> 第 793<del>1000 行
 素材增量：2026-10-10</del>12-21 的素材与机制增量见「笔记/章节笔记/2026-12-21-素材增量索引（2026-10-10至12-21）.md」与「笔记/章节笔记/2026-12-21-技能与机制变更（10-10至12-21）.md」</p>
 </blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章导读>本章导读<a href=#本章导读 class=hash-link aria-label=本章导读的直接链接 title=本章导读的直接链接 translate=no>​</a></h2>
-<p>第 6 章是全书的工程体系章，用规格、编码规则、测试体系与知识沉淀给第 5 章的流程立规矩、让经验可复用，回答「每一步按什么标准做、做完怎么沉淀」。它是全书唯一讲规则治理、测试体系与知识沉淀的章；第 7~14 章案例的验收、测试、反思沉淀都以本章标准为判据。</p>
+<p>第 5 章走通了从需求到交付的流程，但流程能跑通不等于每一步都做对了：规格可能写不成可判定的句子，测试可能永远是绿的，智能体的汇报也可能只是一句「已完成」。本章是全书的工程体系章，用规格、编码规则、测试体系、审核与知识沉淀给第 5 章的流程立规矩，让每一步都有标准、让经验可复用，回答的是两个问题，即每一步按什么标准做、做完怎么沉淀，以及执行者自报完成时凭什么判断它真的做到了。机器门禁能给出退出码，却判不了「这个改动该不该这样改」，本章因此专设审核一层，由代码审核、测试审核与复审接力，把机器判不了的那部分判完。它是全书唯一讲规则治理、测试体系、审核与知识沉淀的章，第 7~14 章案例里的验收、测试与反思沉淀都以本章的标准为判据。</p>
 <p><strong>表 6-1  本章学习路线图</strong></p>
-<table><thead><tr><th>阶段<th>目标<th>难度<tbody><tr><td>开发流程规范<td>说出规格、编码规则、任务说明三层规范各约束什么<td>★★<tr><td>建立测试体系<td>说出单元 / 集成（行为驱动开发，BDD）/ 端到端（E2E）的分工与三层驱动链<td>★★★<tr><td>知识管理与记忆<td>说出决策记录、技能固化、Token 与记忆的沉淀路径<td>★★★<tr><td>（第一遍为草稿推导，第二遍按章节定稿）<td><td></table>
+<table><thead><tr><th>阶段<th>目标<th>难度<tbody><tr><td>开发流程规范<td>说出规格、编码规则、任务说明三层规范各约束什么<td>★★<tr><td>建立测试体系<td>说出单元 / 集成（行为驱动开发，BDD）/ 端到端（End-to-End，E2E）的分工与三层驱动链<td>★★★<tr><td>审核<td>说出 L3 审核层里代码审核、测试审核、复审的分工，以及审核循环到收敛的判据<td>★★★<tr><td>知识管理与记忆<td>说出决策记录、技能固化、Token 与记忆的沉淀路径<td>★★★<tr><td>课堂案例<td>为一个最小功能写规格、补断言并跑通 RED → GREEN 与回归<td>★★★</table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=学习目标>学习目标<a href=#学习目标 class=hash-link aria-label=学习目标的直接链接 title=学习目标的直接链接 translate=no>​</a></h2>
-<p>（1）说出三层规范（规格 / 编码规则 / 任务说明）如何约束流程。</p>
-<p>（2）说出测试体系的层次划分，以及规格驱动 → 测试驱动 → 验证驱动三层链的关系。</p>
-<p>（3）说出决策记录、技能固化与上下文管理各自沉淀什么、落到哪里。</p>
+<p>（1）说出 3 层规范（规格 / 编码规则 / 任务说明）各自约束流程的哪一段，并说明规则为什么需要治理而不是只增不改。</p>
+<p>（2）说出测试体系的层次划分与各层分工，以及规格驱动 → 测试驱动 → 验证驱动 3 层链的关系。</p>
+<p>（3）说出决策记录、技能固化与上下文管理各自沉淀什么、落到哪里，以及什么情况下该固化。</p>
+<p>（4）能说清代码审核、测试审核、复审的分工，以及审核循环到收敛的判据。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=技能目标>技能目标<a href=#技能目标 class=hash-link aria-label=技能目标的直接链接 title=技能目标的直接链接 translate=no>​</a></h2>
-<p>（1）能把一个小需求写成可判定的规格，并转成一条测试。</p>
-<p>（2）能识别恒真（无效）断言，并按原话核准断言方向。</p>
-<p>（3）能把一次教训固化成决策记录或技能，并做泛化检查。</p>
-<blockquote>
-<p>（内部参考，不进正文表号）本章 vs 其他理论章差异点：本章是全书唯一的工程体系章，回答「每一步按什么标准做、做完怎么沉淀」；标准与判据的落点在此，流程本身见第 5 章。</p>
-</blockquote>
+<p>（1）能把一个小需求写成可判定的规格，并把它转成一条能失败的测试。</p>
+<p>（2）能识别恒真（无效）断言，并按原话核准断言方向，用变异验证确认断言真的设防。</p>
+<p>（3）能把一次教训固化成决策记录或技能，并完成同族检查后再收尾。</p>
+<p>（4）能按审核循环组织一轮审核与复审，按问题分级把意见改到收敛并留下报告。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=61--开发流程规范>6.1  开发流程规范<a href=#61--开发流程规范 class=hash-link aria-label="6.1  开发流程规范的直接链接" title="6.1  开发流程规范的直接链接" translate=no>​</a></h2>
-<p>讲「做之前先立规矩」——规格、编码规则、任务说明三层规范如何约束流程。</p>
+<p>这一节讲「做之前先立规矩」：规格、编码规则、任务说明 3 层规范各约束流程的哪一段，各自以什么形态存在。3 层规范层层收窄，从「做成什么」到「怎么写」再到「这一次改哪里」，把人的意图转成智能体能执行、也能被检查的约束。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=611--需求分析与规格specs>6.1.1  需求分析与规格（Specs）<a href=#611--需求分析与规格specs class=hash-link aria-label="6.1.1  需求分析与规格（Specs）的直接链接" title="6.1.1  需求分析与规格（Specs）的直接链接" translate=no>​</a></h3>
+<p>需求进入工程体系的第一道加工，是把用户口中的一句话转成可判定的规格（Specs）。这条路线沿用规格驱动开发（Spec-Driven Development，SDD）的命名，先写清做成什么样、凭什么算做到，再谈实现。有转述指出「简单是一种感觉，感觉不可执行」（出处待回溯），这句话点出了规格存在的理由：感觉无法交给他人复核，也无法交给智能体执行，规格正是把感觉改写成可以逐条判定真假的需求的过程。它因此不是实现之前的文书准备，而是把「做对了没有」这个问题提前问出来。规格的读者不止一方，人读它确认范围，调度智能体读它写任务说明，代码智能体读它决定写哪些测试；写给三方共读的东西，措辞要比平时更讲究。</p>
+<p>规格到测试的转换是一次逐句改写。规格里「列表按创建时间倒序显示」一句，对应到测试就是「连续插入 3 条记录，返回序列的首项是最后插入的那条」；规格里「空输入给出提示」一句，对应到测试就是「提交空串，界面出现提示文本」。判据只有一条，这句话能否由一条断言判定真假。写不下去的地方通常就是需求里没想清的地方，因此写规格的收益在写的过程里已经产生：含糊之处被暴露在改动之前，而不是等到验收才发现双方理解不同。把这类改写当例行公事，规格就会退化成愿望清单，每条都能被解释成任何结果，也就无法判定。规格里的每句话都应当能回答「由谁判定」，判定不了的那一句先留在讨论里，不写进规格。</p>
+<p>规格也不是一次性的文档。每次验收产生的证据，无论是哪条断言通过了、哪张截图与基线一致，还是哪个数值与预期相符，都应当回写到下一轮规格里：通过的口径沉淀为可复用的验收条件，被推翻的口径改写成更严格的措辞。由此形成的闭环让规格随项目长经验，而不是随文档风化。对人的作用是少一些口头来回，对调度智能体的作用是把验收口径写成它可以转成任务的条目，对代码智能体的作用是把边界写在它能读到的地方。闭环的另一面是规格可追溯，上一轮口径与这一轮口径的差别，往往是需求变化最直接的记录。规格的篇幅以能读完为限，一页式的规格比十页把实现细节都写进去的规格更耐用，前者只写口径，后者会随实现一起过期。</p>
 <ul>
-<li class=""><strong>要点</strong>：对齐规格驱动开发（Spec-Driven Development，SDD）的命名；引述「简单是一种感觉，感觉不可执行」（出处：外部资料转述，出处简称待补）切入——规格正是把感觉转成可判定需求的过程。给出「规格 → 测试」的转换示例，点出写 Spec 就是提前暴露没想清的地方，收尾说明验收产生的证据反哺下一轮规格，形成闭环。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：规格 → 测试的转换示例具体化；SDD 转述口径与出处核对；「验收反哺规格」的闭环举例]</li>
 <li class=""><strong>图示</strong>：TODO [图表：规格 → 测试转换示意待排图]</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：概念 SDD（转述 + 注明出处）；规格相关教训；验收反哺规格（闭环）]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：引述「简单是一种感觉，感觉不可执行」的出处简称待回溯（未回溯前不得写成定论）；概念 SDD（转述 + 注明出处）；规格相关教训；验收反哺规格（闭环）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=612--编码规则体系>6.1.2  编码规则体系<a href=#612--编码规则体系 class=hash-link aria-label="6.1.2  编码规则体系的直接链接" title="6.1.2  编码规则体系的直接链接" translate=no>​</a></h3>
+<p>编码规则由 3 层扩展为含职责层的 4 层：基础（basic）层约束语言与工程的基本约定；模块（module）层约束某一类模块的写法；流程（workflow）层约束从改代码到提交的动作次序；职责边界（division-of-work）层规定人、调度智能体与代码智能体各自能做什么、不能做什么。多出这一层的原因在于协作者里出现了智能体，原先靠默契维持的分工必须写成条文，才能被检查也被追溯。本节是「人机职责边界立法化」的次落点，主落点见 2.1.2；4 层规则的条目形式见电子资料：编码规则。职责层之所以单独成层，是因为前 3 层约束的是代码，这一层约束的是谁有权改什么、谁必须审什么，约束对象不同。</p>
+<p>规则一旦只加不减就会熵增，因此治理与编写同等重要。可见的做法有 3 条：按季度审视每条规则的命中率，从未拦截过有效问题的规则标记待删；新规则入册前先回答它拦的是哪一类已发生过的问题；同族问题的处理结果回写为规则的覆盖面。审视命中率之前还有一道前置检查是可达性，规则文件路径写错时整条规则会被跳过，表面上在册，实际上从未生效。规则数量增长本身不是成绩，起作用的规则数量才是。只增不减的规则表会带来两种后果，新规则被大量旧规则淹没，执行者开始按记忆挑着执行。命中率按季度看两项，哪些判据被执行过，哪些判据真的拦下过问题，两项分开记，前者看接线，后者看有效性。</p>
+<p>一条规则能否变成门禁，取决于它能不能机械判定：能写成一行条件判断的进脚本，需要读懂语义才能判断的交给模型读原文，也就是「判断归大模型、机械归脚本」；需要启发式判断才能执行的规则，说明它不适合做门禁，只适合做提示。覆盖面靠矩阵而不靠记性，参数与族的接线矩阵以族为列，而不是以「有没有」为列，缺格即阻断，每格须有真实链用例；泛化检查作为独立步骤并入流程。与改动相关的纪律（保守修复硬规）集中写在 6.1.5。这 3 条合起来说明一件事，规则的价值不在写得全，而在能被判定、能被命中、也能被删除。这 3 条判断的顺序是先可达、再机械、后覆盖，前一条不成立时后两条都是空转。</p>
 <ul>
-<li class=""><strong>要点</strong>：编码规则从三层扩展为含职责层的四层（基础 basic / 模块 module / 流程 workflow / 职责边界 division-of-work）；重点是规则治理——只加不减会熵增、从未拦截有效 Bug 的规则应标记删除、按季度审视规则命中率；并把泛化检查纳入审核标准（同类问题清单 + 逐个判定矩阵）。本节是「人机职责边界立法化」的次落点（主落点见 2.1.2）。增量在规则治理之上再加三层：规则可达性——路径写错会让规则被整条跳过，审视命中率之前先查「找不找得到」；机械门禁与判断的分工——能写成一行条件判断的进脚本，需要语义理解的交给模型读原文，即「判断归大模型、机械归脚本」，需要启发式判断的说明它不该是门禁；覆盖面靠矩阵不靠记性——参数 × 族接线矩阵的列是族而不是「有没有」，缺格即阻断、每格须有真实链用例，泛化检查作为独立步骤并入流程（同类清单 + 逐个判定矩阵 + 表驱动测试三件套）。另补改动纪律：保守修复硬规（最小改动只修真实报出的入口、危险修复清单默认不做、本批引入回归则整批回滚再同链修），删除既有成功分支须新旧成功集合等价，审核新增必查性能与内存泄漏两段。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：四层各举一条规则；命中率审视表怎么记；泛化检查矩阵填法；只加不减致熵增的反例]</li>
-<li class=""><strong>图示</strong>：图 6-1 四层编码规则体系图（TODO [需新制]）；表 6-2 规则治理命中率审视表（TODO [需新制]）；表 6-3 人机双方红线表（TODO [可复用：职责边界规则文件]）</li>
+<li class=""><strong>图示</strong>：图 6-1 四层编码规则体系图（TODO [需新制]）；表 6-2 规则治理命中率审视表（TODO [需新制]）；人机职责边界红线表同表 2-2（本书不重复编号；TODO [可复用：职责边界规则文件]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：四层规则文件（基础 / 模块 / 流程 / 职责边界四类规则文件）；领域专用规则示例；编码铁律（以架构决策记录固化）；泛化检查入审核标准（架构决策记录）；修复传播 / 泛化检查清单；编码哲学；增量：规则可达性；机械门禁与判断分工；保守修复硬规]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=613--任务说明brief的规范与模板>6.1.3  任务说明（Brief）的规范与模板<a href=#613--任务说明brief的规范与模板 class=hash-link aria-label="6.1.3  任务说明（Brief）的规范与模板的直接链接" title="6.1.3  任务说明（Brief）的规范与模板的直接链接" translate=no>​</a></h3>
+<p>任务说明（Brief）是把一次改动讲清楚的书面任务，由调度智能体写成，交给代码智能体执行。5.2.2 讲的是这份任务说明怎么写，那是一次性的编写动作；本节讲它在规范体系里的位置：它是 3 层规范中最贴近本次改动的一层，向下沉到具体文件与具体判据，向上受规格与编码规则约束。一份合格的任务说明要让人、调度智能体、代码智能体三方看到同一个范围，因此它的措辞不追求完整文学表达，只追求无歧义。更实际的一点是，任务说明的写法直接决定审核时能不能判越界，范围内外没有写清，审核就无从比较。任务说明的篇幅通常控制在一屏之内，超出一屏说明它把实现细节也写进去了，那些该留给代码智能体自己从规则里取。</p>
+<p>落到操作层面，任务是任务单（issue）驱动的：先用一致的模板把需求落成条目，再按条目派工。模板大体包含背景与现状、改动范围、验收口径、禁改项与交付物几段，与 Brief 的 3 层逐段对齐，规格层对应验收口径，编码规则层对应禁改项，流程层对应交付物（字段与填写示例待补）。模板化的价值在于缺段可见：一份任务少了验收口径，对照模板就能看出来，而不是等交付时才发现无从判断。模板本身也要治理，字段的增减同样走决策记录，避免模板越改越长而没人愿意填。模板里的验收口径与规格里的验收条件用同一套措辞，两份文档对不上时以规格为准，并回头改任务说明。</p>
+<p>模板还解决了复用问题。同一类任务反复出现时，模板让写的人不必每次重新设计结构，也让读的人不必每次重新寻找重点；模板的修订记录里要写清影响哪一类任务，改完同步告诉填写的人。任务说明因此处在规范体系的中间位置，上承规格与编码规则，下接审核与验收：审核看交付是否在范围内，验收看是否满足口径，两者都要回到任务说明去找依据。这层承接关系也解释了任务说明为何不能省略背景与实证，缺了它，审核只能看到改了什么，判断不了该不该改。任务说明的模板与审核清单的措辞一一对应（见电子资料：任务说明模板），填表时看到的那几段，就是审核时要回答的那几个问题。</p>
 <ul>
-<li class=""><strong>要点</strong>：讲 issue 驱动与 issue 模板——用一致的模板把需求落成任务说明。与 5.2.2 呼应：5.2.2 讲 Brief 怎么写（一次性的编写动作），本节讲 Brief 在规范体系里的位置与规范形态（模板化、可复用）。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：issue 模板字段与填写示例；issue 模板与 Brief 三层的对应关系]</li>
 <li class=""><strong>图示</strong>：TODO [图表：issue 模板与 Brief 三层对应待排图]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：issue-tracker v1.1；模板类规则]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=614--泛化检查>6.1.4  泛化检查<a href=#614--泛化检查 class=hash-link aria-label="6.1.4  泛化检查的直接链接" title="6.1.4  泛化检查的直接链接" translate=no>​</a></h3>
+<p>修完一个点不算完，还要查同一族的其他点是否同病。做法是：一处修完，按「同型写法」「同消费点」「同配置族」3 个方向列出同族清单，其中同型写法要用两种写法各搜一遍，同一件事在代码里常有等价写法，只搜一种必然漏；然后逐条判定改或不改并写明理由，最终形成一张族矩阵，矩阵的每一格是一个族，缺格即问题。3 个方向里同消费点最容易被漏，调用点分散在不同文件中，搜同一个字段名往往比搜同一种写法更容易找到它们。列同族清单时宁可多列再逐条否掉，也不要凭印象只写几条，漏掉的那一族正是下一轮复发的地方。清单写完之后按族数排一次序，族多的问题先改，一次改动覆盖的族越多，收益越高。</p>
+<p>这张矩阵拦的是「只修了报出来的那一处、同族漏改」这一类反复出现的问题。判定「不改」的理由必须成立：要么该族不存在这种写法，并给出搜索证据；要么该族另有机制兜住，并给出机制所在位置。不能以「暂时没看」或「应该问题不大」收尾，因为这类理由在下一轮被证伪时，代价通常是同一个问题换个入口再出现一次。矩阵的填写顺序与改动顺序一致，改一处填一格，避免事后补填变成事后编理由。判定矩阵最好在改动落地之前填完，改完再填，理由会被结果牵着走。矩阵里每格的结论只有两种，改或不改，留成「待看」的不算结论，也不算完成。两种写法各搜一遍这条要求看起来机械，但漏改的多数情形正是漏搜了一种写法。</p>
+<p>泛化检查以 3 件套落地，即同类问题清单、逐个判定矩阵与表驱动测试，并作为独立步骤并入流程，而不是留作审核时的可选项。3 件套的分工是：清单负责把族列全，矩阵负责把每族的判断留痕，表驱动测试负责让判断变成会红的断言。与 6.1.2 的接线矩阵相比，接线矩阵管的是「参数有没有接到每个族」，泛化检查管的是「这一族的其他位置要不要一起改」，一张表控覆盖面，一张表控改动面。3 件套缺一件都不完整，只有清单会漏判，只有矩阵不会红，只有测试则覆盖面靠记性。3 件套的填写与改动同步推进，改一处补一句，避免集中在最后补写，那样写出来的是回忆录。</p>
 <ul>
-<li class=""><strong>要点</strong>：修完一个点不算完——要查「同族的其他点是否同病」。做法是：一处修完，按「同型写法 / 同消费点 / 同配置族」列出同族清单（两种写法都要搜），逐条判定改或不改并写明理由，形成一张族矩阵；缺格即问题。它拦的是「只修了报出来的那一处、同族漏改」这一类反复出现的问题。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：同族清单怎么列（两种写法各怎么搜）；族矩阵长什么样；「不改」的理由怎么写才算成立]</li>
-<li class=""><strong>图示</strong>：表 6-5 泛化检查族矩阵（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：表 6-3 泛化检查族矩阵（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：泛化检查入审核标准；同类问题清单；逐个判定矩阵；改动纪律]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=615--如何避免回归-bug>6.1.5  如何避免回归 Bug<a href=#615--如何避免回归-bug class=hash-link aria-label="6.1.5  如何避免回归 Bug的直接链接" title="6.1.5  如何避免回归 Bug的直接链接" translate=no>​</a></h3>
+<p>回归多数来自几类可预判的改动：改动面过大，波及面说不清；共享字段的读写方没有枚举，改了一处写、漏了一处读；异步回调把旧快照写回，覆盖了新值；每帧热路径上多加一次内存分配；删掉守卫之后没有测试盯住这条路径。5 类来源的共同点是改动本身不算错，错在没有检查受影响的一方，因此避免回归的重点不在写得小心，而在把改动前后的检查动作固定下来，使它们不依赖当时的注意力。把这 5 类来源列在动手之前，改动时就可以对号入座，先问这一批改动可能落到其中哪一类。5 类来源与 6.3.1 的审核必查项互相覆盖，前者管改动之前，后者管改动之后。</p>
+<p>对应做法是：最小改动，只修真实报出的入口；单批改动设上限，并保证整批可回退；跨帧逻辑先出时序表，把谁先写、谁后读写在纸上再动手；删守卫必跑变异验证，删掉后断言必须变红；改前列出受影响的读方；上线前与回归基线逐条比对；危险修复清单上的操作默认不做；删除既有成功分支时须证明新旧成功集合等价，即原来能走通的情形在改后仍能走通。这份清单的价值在执行顺序，先定范围再改，改完再对照读方；倒过来做，就成了事后补理由。这些做法的共同点是把影响面在动手之前写出来，写的过程本身就拦下了一部分不必要的大改。单批上限的意义在于把「回退」保留成可选动作，一批改得越多，回退越难，最后只能就地继续修。</p>
+<p>一经确认本批引进了回归，处理方式是整批回退，再沿同一条链重做，并回头补一条门禁，防止同一形态再次出现。这条路径看似比就地再修一次费事，但它保留了「引入点」这个信息：连续就地修补会把引入点埋进越来越多的改动里，到最后分不清是修坏的还是原来就坏的。同一问题连着 3 轮仍在复发时，合理的动作是停下来收窄范围或回退，而不是加大修改力度。回退之后的重做要基于新的取证，引入点写进决策记录与问题库，下一轮派工时会被自动带出来。整批回退还有一层意思，它承认这一批改动的净收益为负，承认这一点比继续加修补更省时间。回退动作要提前演练，改动之前先确认这一批能被整批撤掉，撤不掉的上限就形同虚设。</p>
 <ul>
-<li class=""><strong>要点</strong>：回归多来自几类可预判的改动：改动面过大、共享字段的读写方没有枚举、异步回调写回旧快照、每帧热路径多加一次分配、删守卫后没有测试盯住。避免回归的做法：最小改动（只改真实报出的入口）、单批改动面上限、一批可整批回退、跨帧逻辑先出时序表、删守卫必跑变异验证、改前列受影响读方、上线前与回归基线逐条比对——真引进了回归就整批回退再同链修，并回头补门禁。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：五类来源各配一个实例（脱敏）；「最小改动 + 单批可回退」的检查清单；回归定位顺序（查引入点 → 双侧复现 → 整批回退 → 补门禁）]</li>
-<li class=""><strong>图示</strong>：表 6-6 回归来源与对应护栏（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：表 6-4 回归来源与对应护栏（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：保守修复硬规；回归定位；回归棘轮；共享字段生命周期；异步写回旧快照；热路径分配判据]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=616--汇报模板>6.1.6  汇报模板<a href=#616--汇报模板 class=hash-link aria-label="6.1.6  汇报模板的直接链接" title="6.1.6  汇报模板的直接链接" translate=no>​</a></h3>
+<p>汇报的目的不是「说做了什么」，而是让没有读过代码的人也能判断真假。据此，汇报固定为 5 段：一句话结论；改了什么，分文件与行为两层写；证据，含命令、退出码与实跑输出字面；遗留与待确认；产物路径。「已验证」3 个字必须紧跟证据，没有证据就不写这一句，写了而没有证据，等于把判断责任转给读者。5 段的顺序也固定，结论在前是让读者先知道判什么，证据在后是让结论随时可被推翻。一句话结论要能被一句话复述，复述不了说明结论本身还没收敛，先收敛再汇报。5 段里最容易被省略的是遗留与待确认，省略之后读者会以为全部做完，下一轮才发现还有一半没动。</p>
+<p>证据的写法同样有讲究：需要先失败后通过的场景，按时间顺序贴出失败与通过两次输出的实际字面，不写「通过了」；只贴最后一次通过的输出，等于把最需要被看见的那次失败藏起来。汇报里出现的数字、条数与结论都要能被抽查，抽查的方式是照着命令重跑一遍能得到同一个结果。产物路径则给出可打开的链接、截图或文件位置，让结论有落点。反例的写法同样值得规定，写清哪种做法不对、为什么不对，比只写「发现了几处问题」更有复用价值。证据里的命令要写全，在哪个目录跑、带什么参数，缺一样别人就复跑不出同一个结果。汇报的长度也要克制，证据齐全而不冗长，一条结论配一条证据比一堆截图更有用。</p>
+<p>对汇报格式提这样的要求，原因在于「自报通过不等于真通过」在智能体交付中反复出现：报告说改完了而主仓没有对应改动，报告说测试通过了而跑的是旧产物，报告说已合入而实际停在分支上。这类偏差的成因往往是执行者只看到了「命令跑完了」，没有核对「跑的是不是目标」，而证据化汇报恰好把这一步逼出来。汇报模板的各段与判据见电子资料：汇报模板。断言式汇报与证据化汇报的区别就在这里，前者给出结论，后者给出可以被复核的结论。留档的汇报与审核报告互为参照，汇报给出主张，报告给出判断，两者对不上时以报告为准。汇报的对象决定了写法，给调度智能体的汇报要能直接转成下一步任务，给人看的汇报要能直接判断接不接受。</p>
 <ul>
-<li class=""><strong>要点</strong>：汇报不是「说做了什么」，而是「让没看代码的人也能判断真假」。固定几段：一句话结论 → 改了什么（文件 / 行为）→ 证据（命令 + 退出码 + 实跑输出字面）→ 遗留与待确认 → 产物路径。「已验证」三个字必须紧跟证据，没有证据不写；报告按时间顺序贴 RED → GREEN 的字面，不写「通过了」；汇报里的数字、条数、结论都要能被抽查到。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：汇报模板每一段的示例与反例；「自报通过不等于真通过」的几个实例；产物路径怎么给（链接 / 截图）]</li>
-<li class=""><strong>图示</strong>：表 6-11 汇报模板各段与判据（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：表 6-5 汇报模板各段与判据（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：交付汇报；证据化汇报；报告写反例；断言式汇报]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=617--门禁与问题库让规则可执行>6.1.7  门禁与问题库：让规则可执行<a href=#617--门禁与问题库让规则可执行 class=hash-link aria-label="6.1.7  门禁与问题库：让规则可执行的直接链接" title="6.1.7  门禁与问题库：让规则可执行的直接链接" translate=no>​</a></h3>
+<p>规则写在文档里只是声明，要能跑出退出码才算规则。第一步是把判据登记成表，每条判据写全 5 要素：判据名、拦什么、命令、退出码含义、何时必跑；新判据先登记再进代码。这张表的价值在于可查来源，半年后看到一条报错，能查到它拦的是什么、当初为什么加；它同时保障判据编号唯一，编号重复会让引用悄悄指到别的对象上。总账还会显示分布，哪一类判据数量过多而实际很少触发，一眼可见。5 要素里最容易被漏掉的是何时必跑，缺了它，判据会在最需要它的那一刻恰好没跑。登记表按判据编号排序，新增一条补一行，编号不复用、不跳号，引用时只写编号。登记表每年清一次，清掉待删项之后的行数，才是当前真正在防住的判据数量。</p>
+<p>第二步是判据要真接线。写了不等于跑了：脚本存在、文档里也有，但流水线里没有任何一处调用它，这种情况比没有判据更危险，因为它给出「已经防住」的错觉。做法是用一条门禁去查门禁有没有接上，检查调用点是否存在、参数是否对、退出码是否被当成判定依据；可达性也在这一步一并检查，脚本路径或运行条件写错时整条判据会被跳过。判据自己也要被检查，否则检查体系会先坏在看不见的地方。接线检查本身也是一条判据，它要登记、要编号、要能被命中，否则检查器自己会成为新的盲区。接线的判定要写成可复跑的检查，而不是一次人工确认，人工确认只能证明那一天接上了。</p>
+<p>第三步是问题库。把遇过的问题逐条编号，派工前按本次要改的文件匹配，将相关问题注入任务说明；收尾时再跑一遍，查这些问题是否复发。能机械判定的用搜索，判不了的标注人工逐条作答。问题库还会反向治理判据：定期看每条判据的命中率，从未拦到有效问题的判据标记待删，否则只加不减必然熵增。问题库从条目的角度记录历史，判据表从动作的角度记录防线，两者互为补充。判据登记表与问题库的字段见电子资料：门禁与问题库清单。问题库的条目与判据的编号要能互相指向，一条反复复发的问题，最终应当对应到一条会红的判据上。命中率的审视结果只有两种出口，留下或标记待删，没有第三种长期挂在中间的状态。</p>
 <ul>
-<li class=""><strong>要点</strong>：规则写在文档里只是声明，要能跑出退出码才算规则。做法三件：① <strong>判据登记成表</strong>——每条判据写全「判据名 / 拦什么 / 命令 / 退出码含义 / 何时必跑」五要素，新判据先登记再进代码；② <strong>判据要真接线</strong>——写了不等于跑了，用一条门禁去查门禁是否接上，编号也要唯一；③ <strong>问题库</strong>——把遇过的问题编号（P 编号），派工前按要改的文件匹配注入任务说明，收尾再跑一遍查复发（能机器判的用搜索，判不了的标人工逐条作答）。另外定期看命中率：从未拦到有效问题的判据应标记待删。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：判据登记表的样子；「判据写了没接上」的实例；问题库从一条到上百条怎么长出来；判据命中率怎么审视]</li>
-<li class=""><strong>图示</strong>：表 6-12 判据登记五要素（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：表 6-6 判据登记五要素（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：机器判据总入口；问题库；判据接线检查；判据编号唯一性；规则命中率审视]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=62--建立测试体系>6.2  建立测试体系<a href=#62--建立测试体系 class=hash-link aria-label="6.2  建立测试体系的直接链接" title="6.2  建立测试体系的直接链接" translate=no>​</a></h2>
-<p>测试体系分四类：单元测试、集成测试（高层 API 与真链路）、自动 E2E 测试、渲染测试；再加三种人工与观测手段——无头代跑（无人值守跑真链）、手动 E2E 测试与手动性能测试（人上手走一遍）、探针（临时观测点），最后是代码审核。原「L1 单元 / L2 集成 / L3 代码审核 / L4 端到端」的四层口径保留为纵向分级，横向按测试类型展开；并给出规格驱动 → 测试驱动 → 验证驱动（VDD，全称见 5.2.4）的三层链；端到端的边界只许三类场景（图形帧输出、真实浏览器能力、冒烟）。</p>
+<p>测试体系要回答的是「怎样才算证明做对了」，而不只是「程序能不能跑起来」。按测试类型分 4 类：单元测试、集成测试（高层 API 与真链路）、自动 E2E 测试、渲染测试（渲染测试属 L4 端到端之下）；再加三种人工与观测手段——无头代跑（无人值守跑真链）、手动 E2E 测试与手动性能测试（人上手走一遍）、探针（临时观测点），一组测试质量判据见 6.2.8。按纵向分层是 L1 单元 / L2 集成 / L3 审核 / L4 端到端，横向按测试类型展开；并给出规格驱动 → 测试驱动 → 验证驱动（VDD，全称见 5.2.4）的三层链；端到端的边界只许三类场景（图形帧输出、真实浏览器能力、冒烟）。</p>
 <ul>
 <li class=""><strong>素材</strong>：TODO [素材锚点：增量：测试分层定稿（L1 / L2 / L3 / L4）；端到端边界三类]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=621--单元测试>6.2.1  单元测试<a href=#621--单元测试 class=hash-link aria-label="6.2.1  单元测试的直接链接" title="6.2.1  单元测试的直接链接" translate=no>​</a></h3>
+<p>单元测试是测试驱动开发（Test-Driven Development，TDD）循环的入口，循环由 RED → GREEN → REFACTOR 3 步构成：先写一条会失败的测试，再写最少的实现让它通过，最后在测试保护下整理结构。这一循环成立的前提是那条 RED 真的失败，且因断言失败而不是因模块不存在，首轮「模块不存在」的 RED 只是假 RED，不能证明断言锁住了语义。因此先 RED 后 GREEN 要求改业务代码之前先跑出失败断言的字面，报告按时间顺序贴出两次输出，只有绿不算数；第三步整理结构也在测试保护下进行，使「改结构」与「改行为」两件事分开。</p>
+<p>单元测试最容易出问题的地方是无效断言，也称恒真断言：断言的值恰好等于实现缺失时的取值，于是测试永远为绿。判据是问一句「这条断言的值，在实现缺失时是多少」，两者相同即为无效；配套的硬检查是变异验证，即备份实现、把它改成直通，断言必须变红，变不红就是假绿。变异验证的完整形态是把实现故意改成最可能的错误写法，例如漏掉否定条件、换排序方向，此时必须变红，恢复后必须变绿。行为驱动开发（Behavior Driven Development，BDD）的断言方向还须对照需求原话核准，防止方向反了仍然为绿。变异验证挑的错误写法要贴近真实出错的方式，挑一个永远不会发生的错法，验证就失去意义。</p>
+<p>单元测试的绿还要区分层次：字面上的绿并不等于真的绿，假绿的三层与对应判据见 6.2.8。所以判据不是「结果是绿的吗」，而是「这个结果跑的是目标吗」。断言值取自实现缺失时的取值、变异验证、断言方向对照原话，这 3 条合起来是单元测试可信的底线；断言表、判据与操作步骤见电子资料：测试标准。3 条底线都指向同一个动作，把断言拿去做一次反向检验，看它在实现出错时会不会真的出声。断言表按判据逐条勾，勾完的表本身就是测试审核的一件输入，不必在审核时重新推导一遍。</p>
 <ul>
-<li class=""><strong>要点</strong>：单元测试是测试驱动开发（Test-Driven Development，TDD）循环的入口（RED → GREEN → REFACTOR）；重点是无效断言（恒真断言）的判据——断言值是否等于「实现缺失时的取值」，并给一条硬检查：备份实现 → 改成直通 → 断言必须变红，否则就是假绿。另强调 BDD 断言方向须对照原话，防方向反了。增量把这套硬检查命名为变异验证：把实现故意改成最可能的错误写法（漏否定条件、换排序方向）必红、恢复再绿，首轮「模块不存在」的 RED 只是假 RED、不能证明断言锁住了语义；先 RED 后 GREEN 要求改业务代码之前先跑出失败断言的字面、报告按时间顺序贴 RED → GREEN，只有绿不算数。再补三层假绿（类型层绿但运行时未定义、测试层绿但测试复刻了实现、汇报层报完成但零正文）与假绿两族（静默、检测了不生效），判据不是「结果是绿的吗」，而是「这个结果跑的是目标吗」。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：判据逐条例示；备份实现 → 改成直通 → 变红的操作步骤；方向反了的反例；「测试成绿条装饰」的复盘]</li>
-<li class=""><strong>图示</strong>：表 6-4 无效（恒真）断言判据表（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：表 6-7 无效（恒真）断言判据表（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：TDD RED → GREEN 循环；无效断言判据；四层测试标准（测试标准文件）；恒真断言；测试成绿条装饰；增量：变异验证；三层假绿；失败必须出声]</li>
 </ul>
 <blockquote>
 <p><strong>课堂互动</strong>：当场给三条断言，全班判断哪一条是恒真断言，并说出怎么改。</p>
 </blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=622--集成测试高层-api-与真链路>6.2.2  集成测试：高层 API 与真链路<a href=#622--集成测试高层-api-与真链路 class=hash-link aria-label="6.2.2  集成测试：高层 API 与真链路的直接链接" title="6.2.2  集成测试：高层 API 与真链路的直接链接" translate=no>​</a></h3>
+<p>集成测试走高层 API 与真链路：从真实入口进去，跑真实现与真数据，禁止把真实消费面打桩成替身，手写的替身同样算打桩。它是跨项目的一层，难点不在写用例，而在让用例在多个项目之间共享同一套入口与数据契约，否则同一件事在每个项目里各验一遍，口径还会慢慢分岔。「测试成绿条装饰」这一类现象说明了断言未随实现同步的危险：实现改了、断言没改，测试照样绿，绿条只是装饰。由此立一条纪律，单机环境禁止跑全量测试，全量矩阵的复验要在隔离环境中进行，一次全量自报通过而逐项复验全失败的情形，正是这条纪律的来源。真链路与替身的分界不看代码量，只看被替换的是不是真实消费面，被替换掉的那一层永远测不出这一层的问题。</p>
+<p>集成测试同时是规格驱动 → 测试驱动 → 验证驱动（VDD，全称见 5.2.4）3 层链的收口处，验证驱动的主场落在此节，即以证据收口交付，证据不足不算交付，与 5.2.4 的实操口径前后呼应。断言归属有 3 件：端到端用到的验收断言必须下沉到集成测试，下沉时对齐采样点而不是对齐函数；断言要打在真实入口与正确对象上；手写替身同样算打桩。断言深度分 3 档，即调用点、数据载体、终态，至少一层须落在数据载体或终态，只有调用点的要声明理由，理由是这一层查不到数据是否真的被写对。断言下沉的映射要写成表，哪条端到端断言对应哪条集成断言，缺这张表，下沉就停在口头。</p>
+<p>「回归」这一段的主概念是回归棘轮：用回归基线逐条比对，新增失败不许放行，基线只许变少，禁止删用例或改断言换绿，历史遗留的失败要写清归属。棘轮的含意是只往紧的方向转，松一格就要有记录。基线比对在隔离工作区里做，把代码切到分叉点逐位对照，两边出现同一串失败即为预存的红，不算本次引入。夹具另有一条红线，禁止读生产数据作为测试输入或期望，除显式声明的数据契约之外，夹具按模型注入。结论是「测试存在不等于防线存在」，长期红着无人处理的测试等于零防线。棘轮的另一半是基线要能被解释，某条基线为什么长期不动，要留下归属与理由。棘轮与基线的关系可以概括成一句话，只许变紧不许放松，放松必须有书面理由并经确认。</p>
 <ul>
-<li class=""><strong>要点</strong>：集成测试走高层 API 与真链路：从真实入口进、跑真实现与真数据（禁把真实消费面打桩成替身）；集成测试是跨项目的一层；用「测试成绿条装饰」案例说明断言未随实现同步的危险，并立「单机禁全量测试」纪律。由此引出规格驱动 → 测试驱动 → 验证驱动的三层链，其中验证驱动（VDD）主场落在此节——以证据收口交付，与 5.2.4 前后呼应。增量补断言归属三件套——端到端用到的验收断言必须下沉到集成测试（对齐采样点而非函数）、断言要打在真实入口与正确对象上、手写替身同样算打桩；并以回归棘轮作为「回归」段的主概念：用回归基线逐条比对，新增失败不许放行、基线只许变少、禁删用例 / 改断言换绿、老债写清归属；基线在隔离工作区切到分叉点逐位对照，两边同一串失败即为预存红。结论是「测试存在 ≠ 防线存在」——长期红着没人管的测试等于零防线。另补断言质量与夹具两条：断言深度分 3 档（调用点 / 数据载体 / 终态），至少一层须落在数据载体或终态，只有调用点的要声明理由；夹具禁读生产数据（禁止读生产数据当测试输入或期望，除显式数据契约，夹具按模型注入）。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：跨项目集成测试的组织方式；绿条装饰案例过程；VDD 与 5.2.4 呼应的写法；全量自报通过、复验全失败的反例]</li>
 <li class=""><strong>图示</strong>：图 6-2 规格驱动 → 测试驱动 → 验证驱动三层链（TODO [需新制]）；图 6-3 四层测试体系图（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：跨项目集成测试体系；测试成绿条装饰；BDD 断言方向反了；全量自报通过复验全失败；单机禁全量测试；全量矩阵复验铁律；增量：断言下沉；回归棘轮；基线逐位对照；断言深度三档；夹具禁读生产数据]</li>
@@ -99,164 +116,200 @@
 <p><strong>知识链接</strong>：规格驱动（SDD）→ 测试驱动（TDD）→ 验证驱动（VDD）三层链——规格给出可判定口径，测试把口径固定下来，验证以证据收口交付。</p>
 </blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=623--自动-e2e-测试>6.2.3  自动 E2E 测试<a href=#623--自动-e2e-测试 class=hash-link aria-label="6.2.3  自动 E2E 测试的直接链接" title="6.2.3  自动 E2E 测试的直接链接" translate=no>​</a></h3>
+<p>端到端测试处在两层回归编排的下半段：先跑集成测试，红在集成层的问题不进入端到端。这样排的理由是成本与定位能力，集成测试便宜、定位精确，端到端贵、定位粗，先跑便宜的那一层可以把大部分问题挡在前面。职责分工要先立清楚，端到端只验证修复成功与兜底定位，防回归由集成测试承担；端到端红了，要回头重写集成测试直到它能拦住这个问题，这一回路称为验证环。同一问题反复出现时另有轮次门槛，第 1、2 次修复可以只用集成测试，第 3 次及以后必须自动端到端且双向跑，撤销修复必红、恢复修复必绿。验证环要写进交接，修好之后补哪一条集成测试、由谁在什么时候补；缺了这一步，同一个问题会以同样的方式回来。</p>
+<p>不是所有问题都值得写端到端：当现象复现不了、环境依赖过多时，决策链指向跳过端到端，改用静态分析出方案。端到端场景分两类，回归门禁与标准示例是长期资产，需要维护与体检；为查某个问题临时写的一次性取证场景用完即删，其中有复用价值的钩子先提取归位再删。场景本身也有准入门槛，自动生成的场景要按准入标准审过才进流水线，成本要一并校准：一个每次都要跑很久而很少发现问题的场景，占用的判断力超过它带来的保障。一次性场景与长期资产的区分要在建场景时就定，先写清它属于哪一类，事后再改归类往往是舍不得删。场景评审按准入标准逐条打勾，勾不过的场景不进流水线，也不因为临时需要而放行。</p>
+<p>测试只许观测不许注入，生产代码禁止读测试开关决定行为；机械指标全绿也不等于视觉通过，仍要逐张读图。测试体系的常设监控是每日测试健康检查，每日对集成测试与端到端做一次体检，输出当日体检结论与未落实项，连续几日的体检记录合起来看，才能发现慢性的腐化。运行环境一侧还有资源边界，端到端的临时目录会持续膨胀，需要自删规则与一条前缀门禁兜住，避免一次体检变成一次磁盘告警。体检的结论要能被下游消费，写清当日未落实项的责任与期限，它才不只是一份当天的日志。临时目录的清理规则写在前缀门禁里，删除动作只对本任务的前缀生效，避免误删别的产物。</p>
 <ul>
-<li class=""><strong>要点</strong>：讲两层回归编排（集成 → E2E）；给出「复现不了 → 跳过 E2E、改用静态分析出方案」的决策链；先立职责分工——端到端只验证修复成功与兜底定位，集成测试管防回归，端到端红了要回头重写集成测试直到通过（验证环）。增量补 3 条：轮次门槛（同一问题第 1、2 次修复可只用集成测试，第 3 次及以后必须自动端到端且双向跑——撤销修复必红、恢复修复必绿）；场景分两类（回归门禁与标准示例是长期资产，为查某个问题临时写的一次性取证场景用完即删，有复用价值的钩子先提取归位）；测试只许观测不许注入（生产代码禁止读测试开关决定行为），且机械绿不等于视觉通过，机械指标全绿仍要逐张读图。另补每日测试健康检查：每日对集成测试与端到端做一次体检，输出当日体检结论与未落实项，作为测试体系的常设监控。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：两层回归编排顺序；决策链各分支的判据；断言下沉映射示例]</li>
 <li class=""><strong>图示</strong>：TODO [图表：两层回归编排与断言下沉映射表示例待补]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：E2E 相关机制；四层测试标准（测试标准文件）；诊断日志规范；增量：验证环（集成 → 端到端）；轮次门槛；一次性取证场景与长期资产场景；每日测试健康检查]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=624--渲染测试>6.2.4  渲染测试<a href=#624--渲染测试 class=hash-link aria-label="6.2.4  渲染测试的直接链接" title="6.2.4  渲染测试的直接链接" translate=no>​</a></h3>
+<p>渲染类结果包括画面、模型、动画与界面，它们不能只靠逻辑断言判定，逻辑全绿而画面是坏的并不少见：对象的位置算对了而朝向错了，材质参数对了而纹理没加载，状态机对了而这一帧没被画出来。渲染测试因此要求真渲染出帧再判，判法有 3 层：截图与基线逐张比对；对关键区域做像素与结构断言；帧上叠加可见性校验，用遮挡射线确认目标真的可见，因为视锥相交不等于看得见。3 层判法的次序不能省，基线比对看整体，像素断言看局部，遮挡射线看看不看得见，查的是不同的错。采样点选在关键区域而不是整张图上，整张图比对噪声大，局部断言反而更容易稳定命中。</p>
+<p>跑渲染必须用真图形设备，禁止软件渲染兜底。兜底会把环境问题藏成通过，一旦如此，后续所有渲染结论都不可信，所以环境不满足时要直接报错，而不是降级运行。截图基线要有更新纪律，基线变更需给出理由并经人工确认，不能因为图对不上就换基线；基线一旦可以随手改，比对就退化成自我确认。机器指标全绿之后仍要人逐张看图，这一步不做，渲染测试只覆盖了它能覆盖的那部分，而恰恰是它覆盖不到的部分最容易被报上来。真图形设备的判定要写进环境检查，起不来就报错退出，不进入后续步骤。渲染环境的版本与图形设备型号要记进执行记录，换设备跑出不同结果时才有比对依据。</p>
+<p>渲染测试与断言分工：断言把可量化的部分锁住，人眼把不可量化的部分看完，两者缺一都不成立。渲染链路里出现的现象，如尺寸偏差、朝向错误、颜色不对、拖影，往往先由人读图发现，再转成一条可量化的断言补进测试，使下一次可以自动判。这一转化过程是渲染测试不断变厚的方式，也是为什么这一节反复强调机器绿之后还要读图。读图的人要给出具体位置，行、帧、区域都写清；只说「看起来不对」，就无法转成断言。读图结论转成断言时要写清采样区域与容差，容差写得过宽的断言等于没写。渲染测试的判据也要写进测试标准，与集成测试同一套目录、同一套命名，避免两套体系各行其事。</p>
 <ul>
-<li class=""><strong>要点</strong>：渲染类结果（画面、模型、动画、界面）不能只靠逻辑断言——逻辑全绿而画面是坏的并不少见。渲染测试要真渲染出帧再判：截图与基线逐张比对、对关键区域做像素与结构断言、帧上叠加可见性校验（遮挡射线——视锥相交不等于看得见）；跑渲染必须用真图形设备，禁止软件渲染兜底（兜底会把环境问题藏成「通过」）。机器指标全绿仍要人逐张看图。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：截图基线的做法与更新纪律；可视性断言怎么写；「软件渲染兜底」的反例与「环境不满足必须直接报错」的口径]</li>
-<li class=""><strong>图示</strong>：图 6-7 渲染测试链路（渲染出帧 → 基线比对 → 人工读图）（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：图 6-4 渲染测试链路（渲染出帧 → 基线比对 → 人工读图）（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：渲染测试；截图基线；真图形设备；遮挡射线；机器绿不等于视觉通过]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=625--无头代跑>6.2.5  无头代跑<a href=#625--无头代跑 class=hash-link aria-label="6.2.5  无头代跑的直接链接" title="6.2.5  无头代跑的直接链接" translate=no>​</a></h3>
+<p>无头代跑指不开可见窗口，由脚本或智能体在无人值守时把真实链路跑一遍，无头浏览器、脚本化运行真实入口都属此类。它把「等人点一遍」变成「随时可跑、可重复、可进流水线」，因而是端到端与验收得以自动化的前提。可见运行的价值在于第一次把链路走通、把判据写对，无头代跑的价值在于此后不必再等人在场；两者不是替代关系，而是同一条链路上的两个阶段。判断一件事适不适合改用无头代跑，看两点，这条链路能否被脚本驱动，结果能否被自动判定。无头代跑的判定看退出码与证据是否同时成立，只有退出码而证据为空的一次运行，应当判为无效运行。</p>
+<p>无头代跑有 3 条要点：跑的是真链路而不是替身；渲染要真图形设备，禁止软件渲染兜底；跑完留证据，包括截图、日志与退出码，并按证据判定，不看「跑完了」这句话。证据的组织形式是证据包，每次执行带运行标识，失败的证据包含截图、日志与退出码，可以回查。这一形式针对的是静默失败：自动化跑完、日志全绿，实际上什么都没做，或者做的是旧代码；命令的退出码为 0 只说明命令跑完了，不说明它跑的是目标、改的是当前产物。证据包按运行标识归档，失败的那一次留下的材料最多，因为它正是下一次要复现的那一次。无头脚本要能单独跑、也能进流水线，前者用来定位，后者用来防漏，两种入口共用同一套判据。</p>
+<p>无头代跑也有边界：它能覆盖可重复的判定，覆盖不了观感、交互与手感；能覆盖的交给机器，覆盖不到的留给手动测试。当无头跑失败而原因不明时，用一次可见运行对照复现，把两种环境的差异缩小到具体一步，再回到无头环境补判据。跑完之后的文件与临时产物要有清理规则，无头代跑能长时间无人值守，也会因此悄无声息地占满磁盘。无头与可见两种运行的差异清单越短，无头结论的可信度越高，这份清单本身也值得维护。准备一条能在本机跑通的命令，是无头代跑的第一件产物，它比任何文档都更能说明这条链路怎么跑。清理规则要覆盖截图、日志与临时目录 3 类产物；跑之前自检一句，这次读的是当前产物吗。</p>
 <ul>
-<li class=""><strong>要点</strong>：无头代跑指不开可见窗口、由脚本或智能体在无人值守时把真实链路跑一遍（无头浏览器、脚本化运行真实入口），把「等人点一遍」变成「随时可跑、可重复、可进流水线」。三条要点：跑的是真链路不是替身；渲染要真图形设备（禁软件渲染兜底）；跑完留证据（截图、日志、退出码）并按证据判定，不看「跑完了」这句话。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：无头代跑能覆盖与不能覆盖的场景；证据包要放什么；失败时怎么用可见运行对照复现]</li>
-<li class=""><strong>图示</strong>：图 6-8 无头代跑与人工验收的分工（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：图 6-5 无头代跑与人工验收的分工（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：无头代跑；真图形设备；证据包；退出码判定]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=626--手动-e2e-测试与手动性能测试>6.2.6  手动 E2E 测试与手动性能测试<a href=#626--手动-e2e-测试与手动性能测试 class=hash-link aria-label="6.2.6  手动 E2E 测试与手动性能测试的直接链接" title="6.2.6  手动 E2E 测试与手动性能测试的直接链接" translate=no>​</a></h3>
+<p>有些事机器替不了，必须由人做。手动 E2E 是人真正上手把场景走一遍，看观感、交互、手感与流程是否成立；手动性能测试是在真实设备上看帧率、内存与操作流畅度，体感与数值一起看。这两类测试的产出不是「感觉还行」，而是能被复核的结论，即具体数值与录屏；人被留在流程里，不是作为机器判不了的替补，而是作为最终用户视角的唯一来源。手动测试的结论要写清操作路径，同一条数值在不同路径上的含义不同，缺路径的数值无法复核。手动测试的安排要固定人选的轮换，不同的人手感不同，落进记录时注明是谁走的场景。场景清单按用户路径排，不按功能模块排，模块完整而路径断裂的情况只能从路径上被发现。</p>
+<p>做法要固定：固定场景、固定操作步骤、记录数值与录屏，让结论可回查；场景清单要写明哪些必须人走、为什么机器替不了。人的结论与机器数据冲突时，先加一个探针定位差异来源，不凭印象下结论；冲突本身也是有效信息，它往往指向机器判据覆盖不到的一段。性能一类现象尤其如此，数值达标而体感卡顿，通常要在操作路径上打点才能看出问题在哪一帧、哪一次分配。场景清单不是一成不变的，机器判据补上一条就能划掉一条，人做的事应当越来越少。手动性能测试的数值要与设备、场景、操作路径一起记，缺这三样的帧率没有比较意义。冲突的处置路径写清 3 步，加探针、看数值、给结论，避免下一次再重复一轮口头争论。</p>
+<p>手动与机械两种手段的排布也有次序：能自动判的判据先补上，人只走机器替不了的部分；人的发现再转成新的判据，使下一轮不必再靠人。这样排的好处是人的注意力集中在变的部分，而不是每次从头走一遍全部场景。手动测试的记录表字段与填报口径见电子资料：测试标准。记录表的价值在于可累积，多轮手动测试放在一张表里，数值的漂移比单次的绝对值更有信息。记录表的字段越少越容易被填满，保留场景、步骤、数值与录屏 4 列即可。手动与自动的划分不是一次定死的，每转成一条断言，清单里就少一项人的工作。手动测试的结果与自动化结果并存时，以能被复跑的那一份为准，人给的结论用来解释差异。</p>
 <ul>
-<li class=""><strong>要点</strong>：有些事机器替不了，必须人做：手动 E2E——人真正上手把场景走一遍，看观感、交互、手感与流程是否成立；手动性能测试——在真实设备上看帧率、内存与操作流畅度（体感与数值一起看）。做法要固定：固定场景、固定操作步骤、记录数值与录屏，让结论可回查；人的结论与机器数据冲突时，先加探针定位，不凭印象下结论。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：手动 E2E 的清单怎么定（哪些场景必须人走）；手动性能测试的记录表；体感与数值冲突时怎么处理]</li>
-<li class=""><strong>图示</strong>：表 6-7 手动测试记录表（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：表 6-8 手动测试记录表（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：手动端到端测试；手动性能测试；性能数值口径；录屏与日志]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=627--探针probe>6.2.7  探针（Probe）<a href=#627--探针probe class=hash-link aria-label="6.2.7  探针（Probe）的直接链接" title="6.2.7  探针（Probe）的直接链接" translate=no>​</a></h3>
+<p>探针（Probe）是临时插进代码里的观测点，形式是日志、计数器或计时器，用来回答「这里到底执行了没有、执行了几次、值是多少、花了多久」。探针与断言分工不同，断言回答「行为对不对」，探针回答「事情到底发生了什么」，前者是判定，后者是取证。当一条断言红了而看不出为什么，先加探针看链路；当一个现象只被口头报告过，先用探针把它的发生次数与耗时量出来，再决定是否值得写断言。探针不进入交付，它属于诊断阶段，诊断结束之后留在代码里的观测点应当为零。探针加在哪里由现象决定，现象与哪一段逻辑对应不清楚时，先在入口与出口各加一个。</p>
+<p>探针有 3 条纪律：只观测不改行为，不许用开关改变程序逻辑；临时，用完即删，不留在生产代码里；输出要能一次看全，统一前缀并带上下文，写清谁调用、第几次、耗时多少。日志规范决定探针能不能用，前缀统一才搜得到，字段齐全才读得懂，能回读才不丢证据。生产代码禁读测试开关是同一条纪律的反面红线：程序一旦能感知自己正在被测试，判定就失效了。3 条纪律里最难守的是第二条，临时的东西容易留下来，因此探针的删除与它的添加同样要出现在改动记录里。探针的输出要与正式日志可区分，靠一个统一前缀就够，不必为此引入新的日志框架。</p>
+<p>一个探针的完整生命周期包含加、看、删 3 步：加时写明要回答的问题，避免打出一堆无目标的日志；看时按前缀一次读全，从次数与耗时上直接得到结论；删时清干净，包括临时的计数变量与开关。留下的应当是结论与新增的断言，而不是散落在代码里的日志语句。探针的删除要能被检查，依赖「记得删」的纪律迟早失效。探针的取舍遵循一条，只为当前这个问题服务，问题结束就清理，不预先留作将来可能有用。探针的命名带任务标识，多条探针并行时才不会互相混淆。同一次诊断里的探针数量也要控制，超过几条说明还没定位到该看哪一段。</p>
 <ul>
-<li class=""><strong>要点</strong>：探针是临时插进代码里的观测点（打日志、计数器、计时器），用来回答「这里到底执行了没有、执行了几次、值是多少、花了多久」。三条纪律：只观测不改行为（不许用开关改变程序逻辑）；临时——用完即删，不留在生产代码里；输出要能一次看全（统一前缀、带上下文：谁调用、第几次、耗时）。探针和断言分工不同：断言回答「行为对不对」，探针回答「事情到底发生了什么」。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：一个探针从加到删的完整过程；日志规范（前缀 / 字段 / 回读）；「生产代码禁读测试开关」的红线]</li>
-<li class=""><strong>图示</strong>：图 6-9 探针与断言的分工（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：图 6-6 探针与断言的分工（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：诊断日志规范；探针；只读不改行为；生产代码禁读测试开关]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=628--测试质量与假绿判据>6.2.8  测试质量与假绿判据<a href=#628--测试质量与假绿判据 class=hash-link aria-label="6.2.8  测试质量与假绿判据的直接链接" title="6.2.8  测试质量与假绿判据的直接链接" translate=no>​</a></h3>
+<p>「绿」分 3 层假绿：类型层绿但运行时未定义，测试层绿但测试复刻了实现，汇报层报完成但零正文。3 层的共同点是不检查「跑的是不是目标」。对它们各有判据，断言值是否等于实现缺失时的取值；变异验证是否变红；汇报是否带证据。测试只许观测不许注入，生产代码禁止读测试开关，这两条在此一并归位，因为它们都指向同一件事，判定必须发生在真实行为上。3 层假绿之所以要分开说，是因为处置不同，前两层改测试，第三层改汇报纪律。3 层假绿的检查次序是先看类型、再看测试、最后看汇报，前一层不过，后一层不必做。类型层的问题最容易被放过，因为它在编辑器里是一片红，在测试报告里却是一句通过。</p>
+<p>测试代码本身也有违规项：只测编排层而绕开真实入口、不引入真实文件、读源码做字符串断言、为变绿改断言、已存在测试被改动而不作声明。这些违规项可机器判定，因此被逐条列出、编号成表，与测试一同过闸。为变绿改断言是最需要防的一类，它的动作完全合规、结果完全错误：断言红了，改断言，绿了，问题还在。覆盖率只许不退，不设「必须达到多少」的下限，下限会诱使为凑数写无意义测试，只许不退则保住已有的覆盖面。违规项的清单也要定期清理，从未被命中的违规项同样标记待删，测试质量的治理也受熵增制约。违规项按编号登记，一条对应一个可机器判定的判据，命中即阻断，不靠提醒。</p>
+<p>这几条合起来回答一个问题，即测试结果可不可信。可信度不由通过率给出，而由 3 件事给出：断言能被打红、断言锁的是目标、判定跑的是当前代码。可信度也要按层看，测试层可信而汇报层注水，交付结论仍然不可信；反过来，汇报写得实在而测试全是恒真断言，汇报的实在也只是显得实在。违规项的编号、判据与处置方式见电子资料：测试标准，每条违规项都配一条可机器判定的判据，人工复核时按表逐条勾。可信度不是判一次就完的，新加的断言同样要过这几条，否则防线会随时间被稀释。这套判据与电子资料里的测试标准同一版本，正文只给名称与用途，逐条细则看标准本身。</p>
 <ul>
-<li class=""><strong>要点</strong>：「绿」分三层假绿——类型层绿但运行时未定义、测试层绿但测试复刻了实现、汇报层报完成但零正文。判据：断言值是否等于「实现缺失时的取值」（恒真断言判据）；变异验证——把实现改成最可能的错误写法必须变红、恢复再变绿（先 RED 后 GREEN 要贴出失败字面）；测试只许观测不许注入（生产代码禁止读测试开关）；禁读源码做字符串断言、禁为变绿改断言、已存在的测试被改动必须有声明；覆盖率只许不退、不设「必须达到多少」的下限（避免为凑数写无意义测试）；测试质量也要过闸（一组可机器判的违规项逐条列出）。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：假绿三层各配一个实例；T1~T11 这类测试质量违规项逐条怎么判；「为绿改断言」的反例]</li>
-<li class=""><strong>图示</strong>：表 6-8 测试质量违规项与判据（TODO [需新制]）</li>
-<li class=""><strong>素材</strong>：TODO [素材锚点：测试质量检查；变异验证；回归棘轮；覆盖率回归门禁；恒真断言；假绿三族]</li>
+<li class=""><strong>图示</strong>：表 6-9 测试质量违规项与判据（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：测试质量检查；变异验证；回归棘轮；覆盖率回归门禁；恒真断言；三层假绿]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=63--审核>6.3  审核<a href=#63--审核 class=hash-link aria-label="6.3  审核的直接链接" title="6.3  审核的直接链接" translate=no>​</a></h2>
-<p>审核是测试体系的最后一层，处理机器答不了的那部分：代码审核看「改得对不对」，测试审核看「防线是不是真的」，复审看「上一轮修没修好」。</p>
+<p>审核是测试体系的 L3 层（横跨代码审核、测试审核、复审），处理机器答不了的那部分：代码审核看「改得对不对」，测试审核看「防线是不是真的」，复审看「上一轮修没修好」。机器门禁能给出退出码，却判不了这个改动该不该这样改，也判不了这条断言锁住的是不是目标行为，这两类判断只能交给独立的一轮审核。审核也不是一次性的裁决，意见全修、修完复审、复审到收敛，未出「审核通过」的结论就不许发布，也不许进入下一阶段。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=631--代码审核code-review>6.3.1  代码审核（Code Review）<a href=#631--代码审核code-review class=hash-link aria-label="6.3.1  代码审核（Code Review）的直接链接" title="6.3.1  代码审核（Code Review）的直接链接" translate=no>​</a></h3>
+<p>代码审核属审核层（L3），四层测试体系为 L1 单元、L2 集成、L3 审核、L4 端到端。它由两层组成：机械门禁负责编译与类型检查、门禁脚本、回归棘轮、提交前钩子，这一层的特点是给出退出码，不依赖人的注意力；人工审核负责意图判断，按阻断、必改、建议、关注、规范 5 级给出问题，结论一律全修，修完必复审。两层串行而非并行，机械门禁没过就不必进人工审核，人工审核则不替代门禁，机器能判的事不占人的判断。机械门禁的职责边界也要写清，它只判能被规则写出来的事，判不了的不要勉强塞进脚本。两层之间的交接物是退出码与报告，机械门禁给退出码，人工审核给报告，中间不需要口头补充。</p>
+<p>审核有一条容易被忽略的性质：审核者只读不改稿，每条意见带文件与行号证据，机器绿不等于验收通过。审核者可以由人担任，也可以由没有参与实现的智能体担任，两者受同一条约束，只提意见不动文件。审核的必查项里固定包括性能与内存泄漏 2 段，理由是这两类问题在功能测试里最不容易暴露；被判为「必须修」的问题不许在后续沟通中降级成「已知风险」，降级等于把问题留到线上，而线上发现的代价与改一行代码相差几个量级。只读不改稿这条约束在工具层面也要落实，审核会话只给读权限，比靠纪律可靠。</p>
+<p>人工审核不可省的理由在前面已经出现：机器只能判它被要求判的那些，而「这个改动是不是该这样改」「这条断言锁住的到底是不是目标行为」需要读原文、看意图。这一层还会查机器查不出的东西，比如改动范围是否超出任务说明、注释与实现是否一致、被删掉的守卫有没有替代者。审核标准、问题分级判据、双层分工与复审触发条件见电子资料：审核标准。审核意见要能被逐条核对，编号、位置、判据 3 样齐全，复审才能对着同一条逐项打勾。审核意见的措辞要能落地，指出位置、指出问题、给出方向，缺一样都会让下一轮来回补充。审核意见按分级排列，阻断项在前，建议项在后，读者一眼看出先修哪几条。</p>
 <ul>
-<li class=""><strong>要点</strong>：四层测试体系的 L3（L1 单元 / L2 集成 / L3 代码审核 / L4 端到端）；由两层组成——机械门禁（编译与类型检查、门禁脚本、回归棘轮、提交前钩子）与人工审核（问题分级 🐛🔴🟡🟢📋、结论一律全修、修完必复审）。审核者只读不改稿，每条意见带文件与行号证据；机器绿不等于验收通过。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：机械门禁与人工审核的分工表、问题分级判据、复审触发条件]</li>
-<li class=""><strong>图示</strong>：图 6-4 代码审核双层流程（机械门禁 → 人工审核 → 复审）（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：图 6-7 代码审核双层流程（机械门禁 → 人工审核 → 复审）（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：代码审核标准、复审、问题分级、（审核类）技能]；增量：问题分级 / 全修 / 复审</li>
 </ul>
 <blockquote>
-<p><strong>知识链接</strong>：为什么把代码审核算作测试体系的第四层——测试回答「行为对不对」，审核回答「改得对不对」。</p>
+<p><strong>知识链接</strong>：为什么把代码审核算作测试体系的第三层（L3）——测试回答「行为对不对」，审核回答「改得对不对」。</p>
 </blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=632--测试审核>6.3.2  测试审核<a href=#632--测试审核 class=hash-link aria-label="6.3.2  测试审核的直接链接" title="6.3.2  测试审核的直接链接" translate=no>​</a></h3>
+<p>测试审核审的是测试本身可不可信，而不是再审一遍实现。理由很直接：实现对不对由测试判，测试对不对只能由另一套判据判，如果两者都由同一个人用同一套眼光看，测试里的系统性偏差会被原样放过。测试审核有 6 项检查：断言是否打在真实入口与正确对象上；断言深度是否够，3 档中至少一层落在数据载体或终态；是否把真实消费面打桩成替身；是否越层，该用集成测试却写了端到端；夹具是否读了生产数据；这些断言能不能被证伪。6 项的排序有讲究，先看入口与对象，再看深度与替身，最后看层位与证伪，前一项不成立时后一项没有意义。6 项逐条给结论，不看整体印象，因此测试审核的报告是一张打勾表，而不是一段评语。</p>
+<p>最后一项是总闸，也是前 5 项的目的：一条断言若不能被证伪，它写在哪个入口、打到多深、用不用替身都无关紧要，因为它不设防。测试审核还要看测试是否随实现一起更新，尤其是实现被简化之后，原来锁住行为的断言有没有被保留成空壳；空壳断言比没有断言更难发现，因为它让覆盖率的数字好看。夹具与数据契约也在这一层核，读到生产数据就意味着测试结果随数据漂移，今天的绿明天可能不绿。测试审核不评价代码风格，也不重复功能判断，它的对象始终是这套测试能不能被判为有效。测试审核也会问测试的数量与改动规模是否相称，只加实现不加测试的改动通常在这里被拦下。</p>
+<p>一个典型例子是「断言全对但对象不对」：断言写得很细、数值也对，测的却是替身对象的行为，真实入口那条路径从未被走过。识别这类问题的方法是把断言与真实链路的采样点逐一对照，对不上的标出来问清楚。测试审核与 6.2.2 的断言下沉是同一件事的两个面，下沉解决断言放在哪一层，测试审核检查它有没有真的落在那。审核清单的 6 项与对应判据见电子资料：测试标准。测试审核的记录随报告留档，同一份测试被审过几轮、每轮改了什么，可以逐轮对上。留档与结论一起走，审核报告不覆盖上一轮，改动的来路才查得清。</p>
 <ul>
-<li class=""><strong>要点</strong>：测试审核审的是「测试本身可不可信」，不是再审一遍实现：断言是否打在真实入口与正确对象上、断言深度是否够（调用点 / 数据载体 / 终态至少一层落在后两者）、是否把真实消费面打桩成替身、是否越层（该用集成却写了端到端）；并核对上一条：这些断言能不能被证伪。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：测试审核清单（入口 / 对象 / 深度 / 替身 / 层位 / 可证伪性 六项）；一个「断言全对但对象不对」的例子]</li>
-<li class=""><strong>图示</strong>：表 6-9 测试审核清单（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：表 6-10 测试审核清单（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：测试审核；断言下沉；断言深度三档；夹具禁读生产数据]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=633--复审>6.3.3  复审<a href=#633--复审 class=hash-link aria-label="6.3.3  复审的直接链接" title="6.3.3  复审的直接链接" translate=no>​</a></h3>
+<p>复审是独立的一轮：换人，或者换一个会话，审「修完的版本」，不复用上一轮的人。独立性是复审成立的理由，上一轮的审核者容易沿着自己原来的判断去读修订结果，把没改到位的地方读成已经改好；换一个执行者，判断的起点回到原文而不是上一轮的结论。复审只看改动差异与实跑结果，不看作者的自述，自述在复审里只作为定位改动的线索，不作为结论的依据。作者自述留在报告里也不多余，它能提示改动意图，只是不能替代证据。换会话还有一个作用，会话里留下的中间推理也一起换掉，避免沿旧思路继续推。复审安排的时点也要固定，修完即复审，不留「下次一起看」的窗口。</p>
+<p>复审要做 3 件事：重跑机器门禁；逐条核对上一轮意见是否真改、改的位置对不对；检查修复本身有没有引入回归，若引入，当轮重新计 0。重新计 0 的意思是修复引入的新问题算本轮问题，不能因为上一轮的问题已经改了而抵消。同一份修复反复改不对时，复审要回头看「上一次被推翻的假设」，多数时候错的不是修法，而是对根因的判断，这时应当重新取证而不是再改一版。逐条核对时要区分已改与改对了，位置改了而判据没跟上，下一轮仍然会红。核对上一轮意见时用同一套编号，编号对不上说明报告整理有误，先修报告再判内容。3 件事的次序是先门禁、再逐条、后回归，门禁没有重跑，逐条核对就没有意义。</p>
+<p>复审的产出仍是一份报告，写法与首审一致，只是对象从完整改动变成改动差异，因此报告要能看出 3 层的区分，哪些意见已闭合、哪些仍未闭合、哪些是新出现的问题。复审不可省，是因为它同时是审计链的一环，每轮报告留档之后，一个改动从提出到通过的全过程可以回查，而不可回查的通过等于没有通过。复审报告与首审报告用同一套分级，前后对照就能看出哪一类问题反复出现。留档按轮次编号，r1、r2 依序排开，编号与审核对象的对应关系写在报告头部。复审通过之后才写收敛记录，收敛记录写清连续 2 轮零新问题分别对应哪两份报告。</p>
 <ul>
-<li class=""><strong>要点</strong>：复审是独立的一轮：换人（或换会话）审「修完的版本」，不复用上一轮的人。复审只看 diff 与实跑，不看作者的自述；要重跑机器门禁、逐条核对上一轮意见是否真改；修复若引入回归，当轮重新计 0。同一份修复反复改不对时，复审要回头看「上一次被推翻的假设」。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：复审看什么（改动差异 / 门禁重跑 / 上轮意见逐条）；复审报告怎么写；推翻上一轮假设的实例]</li>
-<li class=""><strong>图示</strong>：图 6-10 审核 → 修 → 复审循环（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：图 6-8 审核 → 修 → 复审循环（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：复审；独立会话；复审不可省；改动差异复核]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=634--审核循环到收敛>6.3.4  审核循环到收敛<a href=#634--审核循环到收敛 class=hash-link aria-label="6.3.4  审核循环到收敛的直接链接" title="6.3.4  审核循环到收敛的直接链接" translate=no>​</a></h3>
+<p>审核流程是循环而不是一锤子：审核报问题，按阻断、必改、建议、关注、规范 5 级分级，结论一律全修，随后复审，仍有问题则再修再复审，不设固定轮次上限。设上限的副作用是催生「这一轮先放过去」的处置，把问题推到线上；循环也不等于无限循环，它需要一个明确的停止条件，否则审核会变成拖延交付的手段。循环里还要有超时处置，长期没有闭合的问题升级为范围收敛，而不是一直挂在待修里。每一轮都要报出本轮的 3 个数量，报了几条、修了几条、还剩几条，数量可见，收敛才谈得上。循环的每一轮都要有一定成本，因此报出的问题要合并同类，不把同一个问题拆成 5 条占满篇幅。</p>
+<p>收敛是停止条件：连续 2 轮复审零新问题即停，用来防止无限复审；条数上取连续 2 轮而不是 1 轮，是因为一轮无新问题可能是抽样不足，连续 2 轮才说明这一面已经看完。没出「审核通过」的结论就不许发布，也不许进入下一阶段；每轮报告单独留档，按轮次编号，不覆盖上一轮，使收敛过程本身有记录。「审核通过」这句结论要写明通过的范围，审了哪一轮、看了哪些差异，缺了范围限定，后续改动可以援引它。停止条件的存在让「再修一轮」有了边界，也让接受交付的一方有据可依。发布前的最后一次审核结论，要能指向具体的改动版本，否则通过的范围说不清。</p>
+<p>「全修」与「挂起」的边界要写清：判为必须修的当轮修；确实不属于本次范围的，写清由谁在何时处理，不能以挂起代替修复。这个边界决定了循环会不会变成互相拖延，因为挂起项没有责任人时，它的实际结果就是永久不做。审核循环与 6.4 的常驻流程配合，每日反思与定期机制审核把反复出现的问题与失效的判据带回来，下一轮的审核标准因此变严，而不是每轮重新开始。这套循环不只用于代码，规则、技能与测试标准的修订同样走审核、复审、收敛，只是分级与判据换成对应那一套。常驻流程把每一轮的结论带回来，下一轮的判据因此更密，而审核的判据本身也走同一套治理。</p>
 <ul>
-<li class=""><strong>要点</strong>：审核流程是循环而不是一锤子：审核报问题（按 🐛🔴🟡🟢📋 分级）→ 结论一律全修 → 复审 →（仍有问题）再修再复审，不设固定轮次上限。收敛是<strong>停止条件</strong>：连续 2 轮复审零新问题即停，用来防止无限复审；没出「审核通过」的结论就不许发布、也不许进入下一阶段。每轮报告单独留档（r1 / r2/ …）不覆盖。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：问题分级判据；「全修」与「挂起」的边界；收敛判据怎么写；每轮报告留档的命名规则]</li>
-<li class=""><strong>图示</strong>：表 6-10 审核问题分级与处置（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：表 6-11 审核问题分级与处置（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：审核标准；问题分级；复审到收敛；每轮报告留档]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=64--知识管理与记忆>6.4  知识管理与记忆<a href=#64--知识管理与记忆 class=hash-link aria-label="6.4  知识管理与记忆的直接链接" title="6.4  知识管理与记忆的直接链接" translate=no>​</a></h2>
-<p>讲「做完怎么沉淀」——决策、技能、Token / 上下文、记忆架构如何让经验可复用。</p>
+<p>这一节讲「做完怎么沉淀」：决策、技能、Token 与上下文、记忆架构如何让经验可复用。没有沉淀，同一个问题会在下一个任务里重新出现，智能体每一轮都要从零理解一遍相同的约束；有了沉淀，上一轮的判断就是下一轮的起点。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=641--决策记录adr>6.4.1  决策记录（ADR）<a href=#641--决策记录adr class=hash-link aria-label="6.4.1  决策记录（ADR）的直接链接" title="6.4.1  决策记录（ADR）的直接链接" translate=no>​</a></h3>
+<p>上位原则是 All in Files，即一切决策落进文件，需进入文件的内容分 5 类（TODO [数据缺失：五类内容未列名]）。这条原则针对的是决策只在对话里说过的情形：说过的约束在下一轮上下文里会消失，落到文件里才可以被检索、被引用、被检查。在这条原则之下，架构决策记录（Architecture Decision Record，ADR）是记录「为什么这么做」的载体，它的用途有 3 类：重构成因、机制决策、规则失效记录。3 类用途对应 3 种读者，做重构的人读重构成因，改机制的人读机制决策，治理规则的人读失效记录。</p>
+<p>ADR 的模板有 4 项：原话、背景与实证、规则内容、落地位置。原话保证决策可追溯到提出的那句话而不是转述，转述会在几轮之后失真；背景与实证写清当时的现象与证据，使后来者能判断结论是否还成立；规则内容是其中可执行的那一条；落地位置指向规则文件、脚本或技能，缺这一项，决策就只是一份感想。4 项里最常被略过的是落地位置，缺了它，后来者找不到规则文件，只能凭理解重做一遍。4 项按顺序写，没有原话的决策先追问原话，追问出来的往往才是真正的约束。模板里的背景与实证要写到能被别人复现的程度，只有结论没有过程，下一轮无从判断它是否还成立。</p>
+<p>第 3 类用途值得单说：ADR 不只记「加了什么规则」，也记「哪条规则为什么没生效」，例如规则在册而执行方找不到，或者脚本替人做了判断，导致同一个问题被重复派工。这类记录是规则治理的负样本，价值不低于正样本，因为正样本说明哪些做法有效，负样本说明规则在哪个环节失效；它也是 6.1.2 规则治理的输入端（样例见电子资料：图表与示例）。失效记录还提供了一个反向入口，从哪条规则没生效去查执行链条，通常比从规则清单往下查更快。失效记录的读者是下一个改规则的人，写清失效环节比写清责任人更有用。决策记录按月归档，同一主题的记录放在一起，后来者读到的是过程而不是结论。</p>
 <ul>
-<li class=""><strong>要点</strong>：先立 All in Files 上位原则（一切决策落文件）与需进入文件的五类内容，作为架构决策记录（Architecture Decision Record，ADR）之前的上位框架；再讲 ADR 的三类用途（重构成因 / 机制决策 / 规则失效记录）与模板（原话 / 背景与实证 / 规则内容 / 落地位置）；第三类用途为增量新增——ADR 不只记「加了什么规则」，也记「哪条规则为什么没生效」（规则在但执行方找不到、脚本替人判断导致同一问题被重复派工），是规则治理的负样本。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：五类内容逐条（大纲未列名）；ADR 模板逐项示例；All in Files 转述与出处]</li>
 <li class=""><strong>图示</strong>：TODO [图表：ADR 三类用途与模板待排图]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：决策记录总库（决策记录目录）；停实现会话 ADR；编码铁律 ADR；All in Files（转述 + 注明出处）；增量：规则失效记录；多轮修复中间错误代码须还原决策；自动修复停用决策]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=642--技能skill固化流程>6.4.2  技能（Skill）固化流程<a href=#642--技能skill固化流程 class=hash-link aria-label="6.4.2  技能（Skill）固化流程的直接链接" title="6.4.2  技能（Skill）固化流程的直接链接" translate=no>​</a></h3>
+<p>技能是经验固化后的形态，有 7 项构成（TODO [数据缺失：7 项构成未列名]）。是否值得固化，要看 3 重判断：这类问题会不会再发生；处理方式有没有可复用的结构；固化后的结果能不能被检查。3 条都成立才写成技能，只有前两条的写成笔记，第 3 条不成立的说明尚未找到判据，先记下来观察。固化的循环是执行 → 检查 → 定位 → 修正 → 写回 → 复验，归因分 4 类（TODO [数据缺失：四类归因未列名]）。三重判断的作用是省下写技能的时间，不值得固化的经验写成三行笔记就够。技能写完之后要能被检索到，检索不到的技能等于没写，因此命名与索引同样属于固化的一部分。</p>
+<p>反思当轮落地：反思列出的每一条都要在本轮执行，改技能、建条目、写记忆、改规则；只写「建议后续」即视为反思未完成，因为下一轮的注意力会被新任务占走。另一条是发现即固化：问题当轮进技能与机制，改了机制脚本必须当轮提交，否则隔离工作区里拿不到，等于没改。反思的力度要分场合，同类问题反复出现时收紧判据，一次性问题则放手、只记笔记；技能过胖则拆分。反思当轮落地与发现即固化是同一条纪律的两端，前者防止反思停在纸面，后者防止改动停在本地。拆分的判据是看一份技能是否装着两件互不相关的事，装了两件的拆开，互相依赖的留着。</p>
+<p>机制本身也会腐化，失效形态有 4 类：门禁只增不减；同一编号被复用；死引用，引用的判据或规则已不存在；扫描盲区，被忽略规则隐藏的配置与钩子对扫描不可见。4 类的共同特征是「表面都在」，所以技能库也要被体检，体检问的是「里面每条指向还在不在、还在的是不是还在起作用」。7 项构成与归因表的逐条内容（样例见电子资料：图表与示例）。4 类腐化都能用一条检查发现，只增不减查数量，编号复用查重，死引用查路径，扫描盲区查忽略规则。体检可以借判定判据逐条问，它还在吗、还起作用吗，答案落进记录。腐化四类之间并不独立，死引用多是编号复用留下的，扫描盲区多是忽略规则越写越宽造成的。</p>
 <ul>
-<li class=""><strong>要点</strong>：讲技能的 7 项构成与三重固化判断（会不会再发生 / 有无可复用结构 / 结果能否被检查）；给「执行 → 检查 → 定位 → 修正 → 写回 → 复验」循环与四类归因；再讲反思自动落地（何时收紧、何时放手）与胖技能拆分。增量补两条硬规：反思当轮落地（反思列出的每一条都要本轮执行——改技能、建条目、写记忆、改规则，只写「建议后续」即反思未完成）、发现即固化（问题当轮进技能与机制，改了机制脚本必须当轮提交，否则隔离工作区拿不到等于没改）；并补一面反例：机制也会腐化，失效形态有四类——门禁只增不减、同一编号被复用、死引用、扫描盲区（被忽略规则隐藏的配置与钩子对扫描不可见）。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：7 项构成与四类归因逐条（大纲未列名）；反思收紧 / 放手的界线；胖技能拆分判据]</li>
-<li class=""><strong>图示</strong>：图 6-5 技能固化循环（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：图 6-9 技能固化循环（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：技能自我反思；反思升级；反思自动落地；胖技能拆分；技能修改权；规则落地四件套；增量：反思当轮落地；发现即固化；机制腐化四类失效形态]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=643--token-优化>6.4.3  Token 优化<a href=#643--token-优化 class=hash-link aria-label="6.4.3  Token 优化的直接链接" title="6.4.3  Token 优化的直接链接" translate=no>​</a></h3>
+<p>上下文要给得刚好：信息不足时模型只能猜，信息过量时有效信号被噪声淹没。渐进式披露是这条原则的做法，先给骨架，需要时再取细节，它把本节从「省 Token」升格为上下文工程：省的是重发的量，保的是判断的质量。长会话要拆 session，既因为上下文越长每次调用重发的成本越高，也因为无关历史会把判断带偏；拆的判据是任务是否已经换了一件事。渐进式披露的尺度是够用即止，先给判据不给全文，需要时再取一段，成本随取用而增，不随预备而增。拆 session 之后要留一份交接摘要，否则下一段会话又要从零取上下文，省下的又花回去。</p>
+<p>监控本身也是成本：一次轮询会把整个上下文重发一遍，量级在数万 token，因此等待只走后台等待加完成通知的唤醒，看护脚本与定时唤醒一律废弃。成本纪律还有几条：单回合工具调用设上限；连续同类查询合并成一条；先量后读，拿到摘要再决定读哪一段；优先复用现成脚本；不重派，同会话续推。这几条的共同点是先估成本再动作，而不是做完再看花了多少。这几条纪律写下来是为了让成本可预期，智能体不会因为时间富余而少花钱，只会因为没人设限而多花钱。成本的上限要写在任务说明里，写清了才知道什么时候该停。先量后读还有一层意思，先看摘要的规模再决定读全文，读之前就知道成本。</p>
+<p>记忆一侧的口径是：上限可配，健康线按生效上限的 80% 计算；批量写为原子操作；压缩前后指针数相等。最后一条来自一次反例，记忆压缩脚本曾把指针压丢，条目还在而指向已经失效，这类损失不易察觉，因而要用指针数相等这样一条机械判据盯住。上限可配的意义在于健康线随之上移，而不是换一套口径。记忆与上下文是一件事的两端，上下文决定这一轮给什么，记忆决定下一轮还能取回什么。上下文与记忆的口径要写进操作手册，否则每次拆会话都凭当时的感觉决定。记忆条目的写法同样影响成本，一条一行结论加指针，比整段抄录更容易被检索到。</p>
 <ul>
-<li class=""><strong>要点</strong>：用渐进式披露（信息不足 → 猜测；信息过量 → 噪声）把本节从「省 Token」升格为上下文工程；讲长会话拆 session，并点明监控本身也是成本（轮询 vs 脚本等待）；反例是记忆压缩脚本的 Bug。增量给出实证：一次轮询会把整个上下文重发（数万 token 量级），故等待只走后台等待加完成通知的唤醒，看护脚本与定时唤醒一律废弃；成本纪律为单回合工具调用设上限、连续同类查询合并成一条、先量后读、优先复用现成脚本、不重派（同会话续推）；记忆侧补「上限可配 + 健康线按生效上限的 80% 计 + 批量写为原子操作 + 压缩前后指针数相等」。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：拆 session 的判据；轮询与脚本等待的成本对比；记忆压缩脚本 Bug 的复盘]</li>
-<li class=""><strong>图示</strong>：图 6-6 知识沉淀 / 分层记忆架构图（TODO [需新制]）</li>
+<li class=""><strong>图示</strong>：图 6-10 知识沉淀 / 分层记忆架构图（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：Token 审计；五层记忆架构；记忆检索；记忆压缩脚本 Bug；增量：轮询成本实证；成本纪律；记忆上限与水线治理]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=644--套餐与免费模型的-token-控制>6.4.4  套餐与免费模型的 Token 控制<a href=#644--套餐与免费模型的-token-控制 class=hash-link aria-label="6.4.4  套餐与免费模型的 Token 控制的直接链接" title="6.4.4  套餐与免费模型的 Token 控制的直接链接" translate=no>​</a></h3>
+<p>免费模型要治理的是状态而不是选型：无响应的判定收紧为有限次重试，状态落成文件，并限时自动恢复（24 小时窗口）；额度耗尽属于硬信号，按关键词识别后立即切换，不等重试；出现异常或零产出时先查余额再判卡死，避免静默失败。把这几种情形分开处理的原因在于它们的处置相反，无响应应当有限重试，额度耗尽应当立即切换，混成一类就会在一种情形上白等、在另一种情形上白试。关键词清单要维护，服务方的提示措辞会变，清单到期不更新，硬信号就会被误判成普通异常。判定收紧之后，误判的成本从「等很久」变成「多试一次」，这是有限次重试的意义。切换之后要留一条记录，切入的是哪个模型、什么时刻、因为什么信号，事后才查得出频率。</p>
+<p>状态文件化带来两个好处：一是同一状态在多会话之间共享，不会每个会话各自试一遍；二是限时恢复，24 小时窗口过去自动回到可用，避免一次误判让某个模型永久退出。与 3.1.2 的分工是，3.1.2 讲何时切换，属选型纪律；本节讲怎么判定、怎么恢复。状态文件的字段与恢复判定、额度耗尽的关键词清单（样例见电子资料：图表与示例）。免费模型的可用性随时间变化，状态文件比经验可靠，判断以文件为准。状态文件里的时间戳要能被核对，判定与恢复都据此计算，不靠记忆。切换动作要自动完成，等确认的切换在无人值守时段等于没切换。</p>
 <ul>
-<li class=""><strong>要点</strong>：本节主持免费模型的状态治理：无响应（俗称「挂」）的判定收紧为有限次重试，状态文件化并限时自动恢复（24 小时窗口）；额度耗尽属硬信号，按关键词识别后立即切换、不等重试，异常或零产出先查余额再判卡死，避免静默失败。3.1.2 只讲何时切换（选型纪律），本节讲怎么判定、怎么恢复。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：状态文件的字段与恢复判定；额度耗尽关键词清单；与 3.1.2 的分工（3.1.2 讲切换判断，本节讲判定与恢复）]</li>
 <li class=""><strong>图示</strong>：TODO [图表：本小节不排图（纯操作说明）；若第二遍需配图，候选为状态文件与恢复判定示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：免费模型状态化与 24 小时自恢复；无响应判定收紧；额度耗尽识别（3.1.2 只作选型回指）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=645--资料的自主学习与沉淀>6.4.5  资料的自主学习与沉淀<a href=#645--资料的自主学习与沉淀 class=hash-link aria-label="6.4.5  资料的自主学习与沉淀的直接链接" title="6.4.5  资料的自主学习与沉淀的直接链接" translate=no>​</a></h3>
+<p>资料有 3 条用法，都属自主学习的路径：把规格与资料交给智能体，让它据此搭建相关机制、改进工作流（回指 5.2.1 与 5.2.4）；把抓取到的资料总结成笔记，便于日后查阅与检索；把资料作为算法实现的参考资料，对应案例第 7 章与第 8 章。3 条路径的共同前提是资料先经过整理，原始的网页与文档既不能被引用，也不能被检索。整理的方式决定了这些资料能不能被复用，摘要、要点与可检索的条目，比整篇存下来有用得多。抓取与总结要留出处，缺出处的笔记无法被引用，也就无法进正文。资料的处理顺序是先摘录再归类，摘录保留原文，归类按章按节，两步分开做，质量比一次整理稳定。</p>
+<p>3 条路径的产物形态不同：第一条产出机制、脚本或技能，进规则与技能库；第二条产出笔记，进笔记库并配索引；第三条产出实现方案与对照说明，进案例章节。共同的分界是资料只作参考，判断与取舍留给人，模型可以照资料实现，但不替人决定照哪份资料实现。从资料到机制那条路径最容易被低估，它产出的不是知识而是能力，机制挂在流程上，下一次执行自动带上。3 条路径的产出都要有落点，落点不清的产出等于没产出，因为下次取不回来。3 条路径都要有回指环节，笔记指向用它的章节，机制指向产生它的规格，案例指向引用的资料。3 条路径都可以从一个来源开始，同一份资料既产出笔记，也可以产出机制与实现方案。</p>
 <ul>
-<li class=""><strong>要点</strong>：三条子内容——① 把规格 / 资料丢给智能体，让它搭建相关机制、改进工作流（回指 5.2）；② 抓取资料并总结成笔记，便于查阅；③ 作为算法实现的参考资料（对应案例第 7 / 12 章）。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三条路径各给一个操作步骤与产出物形态]</li>
 <li class=""><strong>图示</strong>：TODO [图表：本小节不排图（三条子路径以文字说明即可）；若第二遍需配图，候选为资料 → 笔记 → 机制三路径示意]</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：把资料丢给智能体学习]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=65--课堂案例为一个小功能建立规格并完成测试>6.5  课堂案例：为一个小功能建立规格并完成测试<a href=#65--课堂案例为一个小功能建立规格并完成测试 class=hash-link aria-label="6.5  课堂案例：为一个小功能建立规格并完成测试的直接链接" title="6.5  课堂案例：为一个小功能建立规格并完成测试的直接链接" translate=no>​</a></h2>
-<p>以一个小功能为例走一遍「规格 → BDD → 回归」的小闭环，让学生看到规格如何变成测试、测试如何成为交付证据。</p>
+<p>以一个小功能为例走一遍「规格 → BDD → 回归」的小闭环，让学生看到规格如何变成测试、测试如何成为交付证据。功能刻意选得小，是为了让这个闭环能在一次课内走完，且每一步都能在浏览器里看到结果。本节与 5.3 同一体例，每一步都标清动作属于人、调度智能体还是代码智能体。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=651--功能选择与规格编写>6.5.1  功能选择与规格编写<a href=#651--功能选择与规格编写 class=hash-link aria-label="6.5.1  功能选择与规格编写的直接链接" title="6.5.1  功能选择与规格编写的直接链接" translate=no>​</a></h3>
+<p>第一步由人完成：选功能。选功能的尺度是一次改动、一条可判定结果、一次能看到的反馈，例如一个把输入校验结果显示出来的小功能。功能选得过大，闭环走不完；选得过小，又看不出规格与测试的对应，因此「一次改动」这条尺度比「简单」更可操作。功能选定时把谁来做、做在哪、怎么看结果 3 件事写在同一段里，后面写规格就不必再补前提。尺度宁小勿大，一个能在半小时内跑完闭环的功能，胜过 3 个只讲清一半的功能。把功能的边界写进第一段，读者先知道这次做什么、不做什么，再看规格才不会越读越偏。功能与验收口径一起写，避免规格写完了才发现没有可观察的结果。</p>
+<p>第二步由调度智能体完成：写规格。规格要写成可判定的形式，逐条列出输入、期望输出与验收口径，并说明为什么必须先写成文件：写的时候发现没说清，比跑的时候才发现代价小得多。规格的每一条都应当能被回答「怎么算通过」，答不上来的条目要改写成能被回答的形式。规格的条数控制在 3 到 5 条，超过这个数，课堂时间不够逐条对齐，少于 2 条又看不出判定。规格里不写「尽量」「友好」这类无法判定的词；它们写进去，测试就无从下手，只能靠人再看一遍。</p>
+<p>规格写完由人确认，再由调度智能体把每条验收口径标注为可自动判定或需人看，前者进测试，后者进手动验证清单，这一步决定了后面的测试能不能替人回答。案例所需的小功能素材、规格样例与可上手的入口随素材一并补齐（TODO [课堂案例可上手：6.5 的小功能素材、规格样例与分步入口待补]）。两条清单在运行之后还要对一次，自动判定的通过条数与手动清单的勾选条数合起来，才是这一次的验收结论。规格与验收表用同一份文字，避免两份文档各写一遍而出现第三种口径。待补的部分留空并标出，不含糊过去，读者与后续写作者都能看出缺什么。</p>
 <ul>
-<li class=""><strong>要点</strong>：选一个够小的功能，写出可判定的规格（Specs）与验收口径，说明规格为什么必须先写成文件。</li>
 <li class=""><strong>展开方向</strong>：TODO [案例：6.5 课堂案例待兄弟补充真实小功能素材与规格样例]</li>
 <li class=""><strong>图示</strong>：TODO [图表：案例流程图待出稿]</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：6.5 案例素材待兄弟补充]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=652--测试编写与运行>6.5.2  测试编写与运行<a href=#652--测试编写与运行 class=hash-link aria-label="6.5.2  测试编写与运行的直接链接" title="6.5.2  测试编写与运行的直接链接" translate=no>​</a></h3>
+<p>第三步由调度智能体完成：写测试。测试编写从规格的验收口径逐条对齐：一条口径对应一条集成测试，断言打在真实入口与真实对象上，对齐采样点而不是对齐函数。对齐的意思是验收看哪一处输出，断言就落哪一处，而不是落在最近的函数返回值上。写完断言先读一遍，读起来像在复述实现，说明它测的是写法而不是行为，需要回到规格重写。用例命名带上规格编号，跑失败时从报错信息就能回到哪一条口径。断言写在真实入口上，这一条决定了后面测试审核的第一项能不能过。</p>
+<p>第四步由代码智能体完成。运行按 RED → GREEN 走通，先让断言失败，再改实现让它通过，两次的输出都要保留下来，报告里按时间顺序贴出。首轮若因环境或依赖而失败，那不是 RED，要重跑一次直到失败的原因落在断言上。断言的字面输出要留原样，不改写成好看的话，字面本身是判断断言方向对不对的依据。环境依赖造成的失败单独记一处，不与断言失败混在同一个结论里。</p>
+<p>断言的方向由人照着规格原话核一遍，尤其注意「不得」「至少」这一类限定；方向反了的断言同样能绿，而它锁住的是另一条规则。测试通过之后再回看断言深度，确认至少一层落在数据载体或终态。案例的用例与 RED → GREEN 记录待补。测试文件与规格文件的编号一一对应，几号口径写几号用例，回查时代码与文档能互相指。测试跑完再看一遍断言表，把这次新增的判据补进去，下一次同类功能可以直接复用。方向与深度这 2 项检查写在用例旁边，下一轮改这条用例的人会先看到。</p>
 <ul>
-<li class=""><strong>要点</strong>：把规格落成一条集成测试（BDD），按 RED → GREEN 跑通，并让断言对准规格里的验收口径。</li>
 <li class=""><strong>展开方向</strong>：TODO [案例：测试用例与 RED → GREEN 记录待兄弟补充]</li>
 <li class=""><strong>图示</strong>：复用 6.5 流程图（TODO [可复用]）</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：6.5 案例测试记录待兄弟补充]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=653--回归验证与小结>6.5.3  回归验证与小结<a href=#653--回归验证与小结 class=hash-link aria-label="6.5.3  回归验证与小结的直接链接" title="6.5.3  回归验证与小结的直接链接" translate=no>​</a></h3>
+<p>第五步由调度智能体完成：回归与取证。回归验证跑一次基线比对，看新增失败是否为零、基线是否只减不增；再留下交付证据，包括命令、退出码、截图或实跑输出字面。证据要能回查，按同一步骤复现同一个结果。回归跑完把 3 个数字写进结论，新增失败几项、消失的失败几项、基线条数变了多少，缺一项都不完整。交付证据打包成一份材料，命令、输出、截图与结论同在一处，接收方不必自己拼。交付证据里的截图取关键那一帧，整段录屏留给手动测试的记录。</p>
+<p>第六步由人完成：验收。这一步的意义在于把「我改好了」换成「改动前后都跑了，两次结果如下」，规格、测试、证据三者的对应关系到此闭合。回归若发现新增失败，处置回到 6.1.5 的口径，整批回退再重做，而不是就地再改一版。课堂复盘停在判据上，不停在结论上，结论会随版本过期，判据可以带走。回退与重做要留下新的取证，同一处改动第二次做对，也应当留下一次干净的记录。</p>
+<p>小结落在闭环上：规格给出可判定口径，测试把口径固定下来，证据以实跑结果收口。可迁移的判据是 3 条，规格里每句话都能被判真假，每条断言都能被打红，每份交付结论都带证据。案例的回归结果与交付证据待补。3 条判据与 6.2.1 的 3 条底线指向同一件事，只是前者用在教学流程里，后者用在测试标准里。课堂收尾时请读者复述这 3 条判据，能复述出来才算把这一节带走。</p>
 <ul>
-<li class=""><strong>要点</strong>：跑一次回归并留下交付证据；小结「规格 → 测试 → 证据」的闭环与可迁移的判据。</li>
 <li class=""><strong>展开方向</strong>：TODO [案例：回归结果与交付证据待兄弟补充]</li>
 <li class=""><strong>图示</strong>：复用 6.5 流程图（TODO [可复用]）</li>
 <li class=""><strong>素材</strong>：TODO [素材缺口：6.5 案例回归记录待兄弟补充]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=66--本章小结>6.6  本章小结<a href=#66--本章小结 class=hash-link aria-label="6.6  本章小结的直接链接" title="6.6  本章小结的直接链接" translate=no>​</a></h2>
-<ul>
-<li class="">规范线：规格、编码规则（四层）、任务说明给流程立规矩；规则要治理，只加不减会熵增。</li>
-<li class="">测试线：单元 → 集成（BDD）→ E2E 两层回归，配合规格驱动 → 测试驱动 → 验证驱动三层链，让「做到」可判定。</li>
-<li class="">沉淀线：决策记录、技能固化、Token 与记忆管理让经验可复用，与第 5 章流程咬合成闭环；全章以「自报通过 ≠ 真通过」收束——交付只认证据。</li>
-</ul>
+<p>规范线是一条由宽到窄的收束：规格回答「做成什么、凭什么算做到」，编码规则回答「怎么写、谁能做什么」，任务说明回答「这一次改哪里、验收看哪几条」。规范不是写完就结束的东西，规则要按命中率治理，只加不减必然熵增；不能变成门禁的规则，也就不能指望它被稳定执行。3 层规范与 4 层编码规则、四层测试体系、3 层驱动链，构成这一章的主干。</p>
+<p>测试线把「做到」变成可判定：单元测试锁住断言的可证伪性，集成测试从真实入口走真链路，端到端只验证修复成功与兜底定位，渲染测试与无头代跑补上它们覆盖不到的部分，手动测试与探针处理机器答不了的观感与取证。纵向是 L1 单元 / L2 集成 / L3 审核 / L4 端到端的分级，横向是规格驱动 → 测试驱动 → 验证驱动 3 层链，发布以审核通过为收口。测试的存在不等于防线的存在，只有能被打红的断言才算防线。</p>
+<p>沉淀线让经验可复用：决策记录留住「为什么」，技能固化留住「怎么做」，Token 与记忆管理决定「什么能带进下一轮」。全章以「自报通过 ≠ 真通过」收束，交付只认证据，而证据来自能被打红的断言、能重跑的命令与能回查的产物路径。规范、测试、沉淀 3 条线彼此咬合，也与第 5 章的七节点流程咬合成闭环，交给第 7 章的是判据而不是结论。</p>
+<p><strong>本章电子资料</strong>：编码规则（四层规则条目，含职责边界层）、测试标准（L1<del>L4 分层、无效断言判据与测试质量违规项）、审核标准（问题分级、双层分工与复审触发条件）、任务说明模板、汇报模板、门禁与问题库清单（判据登记五要素与问题库字段），以及图表与示例（本章 10 张图与表 6-2</del>表 6-11 的底稿）。规则类给要照着立规矩的读者，图表类给对照正文看图的读者；名称与附录 A.2 一致，随本书配套仓库按章发布。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章-todo-与待补清单>本章 TODO 与待补清单<a href=#本章-todo-与待补清单 class=hash-link aria-label="本章 TODO 与待补清单的直接链接" title="本章 TODO 与待补清单的直接链接" translate=no>​</a></h2>
-<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>6.1.1 / 6.4<td>待兄弟确认<td>「Vibe Thinking」二次引用待回溯原始出处（保持待回溯状态）<td>大纲 §五 待确认<tr><td style=text-align:center>2<td>6.4.2<td>素材锚点<td>一项构建引导类技能名未核实（技能库待核实）；同批未核实技能名本章未引用，后续若要引用须先核实<td>大纲 §五 未核实技能名<tr><td style=text-align:center>3<td>6.5<td>案例<td>课堂案例（规格 → BDD → 回归小闭环）待真实小功能素材<td>大纲 §五 待兄弟补充<tr><td style=text-align:center>5<td>6.4.1<td>数据缺失<td>All in Files 需进入文件的「五类内容」未列名<td>大纲 6.4.1<tr><td style=text-align:center>6<td>6.4.2<td>数据缺失<td>技能 7 项构成、四类归因、反思收紧 / 放手的判据未列条目<td>大纲 6.4.2<tr><td style=text-align:center>7<td>6.1.2<td>数据缺失<td>「按季度审视规则命中率」的审视口径、「从未拦截有效 Bug」的判定方式待补<td>大纲 6.1.2<tr><td style=text-align:center>8<td>6.1.1 / 6.2 / 6.4<td>素材锚点<td>SDD / VDD / All in Files / 渐进式披露 / Harness 一律转述 + 注明出处，出处简称待统一<td>大纲 §五（引用尺度）<tr><td style=text-align:center>9<td>6.1.3<td>素材缺口<td>issue 模板字段与填写示例待补<td>大纲只给「issue 驱动 + 模板」名目<tr><td style=text-align:center>10<td>6.2.3<td>素材缺口<td>两层回归编排顺序表、断言下沉映射示例待补（原「1:1 映射」口径已改写为断言下沉）<td>大纲 6.2.3 + 增量 6.2.3<tr><td style=text-align:center>11<td>6.2.1<td>图表<td>表 6-4 无效（恒真）断言判据表待新制<td>大纲 图表规划<tr><td style=text-align:center>12<td>6.1.2<td>图表<td>图 6-1 四层编码规则体系图、表 6-2 规则治理命中率审视表待新制；表 6-3 人机双方红线表可复用（职责边界规则文件）<td>大纲 图表规划（图号、表号按正文顺序重排）<tr><td style=text-align:center>13<td>6.2.2<td>图表<td>图 6-2 三层驱动链、图 6-3 四层测试体系图待新制<td>大纲 图表规划<tr><td style=text-align:center>14<td>6.2.8 / 6.4.2 / 6.4.3<td>图表<td>图 6-4 代码审核双层流程、图 6-5 技能固化循环、图 6-6 知识沉淀 / 分层记忆架构图待新制<td>大纲 图表规划（图号按正文顺序重排）<tr><td style=text-align:center>15<td>6.4.5<td>案例<td>三条路径各一个操作示例与产出物形态待补<td>大纲 6.4.5<tr><td style=text-align:center>16<td>6.5<td>图表<td>6.5 案例流程图待出稿<td>大纲未给图表<tr><td style=text-align:center>17<td>全文<td>待兄弟确认<td>3 级标题以基线目录为准（6.4.5 已计入正式 3 级编号）<td>大纲 §五 口径提醒<tr><td style=text-align:center>18<td>6.2<td>待兄弟确认<td>L3「代码审核」层命名取自审核侧，第二遍前需与规则文件核对一次<td>机制变更 §二 2.2<tr><td style=text-align:center>19<td>6.2.1<td>数据缺失<td>变异验证的「最可能的错误写法」清单（漏否定条件 / 换排序方向等）与红检探针的还原姿势（备份—改—跑—还原，禁版本库还原）待第二遍展开<td>机制变更 清单 33 / 54（后者标待核）</table>
+<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>6.1.1 / 6.4<td>待兄弟确认<td>「Vibe Thinking」二次引用待回溯原始出处（保持待回溯状态）<td>大纲 §五 待确认<tr><td style=text-align:center>2<td>6.4.2<td>素材锚点<td>一项构建引导类技能名未核实（技能库待核实）；同批未核实技能名本章未引用，后续若要引用须先核实<td>大纲 §五 未核实技能名<tr><td style=text-align:center>3<td>6.5<td>案例<td>课堂案例（规格 → BDD → 回归小闭环）待真实小功能素材<td>大纲 §五 待兄弟补充<tr><td style=text-align:center>4<td>6.4.1<td>数据缺失<td>All in Files 需进入文件的「五类内容」未列名<td>大纲 6.4.1<tr><td style=text-align:center>5<td>6.4.2<td>数据缺失<td>技能 7 项构成、四类归因、反思收紧 / 放手的判据未列条目<td>大纲 6.4.2<tr><td style=text-align:center>6<td>6.1.2<td>数据缺失<td>「按季度审视规则命中率」的审视口径、「从未拦截有效 Bug」的判定方式待补<td>大纲 6.1.2<tr><td style=text-align:center>7<td>6.1.1 / 6.2 / 6.4<td>素材锚点<td>SDD / VDD / All in Files / 渐进式披露 / Harness 一律转述 + 注明出处，出处简称待统一<td>大纲 §五（引用尺度）<tr><td style=text-align:center>8<td>6.1.3<td>素材缺口<td>issue 模板字段与填写示例待补<td>大纲只给「issue 驱动 + 模板」名目<tr><td style=text-align:center>9<td>6.2.3<td>素材缺口<td>两层回归编排顺序表、断言下沉映射示例待补（原「1:1 映射」口径已改写为断言下沉）<td>大纲 6.2.3 + 增量 6.2.3<tr><td style=text-align:center>10<td>6.2.1<td>图表<td>表 6-7 无效（恒真）断言判据表待新制<td>大纲 图表规划<tr><td style=text-align:center>11<td>6.1.2<td>图表<td>图 6-1 四层编码规则体系图、表 6-2 规则治理命中率审视表待新制；人机职责边界红线表同表 2-2（本书不重复编号，可复用：职责边界规则文件）<td>大纲 图表规划（图号、表号按正文顺序重排）<tr><td style=text-align:center>12<td>6.2.2<td>图表<td>图 6-2 三层驱动链、图 6-3 四层测试体系图待新制<td>大纲 图表规划<tr><td style=text-align:center>13<td>6.2.4 / 6.2.5 / 6.2.7 / 6.3.1 / 6.3.3 / 6.4.2 / 6.4.3<td>图表<td>图 6-4 渲染测试链路、图 6-5 无头代跑与人工验收的分工、图 6-6 探针与断言的分工、图 6-7 代码审核双层流程、图 6-8 审核 → 修 → 复审循环、图 6-9 技能固化循环、图 6-10 知识沉淀 / 分层记忆架构图待新制<td>大纲 图表规划（图号按正文顺序重排）<tr><td style=text-align:center>14<td>6.4.5<td>案例<td>三条路径各一个操作示例与产出物形态待补<td>大纲 6.4.5<tr><td style=text-align:center>15<td>6.5<td>图表<td>6.5 案例流程图待出稿<td>大纲未给图表<tr><td style=text-align:center>16<td>全文<td>待兄弟确认<td>3 级标题以基线目录为准（6.4.5 已计入正式 3 级编号）<td>大纲 §五 口径提醒<tr><td style=text-align:center>17<td>6.2 / 6.3<td>已定<td>L3 = 审核层（代码审核 / 测试审核 / 复审），四处口径已统一<td>机制变更 §二 2.2<tr><td style=text-align:center>18<td>6.2.1<td>数据缺失<td>变异验证的「最可能的错误写法」清单（漏否定条件 / 换排序方向等）与红检探针的还原姿势（备份—改—跑—还原，禁版本库还原）待第二遍展开<td>机制变更 清单 33 / 54（后者标待核）</table>
 <blockquote>
 <p>已确定、无需再补（大纲 §五）：VDD 主场落 6.2（6.2.2 承接）、5.2.4 作实操呼应；6.4.5 已新增并计入正式 3 级编号；SDD / VDD / All in Files / 渐进式披露 / Harness 一律转述 + 注明出处；金句库不替换，本章不自创金句。
-已有结论（原待补清单里的已闭合项）：四层测试体系口径已定为 L1 单元 / L2 集成 / L3 代码审核 / L4 端到端（三层测试 + 一层审核），正文 6.2 引言已写出；端到端边界只许三类场景。</p>
+已有结论（原待补清单里的已闭合项）：四层测试体系口径已定为 L1 单元 / L2 集成 / L3 审核 / L4 端到端（L3 审核层横跨代码审核、测试审核、复审），6.2 与 6.3 引言、6.3.1 正文与知识链接四处已统一；端到端边界只许三类场景。</p>
 </blockquote>
 <ul>
 <li class="">素材增量（12-21→12-24）：BDD 当日体检（每日一份，两天各 1）、每日反思滚动窗口（上轮运行时刻 → 本轮）出反思与落实清单</li>
 </ul>
 <blockquote>
-<p>TODO [课堂案例可上手：6.5 要给出可实际在浏览器打开的操作入口，读者打开就能照做。]</p>
+<p>TODO [课堂案例可上手：6.5 要给出可实际在浏览器打开的操作入口 URL，读者打开就能照做。]</p>
 </blockquote>
 <blockquote>
 <p>TODO [写法：叙述标清角色（人 / 调度智能体 / 代码智能体）。]</p>
 </blockquote>
 <blockquote>
-<p>TODO [本章电子资料：章末要列出该电子资料仓库（GitHub 仓库）应放哪些内容（代码 / 规则 / 技能 / 配置 / 示例）；详细规则与标准（审核标准、编码规则、测试标准、任务说明模板、汇报模板、门禁与问题库清单等）放电子资料，正文按名称引用、不整段抄。]</p>
+<p>TODO [本章电子资料：6.6 小结末尾已列本章放什么（规则类与图表类，名称与附录 A.2 同字）；该电子资料仓库（GitHub 仓库）的目录与文件清单待建。详细规则与标准（审核标准、编码规则、测试标准、任务说明模板、汇报模板、门禁与问题库清单等）放电子资料，正文按名称引用、不整段抄。]</p>
 </blockquote>
 <blockquote>
 <p>TODO [素材增量：近两月对外发布的文章 137 篇可作本章素材（判据与门禁总账、四种假绿与六条铁律、E2E 证据包与准入、复审、汇报证据化、回归与假绿定位等），第二遍按主题并入。]</p>
+</blockquote>
+<blockquote>
+<p>TODO [内部参考：本章 vs 其他理论章差异点：本章是全书唯一的工程体系章，回答「每一步按什么标准做、做完怎么沉淀」；标准与判据的落点在此，流程本身见第 5 章。]</p>
 </blockquote></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label=文件选项卡><a class="pagination-nav__link pagination-nav__link--prev" href=/VibeCodingBook/docs/ch05><div class=pagination-nav__sublabel>上一页</div><div class=pagination-nav__label>第5章  Vibe Coding 工作流</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/VibeCodingBook/docs/ch07><div class=pagination-nav__sublabel>下一页</div><div class=pagination-nav__label>第7章  Vibe Coding 辅助编程</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#本章导读 class="table-of-contents__link toc-highlight">本章导读</a><li><a href=#学习目标 class="table-of-contents__link toc-highlight">学习目标</a><li><a href=#技能目标 class="table-of-contents__link toc-highlight">技能目标</a><li><a href=#61--开发流程规范 class="table-of-contents__link toc-highlight">6.1  开发流程规范</a><ul><li><a href=#611--需求分析与规格specs class="table-of-contents__link toc-highlight">6.1.1  需求分析与规格（Specs）</a><li><a href=#612--编码规则体系 class="table-of-contents__link toc-highlight">6.1.2  编码规则体系</a><li><a href=#613--任务说明brief的规范与模板 class="table-of-contents__link toc-highlight">6.1.3  任务说明（Brief）的规范与模板</a><li><a href=#614--泛化检查 class="table-of-contents__link toc-highlight">6.1.4  泛化检查</a><li><a href=#615--如何避免回归-bug class="table-of-contents__link toc-highlight">6.1.5  如何避免回归 Bug</a><li><a href=#616--汇报模板 class="table-of-contents__link toc-highlight">6.1.6  汇报模板</a><li><a href=#617--门禁与问题库让规则可执行 class="table-of-contents__link toc-highlight">6.1.7  门禁与问题库：让规则可执行</a></ul><li><a href=#62--建立测试体系 class="table-of-contents__link toc-highlight">6.2  建立测试体系</a><ul><li><a href=#621--单元测试 class="table-of-contents__link toc-highlight">6.2.1  单元测试</a><li><a href=#622--集成测试高层-api-与真链路 class="table-of-contents__link toc-highlight">6.2.2  集成测试：高层 API 与真链路</a><li><a href=#623--自动-e2e-测试 class="table-of-contents__link toc-highlight">6.2.3  自动 E2E 测试</a><li><a href=#624--渲染测试 class="table-of-contents__link toc-highlight">6.2.4  渲染测试</a><li><a href=#625--无头代跑 class="table-of-contents__link toc-highlight">6.2.5  无头代跑</a><li><a href=#626--手动-e2e-测试与手动性能测试 class="table-of-contents__link toc-highlight">6.2.6  手动 E2E 测试与手动性能测试</a><li><a href=#627--探针probe class="table-of-contents__link toc-highlight">6.2.7  探针（Probe）</a><li><a href=#628--测试质量与假绿判据 class="table-of-contents__link toc-highlight">6.2.8  测试质量与假绿判据</a></ul><li><a href=#63--审核 class="table-of-contents__link toc-highlight">6.3  审核</a><ul><li><a href=#631--代码审核code-review class="table-of-contents__link toc-highlight">6.3.1  代码审核（Code Review）</a><li><a href=#632--测试审核 class="table-of-contents__link toc-highlight">6.3.2  测试审核</a><li><a href=#633--复审 class="table-of-contents__link toc-highlight">6.3.3  复审</a><li><a href=#634--审核循环到收敛 class="table-of-contents__link toc-highlight">6.3.4  审核循环到收敛</a></ul><li><a href=#64--知识管理与记忆 class="table-of-contents__link toc-highlight">6.4  知识管理与记忆</a><ul><li><a href=#641--决策记录adr class="table-of-contents__link toc-highlight">6.4.1  决策记录（ADR）</a><li><a href=#642--技能skill固化流程 class="table-of-contents__link toc-highlight">6.4.2  技能（Skill）固化流程</a><li><a href=#643--token-优化 class="table-of-contents__link toc-highlight">6.4.3  Token 优化</a><li><a href=#644--套餐与免费模型的-token-控制 class="table-of-contents__link toc-highlight">6.4.4  套餐与免费模型的 Token 控制</a><li><a href=#645--资料的自主学习与沉淀 class="table-of-contents__link toc-highlight">6.4.5  资料的自主学习与沉淀</a></ul><li><a href=#65--课堂案例为一个小功能建立规格并完成测试 class="table-of-contents__link toc-highlight">6.5  课堂案例：为一个小功能建立规格并完成测试</a><ul><li><a href=#651--功能选择与规格编写 class="table-of-contents__link toc-highlight">6.5.1  功能选择与规格编写</a><li><a href=#652--测试编写与运行 class="table-of-contents__link toc-highlight">6.5.2  测试编写与运行</a><li><a href=#653--回归验证与小结 class="table-of-contents__link toc-highlight">6.5.3  回归验证与小结</a></ul><li><a href=#66--本章小结 class="table-of-contents__link toc-highlight">6.6  本章小结</a><li><a href=#本章-todo-与待补清单 class="table-of-contents__link toc-highlight">本章 TODO 与待补清单</a></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>本书</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/VibeCodingBook/docs/>开始阅读</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>作者</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://yangyuanchao.cn/ target=_blank rel="noopener noreferrer" class=footer__link-item>个人站<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class=footer__link-item>3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>© 2026 杨元超</div></div></div></footer></div></body>

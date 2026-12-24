@@ -1,52 +1,61 @@
-<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch13" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第13章 构建自动修复 Bug 工作流 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch13 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第13章  构建自动修复 Bug 工作流 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-24 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-24 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch13","name":"第13章  构建自动修复 Bug 工作流","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.f2a55fab.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
+<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch13" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第13章 构建自动修复 Bug 工作流 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch13 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第13章  构建自动修复 Bug 工作流 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><meta data-rh=true property=og:description content="第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch13 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch13","name":"第13章  构建自动修复 Bug 工作流","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.18c12b22.js defer></script><script src=/VibeCodingBook/assets/js/main.49e8ea91.js defer></script></head><body><svg style="display: none;"><defs>
 <symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><link rel=preload as=image href=/VibeCodingBook/img/logo.png /><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><div class=navbar__logo><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--light_NVdE"/><img src=/VibeCodingBook/img/logo.png alt="Vibe Coding开发与应用 logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"/></div><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=true href=/VibeCodingBook/docs/ch01><span class=categoryLinkLabel_W154>第一部分  理论</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role=button aria-expanded=true href=/VibeCodingBook/docs/ch07><span class=categoryLinkLabel_W154>第二部分  案例</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发多人联网游戏</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  构建自动修复 Bug 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动写博文工作流</span></a></ul></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><span class=breadcrumbs__link>第二部分  案例</span><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第13章  构建自动修复 Bug 工作流</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
-<p>第一遍草稿 · 2026-12-24 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）
-标题来源：<code>contents/目录/目录_2026_12_24_修订版.md</code>（1/2 级标题逐字照抄，编号后空两格，标题末尾无标点；3 级标题按样章（第 9 章）骨架统一为五段式）
+<p>第二遍草稿（骨架遍）· 2026-12-24 · 开源书，不统计学时/页数
+标题来源：<code>contents/目录/目录_2026_12_24_修订版7.md</code>（1/2/3 级标题逐字照抄，编号后两空格，标题末尾无标点）
 内容来源：新增章节（2026-12-24 兄弟追加）—— 素材来自线上报错与自动修复流水线的实际记录（见章末「本章素材来源」）
 结构：按样章（第 9 章）骨架重组——章首导读 + 学习/技能目标，正文五节，每节「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」，章末小结 + 本章 TODO
 定位：<strong>教读者照着搭</strong>自己的工作流——重点是「怎么建、怎么驱动、怎么判断成了」，不是实现细节</p>
 </blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章导读>本章导读<a href=#本章导读 class=hash-link aria-label=本章导读的直接链接 title=本章导读的直接链接 translate=no>​</a></h2>
-<p>玩家在线上遇到报错，留下的往往只有一段堆栈；从「看见报错」到「修好上线、帖子关闭」，中间的复现、定位、修复、测试、部署每一步都要人来做，重复且慢。本章要回答的问题是：能否把「线上报错 → 落库 → 自动发帖 → 调用自动修复工作流 → 上线 → 关帖」做成一条可以自己跑到底的流水线，人只在关键的地方做判断。本章不追求「全自动」，而是教读者按同一套思路，在自己的项目里搭一条<strong>能自动跑、失败会报出来、随时能停下来</strong>的同类工作流。</p>
-<p>全章按「案例背景与整体流程 → 线上报错的采集与上下文落库 → 报错自动发布为 Bug 帖子 → 调用自动修复工作流完成修复 → 工作流的稳定运行与边界」五节展开，每节沿「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」同一条线索推进。</p>
+<p>第 12 章把公共能力抽成了框架，剩下的仍是同一套流程在重复劳动。玩家在线上遇到报错，留下的往往只有一段堆栈；从「看见报错」到「修好上线、帖子关闭」，中间的复现、定位、修复、测试、部署每一步都要人来做，重复且慢。</p>
+<p>本章要回答的问题是：能否把「线上报错 → 落库 → 自动发帖 → 调用自动修复工作流 → 上线 → 关帖」做成一条可以自己跑到底的流水线，人只在关键的地方做判断。本章不追求「全自动」，而是教读者按同一套思路，在自己的项目里搭一条<strong>能自动跑、失败会报出来、随时能停下来</strong>的同类工作流；每一段都写清两件事——怎么驱动智能体把这一段搭出来，以及用什么判据判断这一段已经成立。</p>
+<p>全章按「案例背景与整体流程 → 线上报错的采集与上下文落库 → 报错自动发布为 Bug 帖子 → 调用自动修复工作流完成修复 → 工作流的稳定运行与边界」五节展开，每节沿「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」同一条线索推进。全章的角色分工保持一致：人定判断关、说清什么情况必须停下来、确认上线；调度智能体负责编排与定时触发，把人的判断写成 Brief 并独立复验；代码智能体在既有的开发流程里完成修复。</p>
 <p><strong>表 13-1  本章学习路线图</strong></p>
 <table><thead><tr><th>阶段<th>目标<th>难度<tbody><tr><td>案例背景与整体流程<td>看清一条自动修复工作流由哪几段拼成、人管哪几步<td>★★<tr><td>线上报错的采集与落库<td>让报错带齐上下文进库，成为可处理的一条记录<td>★★★<tr><td>报错自动发布为 Bug 帖子<td>用定时任务把报错变成论坛里可跟踪的帖子<td>★★★<tr><td>调用自动修复工作流<td>让智能体按开发流程把 bug 修完并通过审核上线<td>★★★★<tr><td>稳定运行与边界<td>让工作流不静默停摆、不引入回归、该停时停得住<td>★★★★</table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=学习目标>学习目标<a href=#学习目标 class=hash-link aria-label=学习目标的直接链接 title=学习目标的直接链接 translate=no>​</a></h2>
-<p>（1）理解自动修复工作流的分段结构：报错采集 → 上下文落库 → 帖子发布 → 自动修复 → 上线与回写。</p>
-<p>（2）掌握「让智能体按既定流程做事」的驱动方式：每个阶段调用现成的开发流程，不自造第二套流程。</p>
-<p>（3）认识自动修复的风险边界：为什么会引入回归、为什么必须能停、停下来以后人怎么接。</p>
+<p>（1）理解自动修复工作流的分段结构：报错采集 → 上下文落库 → 帖子发布 → 自动修复 → 上线与回写；能说清每一段的输入、输出与失效形态。</p>
+<p>（2）掌握「让智能体按既定流程做事」的驱动方式：每个阶段调用现成的开发流程，不自造第二套流程，并用判断关控制推进条件。</p>
+<p>（3）认识自动修复的风险边界：为什么会引入回归、为什么必须能停、停下来以后人怎么接，以及一条工作流的可靠性应当用哪些判据检验。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=技能目标>技能目标<a href=#技能目标 class=hash-link aria-label=技能目标的直接链接 title=技能目标的直接链接 translate=no>​</a></h2>
-<p>（1）能在自己的项目里搭出一段「报错进库」的采集与上下文落库链路，并说清每条记录必须带哪些字段。</p>
-<p>（2）能写出一个定时任务，把新报错去重后发布为可跟踪的帖子。</p>
+<p>（1）能在自己的项目里搭出一段「报错进库」的采集与上下文落库链路，并说清每条记录必须带哪些字段、为什么这些字段缺一不可。</p>
+<p>（2）能写出一个定时任务，把新报错去重后发布为可跟踪的帖子，并让帖子状态与库里的记录一一对应。</p>
 <p>（3）能为自动修复的每一步设定判断关（什么情况才允许继续），并给出让工作流可停、可查、可恢复的做法。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=131--案例背景与整体流程>13.1  案例背景与整体流程<a href=#131--案例背景与整体流程 class=hash-link aria-label="13.1  案例背景与整体流程的直接链接" title="13.1  案例背景与整体流程的直接链接" translate=no>​</a></h2>
 <p>讲清这条工作流的整体形态与每一段的作用，以及为什么把它拆成「采集 → 落库 → 发帖 → 修 → 回写」而不是一个大脚本。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1311--背景与动机>13.1.1  背景与动机<a href=#1311--背景与动机 class=hash-link aria-label="13.1.1  背景与动机的直接链接" title="13.1.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>线上报错从「玩家发现」到「修好上线」要经过复现、定位、修复、测试、部署多步，每一步都靠人盯，容易出现「报了没人管」「修了没上线」「上线没关帖」。这三种情形看起来是三件事，实际都是同一个原因：通道断了，而断在哪里各不相同。报错停在收集工具或聊天记录里没人认领，修复停在本地没有走到线上，上线之后没人回头改状态，链条上任意一处断开，前面的工作就白做。</p>
+<p>更具体的起点是：玩家反馈通常只带一段堆栈，没有版本、没有平台、也没有当时的操作。这样一条信息既无法直接复现，也无法判断它是不是已经修过，更谈不上判断它值不值得优先处理；人接手时第一件事往往是翻记录、问细节，而这些动作每次都要重做一遍。把上下文问齐这件事每次都重复出现，说明这条链路的起点就不该定在「人拿到报错之后」。</p>
+<p>这条流水线的动机，是把这串重复动作交给一条能自动推进的链路，人只保留判断与确认；这条链路不追求「无人」，只追求「不必每步都等一个人」。之所以拆成五段而不是写成一个脚本，是因为每一段的失败形态不同：采集失败是「信息不全」，发帖失败是「重复或漏发」，修复失败是「改错或没改好」，回写失败是「状态与实际不符」。分开之后，每一段才能各有各的判据，也各有各的停法。</p>
 <ul>
-<li class=""><strong>要点</strong>：线上报错从「玩家发现」到「修好上线」要经过复现、定位、修复、测试、部署多步，每一步都靠人盯，容易出现「报了没人管」「修了没上线」「上线没关帖」。这条流水线的动机，是把这串重复动作交给一条能自动推进的链路，人只保留判断与确认。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：这条链路在真实项目里的起点（玩家反馈只带一段报错）与三个常见断点（没人管、修了没上线、上线没关帖）]</li>
 <li class=""><strong>图示</strong>：图 13-1 自动修复工作流全景图（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案）、记忆时间线（自动修复上线过程）、技能（自动修复流程）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1312--效果与功能>13.1.2  效果与功能<a href=#1312--效果与功能 class=hash-link aria-label="13.1.2  效果与功能的直接链接" title="13.1.2  效果与功能的直接链接" translate=no>​</a></h3>
+<p>整条工作流提供四段能力——① 报错进入时带齐上下文并落库；② 未处理的报错由定时任务自动发布为论坛帖子；③ 帖子对应的缺陷由自动修复工作流按阶段推进（方案 → 实现 → 审核 → 上线 → 部署后验证）；④ 修复上线后回写状态并关帖。四段首尾相接：前一段的产物就是后一段的输入，采集交出记录，发帖交出帖子，修复交出通过验证的改动，回写交出与线上一致的状态；这个链条可以按段独立搭建，也可以一次搭完再逐段验收。</p>
+<p>人仍在「方案是否成立、审核是否通过、上线确认」这几处做判断，其余环节交给链路自己推进；判断点数量控制在少而关键的位置，才不会被日常使用绕过去。分工要写清楚，否则容易出现两种偏差：一种是机器做了本该人做的判断，比如自动上线一个没审过的改动；另一种是人还在做本该机器做的搬运，比如手动把报错抄成帖子。哪一段机器做、哪一段人确认，见表 13-2。这张表同时也是这条工作流的说明书：它告诉读者哪些环节可以交给链路，哪些环节必须留人。</p>
+<p>读者照做之后应当拿到的是这样一条链路：报错进来不用人盯也会变成帖子，帖子会被推进到修复与上线，状态与实际一致，任何一段停住时都能看出来——这条链路本身就构成了后续所有判据的基础。它的价值不在「省了多少人工」，而在于每一段都有明确的判据——判据在，链路才可信；没有判据的自动化，只是把不确定放大到更快的速度上。</p>
 <ul>
-<li class=""><strong>要点</strong>：整条工作流提供四段能力——① 报错进入时带齐上下文并落库；② 未处理的报错由定时任务自动发布为论坛帖子；③ 帖子对应的缺陷由自动修复工作流按阶段推进（方案 → 实现 → 审核 → 上线 → 部署后验证）；④ 修复上线后回写状态并关帖。人仍在「方案是否成立、审核是否通过、上线确认」这几处做判断。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：四段能力各给一句话的「读者照做后能得到什么」，并配一张功能与分工表（哪一段机器做、哪一段人确认）]</li>
 <li class=""><strong>图示</strong>：表 13-2 四段能力与人工介入点对照表（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案）、技能（自动修复流程、自动修复运维）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1313--哪些功能在电子资料中可查>13.1.3  哪些功能在电子资料中可查<a href=#1313--哪些功能在电子资料中可查 class=hash-link aria-label="13.1.3  哪些功能在电子资料中可查的直接链接" title="13.1.3  哪些功能在电子资料中可查的直接链接" translate=no>​</a></h3>
+<p>本案例涉及的报错采集方式、库表字段、帖子模板、调度与状态机、判断关清单，都能在随书电子资料中找到对应记录与原始代码；正文只讲搭建的步骤与判断依据，细节实现交给读者自己的智能体。这样处理的原因很实际：各项目的报错格式、库表结构与技术栈都不同，照抄实现往往比照抄思路危险得多——字段名对不上、平台限制不同，抄来的代码跑不通，还可能把别人的假设一并抄进来。</p>
+<p>电子资料按类别组织，读者可以按需选择深度：方案类（流水线方案与判定规则）用来理解「为什么这样分段」，脚本类用来对照「这一段具体怎么实现」，变化记录类用来查「当时改过哪些地方、为什么改」；三类可以分开读，不必从头翻到尾。若只关心搭建顺序，读方案类即可；若要动手，再取脚本与变化记录对照。</p>
+<p>正文与电子资料的分工可以由一句话概括：正文给判断与步骤，电子资料给材料与样本。读者在自己的项目里搭的时候，需要的判断是「这一段该带哪些字段、何时停下来等人」，需要的材料是「别人当时怎么写的」——前者靠正文，后者靠电子资料，两者不必混在一起读；读到需要动手的地方再翻电子资料，是这一章预期的用法。</p>
 <ul>
-<li class=""><strong>要点</strong>：本案例涉及的报错采集方式、库表字段、帖子模板、调度与状态机、判断关清单，都能在随书电子资料中找到对应记录与原始代码；正文只讲搭建的步骤与判断依据，细节实现交给读者自己的智能体。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：电子资料里能查到的条目分类（方案、判定规则、脚本、变化记录）与对应的「读者可跳过的深度」]</li>
 <li class=""><strong>图示</strong>：无（以文字清单为主）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复系列）、记忆时间线（自动修复上线与停用）、技能（自动修复流程与运维）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1314--哪些功能接下来展示为什么选它们>13.1.4  哪些功能接下来展示，为什么选它们<a href=#1314--哪些功能接下来展示为什么选它们 class=hash-link aria-label="13.1.4  哪些功能接下来展示，为什么选它们的直接链接" title="13.1.4  哪些功能接下来展示，为什么选它们的直接链接" translate=no>​</a></h3>
+<p>接下来按三段展开——报错采集与上下文落库、报错自动发帖、调用自动修复工作流完成修复，最后单独用一节讲稳定运行与边界。选这三段的理由是它们对应工作流的三次「交接」：人 → 机器的交接（报错入库）、机器 → 论坛的交接（发帖）、机器 → 机器的交接（自动修复）。每次交接只要有一端没写清判据，链路就会在那一处断掉。三次交接也对应三种判据：记录能否被复现、帖子能否被看懂、修复能否被验证。</p>
+<p>第四段「上线与回写」放在自动修复这一节的成果展示里讲，不再单独成节：回写本身没有独立的判断逻辑，它要回答的只是「改动真的上线了，状态跟着改了吗」，属于同一次交接的收尾。把它并与修复一节，是为了避免读者把它当成一段需要单独设计的功能。</p>
+<p>本章与相邻章节有明确分工：开发流程本身在第 5 章已经讲过，测试与验收的判据在第 6 章，成熟项目里的协作方式在第 8 章；本章不复述这些方法与概念，只在需要时按名称引用，只讲怎样把它们串成一条能自己跑的链路，以及串起来之后多出来的那些风险——停摆、回归、状态被覆盖，都是「自动」带来的新问题。</p>
 <ul>
-<li class=""><strong>要点</strong>：接下来按三段展开——报错采集与上下文落库、报错自动发帖、调用自动修复工作流完成修复，最后单独用一节讲稳定运行与边界。选这三段的理由是它们对应工作流的三次「交接」：人 → 机器的交接（报错入库）、机器 → 论坛的交接（发帖）、机器 → 机器的交接（自动修复）。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：每段「为什么必须单独成节」的边界句，说明与其他章（第 5 章工作流、第 6 章测试体系、第 8 章成熟项目）的分工]</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案）]</li>
@@ -54,166 +63,219 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=132--线上报错的采集与上下文落库>13.2  线上报错的采集与上下文落库<a href=#132--线上报错的采集与上下文落库 class=hash-link aria-label="13.2  线上报错的采集与上下文落库的直接链接" title="13.2  线上报错的采集与上下文落库的直接链接" translate=no>​</a></h2>
 <p>讲这条工作流的第一段：怎样让线上报错变成一条带齐上下文、可被程序处理的记录。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1321--背景与动机>13.2.1  背景与动机<a href=#1321--背景与动机 class=hash-link aria-label="13.2.1  背景与动机的直接链接" title="13.2.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>只拿到一段堆栈往往定位不了问题——缺版本、平台、玩家当时的操作、出现频率。第一段要解决的就是「报错来的时候带什么、落到哪里、后续凭什么去重」。缺了上下文，后面的自动修复只能猜：它要么按最常见的假设去改，改错了也不知道；要么反复来问人，自动就失去了意义。</p>
+<p>一条可用的报错记录，至少要带这些字段：指纹（用来认出这是同一个问题）、堆栈、版本、环境、出现次数、状态；这张最小字段表也是后面所有核对的基础。它们各自对应一个后续动作——指纹对应去重，堆栈对应定位，版本与环境对应「在哪复现」，出现次数对应它是否在扩大，状态对应「这条有没有人处理」。字段不是越多越好，但每一条都要能说出它支撑哪个动作。</p>
+<p>缺字段的后果是可以预见的：没有指纹，同一类报错每次都当新问题，反复处理；没有版本与环境，问题在本地复现不出来，只能凭猜；没有出现次数，无法判断优先级。把这张字段清单在动手前定出来，等于把「什么算采集到位」这件事提前写成了判据，也顺带决定了后面发帖时帖子里能写出什么；清单定得越早，后面改动越少。</p>
 <ul>
-<li class=""><strong>要点</strong>：只拿到一段堆栈往往定位不了问题——缺版本、平台、玩家当时的操作、出现频率。第一段要解决的就是「报错来的时候带什么、落到哪里、后续凭什么去重」。缺了上下文，后面的自动修复只能猜。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：一条可用的报错记录必须带的最小字段清单（指纹、堆栈、版本、环境、出现次数、状态）与缺字段的后果]</li>
 <li class=""><strong>图示</strong>：表 13-3 报错记录最小字段表（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（报错上报与入库）、技能（自动修复流程）、记忆时间线（报错落库过程）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1322--完整实战对话>13.2.2  完整实战对话<a href=#1322--完整实战对话 class=hash-link aria-label="13.2.2  完整实战对话的直接链接" title="13.2.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<p>这一节要让读者看到人是怎么驱动智能体把这一段搭出来的：先定「报错要带什么」，再定「落到哪张表、字段怎么设」，最后定「同一类报错怎么认出来是同一个问题（指纹）」；三轮之后这一段就可以交给下一段消费。三轮对话的顺序不是随意排的，它对应三次收敛：从需求到字段、从字段到存储、从存储到去重口径。每收敛一次，这一段离「能被下一段消费」就近一步。</p>
+<p>第一轮是提需求。人给的是目标与约束——报错进来要自动落库，字段要能让后面的人不问作者就能开始定位；调度智能体把这两句写成 Brief，交给代码智能体实现采集与落库。这一轮的结论可以收成一句话：先定「一条记录要带什么」，再谈存在哪里。</p>
+<p>第二轮是补字段。实现回来之后，人对照字段清单逐项核对，把缺的补上；这一轮的价值在于「按用途核字段」，而不是「按实现看字段」——按实现看，看到的只是采集端刚好拿到了什么。第三轮是定去重口径：把指纹怎么算、按哪些字段判定为同一类报错说清楚，结论是同一类报错只入一条记录，出现次数累加。三轮下来，这一段就有了输入、处理与判据，可以交给下一段消费。</p>
 <ul>
-<li class=""><strong>要点</strong>：这一节要让读者看到人是怎么驱动智能体把这一段搭出来的：先定「报错要带什么」，再定「落到哪张表、字段怎么设」，最后定「同一类报错怎么认出来是同一个问题（指纹）」。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三轮对话（提需求 → 补字段 → 定去重口径）与每轮的一句话结论]</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（报错上报与入库）、记忆时间线（报错落库过程）]</li>
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1323--小结>13.2.3  小结<a href=#1323--小结 class=hash-link aria-label="13.2.3  小结的直接链接" title="13.2.3  小结的直接链接" translate=no>​</a></h3>
+<p>采集层的判据是「一条记录能不能让另一个人（或智能体）在不问作者的情况下复现并开始定位」；判据不成立就补字段，而不是先往下做，否则后面每一段都要为上游的缺失买单。这条判据的好处是它不依赖技术：换一种数据库、换一种上报方式，判据仍然成立，读者可以直接拿去衡量自己的采集层。</p>
+<p>从这三轮里可以抽象出这一段的驱动方式：先把「可复现」这句目标翻译成字段清单，再让智能体按清单实现；核对时按用途逐项问「这个字段支撑哪个动作」，答不上来的字段不必留，答不上来却说需要的动作，说明清单还缺项。顺序上先定下游要什么、再定上游存什么，避免存了一堆用不上的数据。</p>
+<p>把这一步迁移到自己的项目也不难：字段清单可以照用途重排，指纹算法可以替换，唯一不能省的是「同一类报错只入一条」这个口径。它决定了后面发帖时会不会出现同一问题的多条帖子，也决定了修复完成后回写状态时能不能一次改全；口径一旦松动，这两件事都会跟着失效。</p>
 <ul>
-<li class=""><strong>要点</strong>：采集层的判据是「一条记录能不能让另一个人（或智能体）在不问作者的情况下复现并开始定位」；判据不成立就补字段，而不是先往下做。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与一条判据句]</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（报错上报与入库）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1324--成果展示>13.2.4  成果展示<a href=#1324--成果展示 class=hash-link aria-label="13.2.4  成果展示的直接链接" title="13.2.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>这一段做完，得到的是：线上报错进来后自动入一条记录，记录带指纹与上下文，同一类报错不会重复入库，状态可查（新报 / 已处理）。这一成果不需要读代码就能验证：看库里有没有记录、同一类报错是不是只有一条、状态字段会不会随处理变化。</p>
+<p>判据也在这里落地：取一条记录交给没参与搭建的人，问他能不能仅凭这条记录说出「在哪个版本、什么环境、发生了什么、出现过几次、现在处理到哪一步」；五问答得出来，这一段就算成立。答不出来的那一项，就是下一次要补的字段或要补的处理逻辑。</p>
+<p>这里不展开具体实现，只说明「做完的样子」，读者照这个形状核对即可：一条记录上有堆栈与上下文，有能标识同类问题的指纹，有出现次数与状态；同一类报错再来时不会新增记录，只累加次数。读者自己搭的时候，可以按这个形状核对，而不必与案例里的字段名一一对应；形状对了，命名只是习惯问题。</p>
 <ul>
-<li class=""><strong>要点</strong>：这一段做完，得到的是：线上报错进来后自动入一条记录，记录带指纹与上下文，同一类报错不会重复入库，状态可查（新报 / 已处理）。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：一条真实记录的样子（字段 + 示例值，需脱敏）+ 去重效果]</li>
 <li class=""><strong>图示</strong>：图 13-2 报错采集与落库链路图（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（报错上报与入库）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1325--总结>13.2.5  总结<a href=#1325--总结 class=hash-link aria-label="13.2.5  总结的直接链接" title="13.2.5  总结的直接链接" translate=no>​</a></h3>
+<p>采集层的价值不在「收集」，而在「把不完整的问题变成可处理的问题」；一句话，它把「玩家说了什么」变成「处理者需要什么」。这一步做扎实，后面的发帖与自动修复才有原料：记录里有字段、有指纹、有状态，后面两段才能各自找到自己的输入。</p>
+<p>这一段还可以交给读者一个自检问题：把自己的报错记录拿给同事看，若他要先问你「这是哪个版本」才能动手，说明字段清单还没定到位。这种自检不需要工具，却能提前暴露大部分字段缺口。还要强调一次「先定字段、再写实现」的顺序：一旦实现先行，字段往往由采集端能拿到什么决定，而不是由下游需要什么决定，结果就是记录很多、能用的信息很少。按用途定清单，再让智能体实现，是这一段唯一需要坚持的做法；顺序颠倒，后面每一次核对都要重新讨论「这条字段到底有什么用」。</p>
+<p>这一段成立之后，问题就从「报错有没有被记下来」变成了「记下来之后谁来处理」——下一节讲的，是让这些记录自动变成团队看得见的任务，并让这些任务有地方被跟踪、被讨论、被关闭。</p>
 <ul>
-<li class=""><strong>要点</strong>：采集层的价值不在「收集」，而在「把不完整的问题变成可处理的问题」。这一步做扎实，后面的发帖与自动修复才有原料。</li>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句过渡，引出下一节「报错怎么自动变成帖子」]</li>
+<li class=""><strong>展开方向</strong>：已收口——过渡句已写入本节「总结」末段</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（报错上报与入库）]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=133--报错自动发布为-bug-帖子>13.3  报错自动发布为 Bug 帖子<a href=#133--报错自动发布为-bug-帖子 class=hash-link aria-label="13.3  报错自动发布为 Bug 帖子的直接链接" title="13.3  报错自动发布为 Bug 帖子的直接链接" translate=no>​</a></h2>
 <p>讲第二段：用一个定时任务把库里未处理的报错变成论坛里可跟踪的帖子。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1331--背景与动机>13.3.1  背景与动机<a href=#1331--背景与动机 class=hash-link aria-label="13.3.1  背景与动机的直接链接" title="13.3.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>报错进了库，但没有人盯着库；改成让论坛里出现一条条 Bug 帖子，问题才有地方被跟踪、被讨论、被关闭。这一步用定时任务来做更稳：定时轮询未处理的报错 → 生成帖子 → 发布 → 回写状态。相比实时推送，定时任务有三个好处：它可以重入，跑一半失败下次还能接着跑；失败可重试，不会因为一次网络抖动丢掉一条报错；易观察，跑没跑、跑了几条、有没有失败都能从记录里看出来。</p>
+<p>轮询周期的定法也有讲究：周期太短，会把同一批未处理的报错反复扫到，重复风险上升，也徒增日志噪音；太长，报错从发生到被看见的时间变久，反馈变慢。一个可用的做法是先按「人原本多久看一次」来定，等链路跑顺之后再按需要缩短；周期本身应当是配置项，而不是写死在代码里。</p>
+<p>这一段的难点不在「发帖」，而在「只发一次」和「发完记得回写」；前者是幂等问题，后者是状态一致问题。这两件事决定了帖子与记录是不是一一对应，也决定了下一个人看到帖子时，能不能判断它是不是新问题；做好了，论坛才是一份可信的待办清单。</p>
 <ul>
-<li class=""><strong>要点</strong>：报错进了库，但没有人盯着库；改成让论坛里出现一条条 Bug 帖子，问题才有地方被跟踪、被讨论、被关闭。这一步用定时任务来做更稳：定时轮询未处理的报错 → 生成帖子 → 发布 → 回写状态。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：为什么用定时任务而不是实时推送（可重入、失败可重试、易观察）+ 轮询周期怎么定]</li>
 <li class=""><strong>图示</strong>：图 13-3 报错到帖子的定时发布流程（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（Bug 帖子自动发布）、技能（自动修复流程）、记忆时间线（发帖定时任务）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1332--完整实战对话>13.3.2  完整实战对话<a href=#1332--完整实战对话 class=hash-link aria-label="13.3.2  完整实战对话的直接链接" title="13.3.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<p>这一节展示人怎么把「报错变成帖子」这件事讲清楚：帖子里写什么（标题、报错摘要、上下文、怎么复现）、发到哪里、发完怎么回去标记已发。三轮对话分别对应帖子结构、防重复、回写状态；三轮之后，这一段与上一段之间的接口就定下来了。</p>
+<p>第一轮定帖子结构。人给出的是「读帖子的人要能看懂并开始处理」，调度智能体据此把字段组织成标题、摘要、上下文与复现步骤，代码智能体实现生成逻辑。这一轮的结论是：帖子内容由采集层的字段派生，不另行编造。</p>
+<p>第二轮定防重复。定时任务每次都会扫到一批未处理的报错，若不设标记，同一条报错会被反复发帖；结论是发帖成功后在库里的记录上写一个「已发布」的标记，下一次轮询跳过它。第三轮定回写：帖子发出之后，记录的状态要跟着变；帖子的链接也要记在记录上，这样从记录能找到帖子，从帖子也能回到记录。三轮之后，这一段与上一段之间的接口就被写清了——上一段交出的记录，在这一段里变成一条帖子；接口定下来，后面的修复段才知道自己该读帖子还是读记录。</p>
 <ul>
-<li class=""><strong>要点</strong>：这一节展示人怎么把「报错变成帖子」这件事讲清楚：帖子里写什么（标题、报错摘要、上下文、怎么复现）、发到哪里、发完怎么回去标记已发。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三轮对话（怎么定帖子结构 → 怎么防止重复发 → 怎么把状态写回去）与每轮结论]</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（Bug 帖子自动发布）、记忆时间线（发帖定时任务）]</li>
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1333--小结>13.3.3  小结<a href=#1333--小结 class=hash-link aria-label="13.3.3  小结的直接链接" title="13.3.3  小结的直接链接" translate=no>​</a></h3>
+<p>发帖层的判据是「同一个报错只会发一条帖子，且帖子本身能让另一个人看懂并开始处理」。判据的前半句防的是重复，后半句防的是「发了等于没发」——帖子里只有一串堆栈、没有版本与环境，等于把问题又退回给读帖子的人，帖子也就失去了「任务」的意义。</p>
+<p>从这三轮里抽象出的驱动方式是：把「帖子」当成一个接口来定义，而不是当成一段文本模板；接口有字段、有来源、有回写，才不会随实现漂移。定义清楚它由哪些字段组成、字段来自哪里、发布成功后回写到哪，这一段就具备了与上、下游对接的条件；反过来，若只交代「生成帖子发出去」，大概率先出现重复发帖，再出现状态与帖子对不上。</p>
+<p>读者照做时有两处可以照搬：一是「已发布」这类标记字段，它是防止重复的最简单手段；二是「帖子与记录互相可查」，它让后面回写状态时有据可依。两处都不依赖具体平台，换一个论坛、换一种消息渠道，思路不变；照搬的应当是这两条判据，而不是帖子模板的措辞。</p>
 <ul>
-<li class=""><strong>要点</strong>：发帖层的判据是「同一个报错只会发一条帖子，且帖子本身能让另一个人看懂并开始处理」。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与判据句]</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（Bug 帖子自动发布）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1334--成果展示>13.3.4  成果展示<a href=#1334--成果展示 class=hash-link aria-label="13.3.4  成果展示的直接链接" title="13.3.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>这一段做完，论坛里会出现一条条带上下文的 Bug 帖子，帖子与库里的报错记录一一对应，状态可回写。核对方式也很直接：库里未处理的报错，过一轮轮询之后应当都有一条帖子；同一类报错只有一条帖子；帖子里能读到版本、环境与复现步骤。</p>
+<p>状态对应关系是这一段的关键产物：记录上有「状态」，帖子有「打开 / 关闭」，两处要能互相推出对方。记录已发布未修复，帖子应当还开着；修复上线并回写之后，帖子才关闭。若两处状态不一致，说明链路中有一步没有写成，而不是「偶发」。</p>
+<p>这里的判据可以写成一句话：任取一条报错记录，能否在三步之内找到它对应的帖子并说清当前处理状态。做不到，说明发帖与回写这一段还有缺口。</p>
 <ul>
-<li class=""><strong>要点</strong>：这一段做完，论坛里会出现一条条带上下文的 Bug 帖子，帖子与库里的报错记录一一对应，状态可回写。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：一条真实 Bug 帖子的样子（脱敏）+ 与库记录的状态对应关系]</li>
 <li class=""><strong>图示</strong>：图 13-4 帖子与库记录对应关系（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（Bug 帖子自动发布）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1335--总结>13.3.5  总结<a href=#1335--总结 class=hash-link aria-label="13.3.5  总结的直接链接" title="13.3.5  总结的直接链接" translate=no>​</a></h3>
+<p>发帖层把「库里的一条记录」变成「团队看得见的一条任务」。到这里，工作流的前两段完成，接下来要解决的是「谁来修」。</p>
+<p>前两段还有一个共同特点值得记住：它们都不产生代码改动，只产生信息流。信息流做对了，第三段的自动修复才有稳定的输入；做错了，再强的修复能力也只是在一个混乱的队列里挑活干。判断信息流做没做对，看的是「一份记录能否被完整地走完一遍」。</p>
+<p>下一节进入整条工作流的核心——把「修一个 bug」这件每次都要重做的事，写成一条按阶段推进的流程，并交给智能体去跑；这一段的判据也最严，因为它直接改动线上代码。</p>
 <ul>
-<li class=""><strong>要点</strong>：发帖层把「库里的一条记录」变成「团队看得见的一条任务」。到这里，工作流的前两段完成，接下来要解决的是「谁来修」。</li>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句过渡，引出下一节「调用自动修复工作流」]</li>
+<li class=""><strong>展开方向</strong>：已收口（本节收尾已把读者引向下一节，无需再补）</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（Bug 帖子自动发布）]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=134--调用自动修复工作流完成修复>13.4  调用自动修复工作流完成修复<a href=#134--调用自动修复工作流完成修复 class=hash-link aria-label="13.4  调用自动修复工作流完成修复的直接链接" title="13.4  调用自动修复工作流完成修复的直接链接" translate=no>​</a></h2>
 <p>讲第三段：让智能体按既定的开发流程，把帖子对应的缺陷走完「方案 → 实现 → 审核 → 上线 → 部署后验证」。</p>
+<blockquote>
+<p><strong>知识链接</strong>：自动修复每一段调用的既有流程与审核分工，见第 5 章 5.1 Vibe Coding 工作流全景与第 6 章 6.3 审核；本章只讲怎样把它们串成一条能自己跑的链路。</p>
+</blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1341--背景与动机>13.4.1  背景与动机<a href=#1341--背景与动机 class=hash-link aria-label="13.4.1  背景与动机的直接链接" title="13.4.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>修一个 bug 的步骤每次都一样：先复现与定位，再出方案，再实现与测试，再审核，再上线，最后部署后验证有没有真的修好。把这套步骤写成固定流程并交给智能体，人只在几个判断点介入，这就是「自动修复工作流」。它之所以能成立，是因为修复这件事的步骤高度稳定，变化的是每次的内容；把稳定的部分固化成流程，剩下的判断交给判断关。</p>
+<p>关键纪律是：每一段都调用既有的开发流程，不自造第二套流程。原因在于两套流程会互相打架——同一件事，一套要求先写测试，另一套要求先出方案，执行时会按其中一个来、按另一个验收，结论就再也说不清。流程只有一份，阶段之间只是「调用」关系：自动修复的每一段指向一个既有流程，并只负责传参与判断关。</p>
+<p>各阶段与既有流程的对应关系可以用一句话概括：阶段是「在整条链路里的位置」，既有流程是「这一段具体怎么做」；前者决定谁在哪一步做判断，后者决定做出来的东西合不合格。把两者混起来写成一个大流程，就会既难维护、又难验收：阶段改了要连带改流程细节，流程细节一变又说不清哪一阶段算过。</p>
 <ul>
-<li class=""><strong>要点</strong>：修一个 bug 的步骤每次都一样：先复现与定位，再出方案，再实现与测试，再审核，再上线，最后部署后验证有没有真的修好。把这套步骤写成固定流程并交给智能体，人只在几个判断点介入，这就是「自动修复工作流」。关键纪律是：<strong>每一段都调用既有的开发流程，不自造第二套流程</strong>。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：为什么必须「流程只有一份」（两套流程会互相打架）+ 各阶段对应的既有流程名称与调用关系（阶段 → 职责 → 谁来做）]</li>
 <li class=""><strong>图示</strong>：表 13-4 自动修复各阶段与判断关（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案、机制复盘）、技能（自动修复流程）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1342--完整实战对话>13.4.2  完整实战对话<a href=#1342--完整实战对话 class=hash-link aria-label="13.4.2  完整实战对话的直接链接" title="13.4.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<p>这一节展示人怎么把「自动修复」讲给智能体听：驱动方式是「先定流程与判断关，再让它按流程跑」，而不是「让它自己看着办」；差别在于前者出错时停在判断关，后者出错时要等人发现。要讲清判断关：什么情况才允许进入下一阶段、什么情况必须停下来等人。四轮对话依次定四件事——阶段与判断关、每个阶段调哪个既有流程、什么算修好了、什么情况停下等人；这四件事定完，流程本身也就不需要再改了。</p>
+<p>第一轮定阶段与判断关。人给出的是流程骨架：从复现到上线分为哪几个阶段，每个阶段的出口条件是什么。调度智能体把它写进 Brief，并规定每个阶段结束时必须产出可核对的证据。第二轮定调用关系：每个阶段指向哪个既有流程、由谁执行；这一轮的结论是「不自造流程」，自动修复只负责编排与判断关。</p>
+<p>第三轮定「什么算修好了」：不是智能体说改了，而是测试跑过、审核通过、部署后验证通过，三者都能给出结果。第四轮定「什么情况停下等人」：判断关不通过、改动超出允许范围、验证结果与预期不符，都必须停下来并说明。四轮之后，这条流程就能交给调度智能体按阶段推进，人在判断关处出现；人不在的时候，链路也因为判断关而不会乱走。</p>
 <ul>
-<li class=""><strong>要点</strong>：这一节展示人怎么把「自动修复」讲给智能体听：驱动方式是「先定流程与判断关，再让它按流程跑」，而不是「让它自己看着办」。要讲清判断关：什么情况才允许进入下一阶段、什么情况必须停下来等人。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：四轮对话（定阶段与判断关 → 定「每个阶段调哪个既有流程」→ 定「什么算修好了」→ 定「什么情况停下等人」）与每轮结论]</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案、机制复盘）、技能（自动修复流程）]</li>
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1343--小结>13.4.3  小结<a href=#1343--小结 class=hash-link aria-label="13.4.3  小结的直接链接" title="13.4.3  小结的直接链接" translate=no>​</a></h3>
+<p>自动修复这一层的判据是「它真的修好了」而不是「它说它修好了」——要有能跑出退出码的验证，并且有独立审核；自报通过不算通过，这一条在前面章节已经出现过，在这里变成硬条件。判据的形态很重要：能给出退出码的结果，才不依赖对回复的解读；独立审核，才能避免同一方既改又验——这两点在自动场景里尤其难以靠自觉保证。</p>
+<p>从这四轮里抽象出的驱动方式是：把「自动」两个字拆成阶段、调用关系、完成判据、停止条件四件事，逐件写清。四件事里，前两件决定它跑得对不对，后两件决定它该不该继续跑；缺了后两件，自动化就会变成无人监督的改动来源，而且越自动越难插手。</p>
+<p>迁移到自己的项目时，这四件事可以直接当模板用：阶段按自己的开发流程划分，调用关系指向自己已有的流程，完成判据用自己的测试与审核，停止条件按风险承受能力来定；模板里不需要新概念，全是你已有的东西。唯一不能省的是独立审核——实现与验收由同一方给出的结论，在自动场景里几乎无法发现错误。</p>
 <ul>
-<li class=""><strong>要点</strong>：自动修复这一层的判据是「它真的修好了」而不是「它说它修好了」——要有能跑出退出码的验证，并且有独立审核；自报通过不算通过。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与判据句]</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案）、技能（自动修复流程）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1344--成果展示>13.4.4  成果展示<a href=#1344--成果展示 class=hash-link aria-label="13.4.4  成果展示的直接链接" title="13.4.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>这一段做完，流程能对一条帖子自动推进到「已上线」并按结果回写；每条被修的缺陷留下可查的阶段记录与验证证据。留下的记录包括：这一条在哪个阶段停过、每个阶段产出了什么、判断关的结论是什么、验证给出了什么结果；这些记录按条可查，也按阶段可汇总。</p>
+<p>与帖子状态的对应关系也在这里闭合：方案未通过，帖子保持打开并注明停在哪一步；实现与审核通过并上线，帖子按回写规则关闭。做到这一点，团队看到的帖子状态就与真实进度一致，而不必再靠人去问「这条到底修没修」。</p>
+<p>判据可以写成三问：这条缺陷在每个阶段都有产物吗、判断关的结论有记录吗、上线后的验证结果能被别人复跑吗。三问都能答「是」，这一段才算真正可用；有一问答不上来，说明流程中间还有一步只存在于执行者的记忆里。</p>
 <ul>
-<li class=""><strong>要点</strong>：这一段做完，流程能对一条帖子自动推进到「已上线」并按结果回写；每条被修的缺陷留下可查的阶段记录与验证证据。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：一条缺陷从帖子到关闭的全过程记录（阶段、产物、判断关结果、脱敏）+ 与帖子状态的对应]</li>
 <li class=""><strong>图示</strong>：图 13-5 一条缺陷的全流程状态图（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案、端到端验收）、记忆时间线（自动修复上线过程）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1345--总结>13.4.5  总结<a href=#1345--总结 class=hash-link aria-label="13.4.5  总结的直接链接" title="13.4.5  总结的直接链接" translate=no>​</a></h3>
+<p>到这一段，工作流的三次交接都走通了。但「能自动跑」和「可以一直跑」是两件事——下一节讲让它稳着跑的那些事，这也是多数自动化的真正难点所在。</p>
+<p>区别在于问题的性质：能跑起来，靠的是每段有输入有输出；能一直跑，靠的是出问题时能被发现、能被停下、能被回退。前者是搭建问题，后者是运行问题，两者需要用不同的办法解决：搭建靠判据与分工，运行靠护栏与停止条件。</p>
+<p>下一节把三类运行期问题摆出来——静默停摆、引入回归、状态被覆盖，并给出各自的处置原则与验证方式；三者互相关联，防护也要一起设计。</p>
 <ul>
-<li class=""><strong>要点</strong>：到这一段，工作流的三次交接都走通了。但「能自动跑」和「可以一直跑」是两件事——下一节讲让它稳着跑的那些事。</li>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句过渡，引出「稳定运行与边界」]</li>
+<li class=""><strong>展开方向</strong>：已收口（结尾由 13.4.5 末段过渡到 13.5，不再另写）</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线方案）]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=135--工作流的稳定运行与边界>13.5  工作流的稳定运行与边界<a href=#135--工作流的稳定运行与边界 class=hash-link aria-label="13.5  工作流的稳定运行与边界的直接链接" title="13.5  工作流的稳定运行与边界的直接链接" translate=no>​</a></h2>
 <p>讲这条工作流真正的难点：不静默停摆、不引入回归、该停的时候停得住。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1351--背景与动机>13.5.1  背景与动机<a href=#1351--背景与动机 class=hash-link aria-label="13.5.1  背景与动机的直接链接" title="13.5.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>自动修复跑起来以后，暴露了三类问题：① 流程自己坏了却没人知道（静默停摆）；② 自动修出来的改动引入新的回归；③ 状态卡住时人一动手改状态，反而和流程打架。这一节讲的不是「怎么让它更自动」，而是「怎么让它可信、可停、可恢复」；三件事做到之后，自动化程度才有讨论的基础。</p>
+<p>三类问题各有各的形态，而且它们通常不会单独出现：一次停摆会让人去手工改状态，手工改状态又可能与恢复后的流程写入撞上；所以护栏要成套设计，而不是逐项打补丁。静默停摆常表现为「看起来在跑」：定时任务还在，但某一环一直失败，于是再也没有新帖子被处理，而没有任何地方报出来。回归表现为「修好的地方又坏了」：改动本身通过了当次验证，却影响了别的路径。状态被覆盖则是人和流程各改一次状态，最后哪一次生效取决于时序。</p>
+<p>对应的处置原则可以收成三条：能看见（停摆要能被自检并报出来）、能停下（有明确的停止条件与开关）、能回退（改动可整批撤回）。三条原则不是额外功能，而是这条链路能不能长期开着的前提——一条没有停止条件的工作流，开得越久，风险越大。</p>
 <ul>
-<li class=""><strong>要点</strong>：自动修复跑起来以后，暴露了三类问题：① 流程自己坏了却没人知道（静默停摆）；② 自动修出来的改动引入新的回归；③ 状态卡住时人一动手改状态，反而和流程打架。这一节讲的不是「怎么让它更自动」，而是「怎么让它可信、可停、可恢复」。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三类问题的具体形态（假成功、回归、状态被覆盖）+ 每条对应的处置原则（能停、能回滚、能查）]</li>
 <li class=""><strong>图示</strong>：图 13-6 稳定运行的三道护栏（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线复盘、机制复盘）、记忆时间线（自动修复停用与人工轮）、技能（自动修复运维）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1352--完整实战对话>13.5.2  完整实战对话<a href=#1352--完整实战对话 class=hash-link aria-label="13.5.2  完整实战对话的直接链接" title="13.5.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<p>这一节展示人怎么和智能体一起把边界收紧：先定「保守修复」的硬规则（最小改动、改动面上限、热路径必带性能判据、复审不可省、引入回归整批回退），再定「停与恢复」的开关，最后把「自动修复停下来以后转人工轮」这件事讲明白。三轮对话依次处理「出现回归之后」「怎么让它停下来」「停下来之后怎么接」。</p>
+<p>第一轮是出现回归之后的收紧。人给的是一条条硬规则：改动尽量小、改动面有上限、涉及热路径必须带性能判据、复审不能省、引入回归就整批回退；调度智能体把这些写进 Brief 与判断关，代码智能体在后续执行中受其约束。这一轮的结论是：宁可慢，不可引入回归。</p>
+<p>第二轮定停与恢复：一个明确的开关加上停止条件，停用之后不再接新帖子，已有进行中的按规则收尾。第三轮定人工轮：停下来之后人接手，处理完再决定是否恢复；人工轮期间的状态要写回，避免与流程的写入互相覆盖。三轮下来，这条工作流的边界就写在了纸面上，而不是靠使用时的默契。</p>
 <ul>
-<li class=""><strong>要点</strong>：这一节展示人怎么和智能体一起把边界收紧：先定「保守修复」的硬规则（最小改动、改动面上限、热路径必带性能判据、复审不可省、引入回归整批回退），再定「停与恢复」的开关，最后把「自动修复停下来以后转人工轮」这件事讲明白。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三轮对话（出现回归后怎么定硬规则 → 怎么让它停下来 → 停下来以后人工轮怎么接）与每轮结论]</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线复盘、机制复盘）、记忆时间线（自动修复停用与人工轮）]</li>
 <li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1353--小结>13.5.3  小结<a href=#1353--小结 class=hash-link aria-label="13.5.3  小结的直接链接" title="13.5.3  小结的直接链接" translate=no>​</a></h3>
+<p>稳定运行的判据不是「它跑了多久没出错」，而是「出错时能不能被看见、能不能停、能不能回退」；按这个判据，一条只跑了两周但每次出错都被拦住的链路，比一条跑了两个月没出过事的链路更可信，因为前者已经证明自己出错时会发生什么。自动化程度越高，越要有明确的停止条件：越自动，单次出错的波及面越大，能停下来的价值也就越高。</p>
+<p>从这三轮里抽象出的驱动方式是：把「信任」拆成可检验的几条——自检能不能报出停摆、硬规则能不能约束改动、开关能不能真的停住、人工接手时状态会不会打架。逐条都能回答，才说明这条工作流可以长期开着；有一条答不上来，就先别加自动化程度。</p>
+<p>要提醒的是，「停下」不是失败：停下来转人工，是这条链路的一部分，判据也该按「停得干不干净」来定。把停下来设计成正常路径，人才不会在出问题时临时改状态去「救」它，也就避免了人和流程互相覆盖那类问题。</p>
 <ul>
-<li class=""><strong>要点</strong>：稳定运行的判据不是「它跑了多久没出错」，而是「出错时能不能被看见、能不能停、能不能回退」。自动化程度越高，越要有明确的停止条件。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与判据句]</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线复盘、机制复盘）、技能（自动修复运维）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1354--成果展示>13.5.4  成果展示<a href=#1354--成果展示 class=hash-link aria-label="13.5.4  成果展示的直接链接" title="13.5.4  成果展示的直接链接" translate=no>​</a></h3>
+<p>这一段做完，工作流有了三道护栏：能自检停摆并报出来；有保守修复的硬规则与回退路径；有可控的停用开关与人工接手方式。三道护栏各自对应一类问题，也各自对应一条判据：停摆是否会被发现、引入回归能否整批退回、停用后状态是否还一致。</p>
+<p>判据要能被验证，而不只是写在文档里——验证的方式也很简单：主动让它失败一次，看有没有人知道。这类验证做过一次之后，护栏才算装上。比如停摆自检，可以在一段链路里人为让它失败一次，看有没有报出来；回退路径，可以拿一次真实改动试退一次，看是否干净；停用开关，可以真的停一次再恢复，看状态是否连续。这类验证不需要复杂工具，但必须做一次，否则护栏只是名义上的。</p>
+<p>一次真实的「停下来转人工」也是这段的成果之一，它证明护栏不是纸面设计：从自动切到人工、处理、再恢复，全过程留下记录，下一次遇到同类情况就知道该在哪一步接。</p>
 <ul>
-<li class=""><strong>要点</strong>：这一段做完，工作流有了三道护栏：能自检停摆并报出来；有保守修复的硬规则与回退路径；有可控的停用开关与人工接手方式。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：三条护栏各自的判据与验证方式（脱敏）+ 一次真实「停下来转人工」的记录]</li>
 <li class=""><strong>图示</strong>：表 13-5 三道护栏与判据（TODO [需新制]）</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线复盘、机制复盘）、记忆时间线（自动修复停用与人工轮）]</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1355--总结>13.5.5  总结<a href=#1355--总结 class=hash-link aria-label="13.5.5  总结的直接链接" title="13.5.5  总结的直接链接" translate=no>​</a></h3>
+<p>这一节的结论是把「自动化」和「可控」放在同一条线上：自动修复不是让人走开，而是让人只在最需要判断的地方出现。判断点设得越准，链路能跑的范围就越大；没有判断点的自动，只是把风险推到看不见的地方。</p>
+<p>把这条工作流交给团队长期使用时，真正被依赖的不是「它有多自动」，而是「它出错时表现如何」——这决定了它能不能被放心地长期打开：会不会静默停摆、会不会引入回归、能不能停住。这三点能回答，自动化程度才有意义；答不上来，自动化程度越高，需要盯的地方反而越多，最后变成「开了也不敢用」。</p>
+<p>读者从本章带走的也不只是一条流水线的搭法，而是一套判断标准：一条工作流能不能长期跑，看它的判据、停法与回退是否都写在纸面上、都被验证过。</p>
 <ul>
-<li class=""><strong>要点</strong>：这一节的结论是把「自动化」和「可控」放在同一条线上：自动修复不是让人走开，而是让人只在最需要判断的地方出现。</li>
 <li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句收束，把读者从「搭一条工作流」拉到「怎么判断一条工作流能不能长期跑」]</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（自动修复流水线复盘）]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=136--本章小结>13.6  本章小结<a href=#136--本章小结 class=hash-link aria-label="13.6  本章小结的直接链接" title="13.6  本章小结的直接链接" translate=no>​</a></h2>
+<p>本章讲了一条「线上报错 → 上下文落库 → 自动发帖 → 自动修复 → 上线回写」的工作流，四段交接各有判据；最后用「稳定运行与边界」把自动化与可控放在一起。回头看，读者应当带走的是三段可照搭的判断：每条记录要能让人不问作者就复现，每条帖子要与记录一一对应，每次修复要有能跑出退出码的验证。</p>
+<p><strong>本章讲解了哪些知识点</strong></p>
+<p>本章讲解的知识点按链路顺序展开，四段的判据与分工都已交代：采集层要先把「可复现」翻译成字段清单，用指纹认出同类报错并去重；发帖层用定时任务把记录变成帖子，靠标记字段防止重复、靠回写让状态与帖子对应；修复层把「自动」拆成阶段、调用关系、完成判据与停止条件四件事，每段调用既有开发流程、不自造第二套流程；运行期则用三道护栏兜住静默停摆、引入回归与状态被覆盖。贯穿全章的做法是先写判据、再写实现：字段清单、帖子与记录的对应、判断关、护栏的验证方式，都是能被逐条回答「是或否」的东西。这些方法与具体技术栈无关，换一个项目、换一种报错来源，判断方式仍然适用；读者若只记住一句话，可以是「每一段都要有能被回答是或否的判据」；剩下的是把这句话落到自己的字段、帖子与判断关上。</p>
+<p><strong>3句方法论金句</strong></p>
+<p>（1）「智能体自报通过 ≠ 真通过。」 自动修复的每一段都要留下能跑出结果的验证，并有独立的一方复核；说「改好了」与验出「改好了」，是两件事。</p>
+<p>（2）「AI 是发动机，方向盘在驾驶员手里。」 流水线可以把重复动作跑完，但判断关、停止条件与上线确认仍在人手里；判断点设在哪里，决定了这条链路能开多久。</p>
+<p>（3）「从写代码变成了判断代码。」 搭这条工作流时，人做的是定义判据、收紧边界、设计停与恢复；写实现的那部分，交给代码智能体。</p>
+<p><strong>核心工作流回顾</strong></p>
+<p>报错入库 → 去重成一条记录 → 定时发布为帖子 → 调用既有开发流程完成修复 → 上线与回写 → 三道护栏兜住运行期。这条链路里，每一段都有明确的输入与输出：记录交给发帖，帖子交给修复，修复结果交回记录与帖子；而判断关分布在每一段的出口，决定这一段是继续、停下还是回退。读者照搭时，可以按这条链逐段追问：这一段的输入是什么、输出是什么、判据是什么、停下来时会发生什么；四问答完再写实现，比先写实现再补判据省事得多。</p>
+<p>这条链路里被固定下来的东西——判据先于实现、机器先判而人只做决定与验收、每一段的出口都能回答「继续还是停下」——并不只服务于修 Bug。第 14 章把同一条思路换一个对象：素材同样只从真实记录里取，骨架与判据同样由人定死、由机器先判，发布之后同样要去线上核对一次；那一章讲的是怎样把「每天干过的事写成零基础读者能看懂的文章」也做成一条能自己跑、能被复核的工作流。</p>
+<p><strong>本章电子资料</strong>：本章涉及的报错采集方式、库表字段、帖子模板、调度与状态机、判断关与护栏清单，以及端到端验收记录，统一整理在随书电子资料中；读者照搭自己的流水线时可按类别对照取用，文中提到的判据与规则以名称为准，详细规则与标准见电子资料：审核标准、测试标准与自动修复流程说明；名称与附录 A.2 一致，随本书配套仓库按章发布。</p>
 <ul>
-<li class=""><strong>要点</strong>：本章讲了一条「线上报错 → 上下文落库 → 自动发帖 → 自动修复 → 上线回写」的工作流，四段交接各有判据；最后用「稳定运行与边界」把自动化与可控放在一起。</li>
-<li class=""><strong>展开方向</strong>：TODO [第二遍展开：四块（本章讲解了哪些知识点 / 3 句方法论金句（TODO [从 6 句金句库选，选不到留 TODO]）/ 核心工作流回顾 / 本章电子资料）]</li>
+<li class=""><strong>展开方向</strong>：已收口（本章小结四块已补齐：本章讲解了哪些知识点 / 3 句方法论金句 / 核心工作流回顾 / 本章电子资料）</li>
 <li class=""><strong>图示</strong>：无</li>
 <li class=""><strong>素材</strong>：TODO [素材锚点：全章（自动修复系列记录）]</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章-todo-与待补清单>本章 TODO 与待补清单<a href=#本章-todo-与待补清单 class=hash-link aria-label="本章 TODO 与待补清单的直接链接" title="本章 TODO 与待补清单的直接链接" translate=no>​</a></h2>
-<p><strong>表 14-X  本章 TODO 与待补清单</strong></p>
-<p>（表号顺延待第二遍统一：章首第一张表为表 13-1 学习路线图，正文表格按本节规划顺延为表 13-2~表 13-5；章末本表编号第二遍统一排定。）</p>
-<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>第一遍只给结构（摘要级），第二遍扩写（开源书，不卡页数）<td>第一遍只给结构<tr><td style=text-align:center>2<td>13.2.2、13.3.2、13.4.2、13.5.2<td>案例<td>各节「完整实战对话」的 AI 交互展示待第二遍按样章 §9.2.2「第 X 轮对话」体例补<td>模板写作约定第 10 条<tr><td style=text-align:center>3<td>全章<td>素材缺口<td>素材锚点仅到「来源类别」一级，第二遍需回查原始记录并落成最小实例（脱敏）<td>新增章节无大纲<tr><td style=text-align:center>4<td>13.2、13.3、13.4、13.5<td>图表<td>图 13-1<del>14-6、表 13-2</del>14-5 待新制<td>本节图表规划<tr><td style=text-align:center>5<td>13.1.4、13.2.1、13.4.1<td>待兄弟确认<td>与第 5 章（工作流）、第 6 章（测试体系）、第 8 章（成熟项目案例）的边界句需第二遍核定，避免跨章重复主讲<td>跨章去重口径<tr><td style=text-align:center>6<td>13.6<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）待第二遍补齐；各主题节「本节知识要点」表待第二遍补<td>样章 §9.6、§9.2.3 体例<tr><td style=text-align:center>7<td>章末 表 14-X<td>图表<td>章首表 13-1 已被学习路线图占用，正文表号按规划顺延，章末本表编号第二遍统一排定<td>表号口径（学习路线图固定占表 X-1）<tr><td style=text-align:center>8<td>全章<td>待兄弟确认<td>新增章节：3 级标题由最新目录新定（五段式），第二遍写作前需再核一遍目录与草稿逐字一致<td>目录修订（12-24）</table>
+<p><strong>表 13-6  本章 TODO 与待补清单</strong></p>
+<p>（表号已按正文顺序排定：章首第一张表为表 13-1 学习路线图，正文依次为表 13-2~表 13-5，章末本表为表 13-6。）</p>
+<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>骨架已立，第三遍扩写（开源书，不卡页数）<td>第一遍只给结构<tr><td style=text-align:center>2<td>13.2.2、13.3.2、13.4.2、13.5.2<td>案例<td>各节「完整实战对话」的 AI 交互展示待第二遍按样章 §9.2.2「第 X 轮对话」体例补<td>模板写作约定第 10 条<tr><td style=text-align:center>3<td>全章<td>素材缺口<td>素材锚点仅到「来源类别」一级，第二遍需回查原始记录并落成最小实例（脱敏）<td>新增章节无大纲<tr><td style=text-align:center>4<td>13.1、13.2、13.3、13.4、13.5<td>图表<td>图 13-1<del>13-6、表 13-2</del>13-5 待新制<td>本节图表规划<tr><td style=text-align:center>5<td>13.1.4、13.2.1、13.4.1<td>待兄弟确认<td>与第 5 章（工作流）、第 6 章（测试体系）、第 8 章（成熟项目案例）的边界句需第二遍核定，避免跨章重复主讲<td>跨章去重口径<tr><td style=text-align:center>6<td>13.6<td>图表<td>本章小结四块已补；各主题节「本节知识要点」表待第三遍补<td>样章 §9.6、§9.2.3 体例<tr><td style=text-align:center>7<td>章末 表 13-6<td>图表<td>章末本表已定为表 13-6（章首表 13-1 为学习路线图，正文表 13-2~表 13-5）<td>表号口径（学习路线图固定占表 X-1）<tr><td style=text-align:center>8<td>全章<td>待兄弟确认<td>新增章节：3 级标题由最新目录新定（五段式），第二遍写作前需再核一遍目录与草稿逐字一致<td>目录修订（12-24）</table>
 <p><strong>本章素材来源（仅来源名，不带日期与编号）</strong></p>
 <ul>
 <li class="">变更记录：自动修复流水线方案、自动修复流水线复盘、自动修复机制复盘、端到端自动修复验收、报错上报与入库、Bug 帖子自动发布</li>

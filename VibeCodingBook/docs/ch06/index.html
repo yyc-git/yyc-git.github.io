@@ -1,0 +1,173 @@
+<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch06" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第6章 工程化规范与测试体系 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch06 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第6章  工程化规范与测试体系 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch06 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch06 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch06 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch06","name":"第6章  工程化规范与测试体系","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.1831fa4d.js defer></script><script src=/VibeCodingBook/assets/js/main.7bb57cdc.js defer></script></head><body><svg style="display: none;"><defs>
+<symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current=page href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding 案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发骨骼转换工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从零开发多人联网游戏案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动修复 Bug 工作流案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch15><span class=linkLabel_WmDU>第15章  构建自动写博文工作流案例</span></a></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第6章  工程化规范与测试体系</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
+<p>第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）
+标题来源：<code>contents/目录/目录_2026_12_21_修订版.md</code>（1/2/3 级标题<strong>逐字照抄</strong>，编号后空两格，标题末尾无标点）
+内容来源：<code>contents/第一遍/2026-10-10-理论章大纲.md</code> 第 793<del>1000 行
+素材增量：2026-10-10</del>12-21 的素材与机制增量见「笔记/章节笔记/2026-12-21-素材增量索引（2026-10-10至12-21）.md」与「笔记/章节笔记/2026-12-21-技能与机制变更（10-10至12-21）.md」</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章导读>本章导读<a href=#本章导读 class=hash-link aria-label=本章导读的直接链接 title=本章导读的直接链接 translate=no>​</a></h2>
+<p>第 6 章是全书的工程体系章，用规格、编码规则、测试体系与知识沉淀给第 5 章的流程立规矩、让经验可复用，回答「每一步按什么标准做、做完怎么沉淀」。它是全书唯一讲规则治理、测试体系与知识沉淀的章；第 7~14 章案例的验收、测试、反思沉淀都以本章标准为判据。</p>
+<p><strong>表 6-1  本章学习路线图</strong></p>
+<table><thead><tr><th>阶段<th>目标<th>难度<tbody><tr><td>开发流程规范<td>说出规格、编码规则、任务说明三层规范各约束什么<td>★★<tr><td>建立测试体系<td>说出单元 / 集成（行为驱动开发，BDD）/ 端到端（E2E）的分工与三层驱动链<td>★★★<tr><td>知识管理与记忆<td>说出决策记录、技能固化、Token 与记忆的沉淀路径<td>★★★<tr><td>（第一遍为草稿推导，第二遍按章节定稿）<td><td></table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=学习目标>学习目标<a href=#学习目标 class=hash-link aria-label=学习目标的直接链接 title=学习目标的直接链接 translate=no>​</a></h2>
+<p>（1）说出三层规范（规格 / 编码规则 / 任务说明）如何约束流程。</p>
+<p>（2）说出测试体系的层次划分，以及规格驱动 → 测试驱动 → 验证驱动三层链的关系。</p>
+<p>（3）说出决策记录、技能固化与上下文管理各自沉淀什么、落到哪里。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=技能目标>技能目标<a href=#技能目标 class=hash-link aria-label=技能目标的直接链接 title=技能目标的直接链接 translate=no>​</a></h2>
+<p>（1）能把一个小需求写成可判定的规格，并转成一条测试。</p>
+<p>（2）能识别恒真（无效）断言，并按原话核准断言方向。</p>
+<p>（3）能把一次教训固化成决策记录或技能，并做泛化检查。</p>
+<blockquote>
+<p>（内部参考，不进正文表号）本章 vs 其他理论章差异点：本章是全书唯一的工程体系章，回答「每一步按什么标准做、做完怎么沉淀」；标准与判据的落点在此，流程本身见第 5 章。</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=61--开发流程规范>6.1  开发流程规范<a href=#61--开发流程规范 class=hash-link aria-label="6.1  开发流程规范的直接链接" title="6.1  开发流程规范的直接链接" translate=no>​</a></h2>
+<p>讲「做之前先立规矩」——规格、编码规则、任务说明三层规范如何约束流程。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=611--需求分析与规格specs>6.1.1  需求分析与规格（Specs）<a href=#611--需求分析与规格specs class=hash-link aria-label="6.1.1  需求分析与规格（Specs）的直接链接" title="6.1.1  需求分析与规格（Specs）的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：对齐规格驱动开发（Spec-Driven Development，SDD）的命名；引述「简单是一种感觉，感觉不可执行」（出处：外部资料转述，出处简称待补）切入——规格正是把感觉转成可判定需求的过程。给出「规格 → 测试」的转换示例，点出写 Spec 就是提前暴露没想清的地方，收尾说明验收产生的证据反哺下一轮规格，形成闭环。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：规格 → 测试的转换示例具体化；SDD 转述口径与出处核对；「验收反哺规格」的闭环举例]</li>
+<li class=""><strong>图示</strong>：TODO [图表：规格 → 测试转换示意待排图]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：概念 SDD（转述 + 注明出处）；规格相关教训；验收反哺规格（闭环）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=612--编码规则体系>6.1.2  编码规则体系<a href=#612--编码规则体系 class=hash-link aria-label="6.1.2  编码规则体系的直接链接" title="6.1.2  编码规则体系的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：编码规则从三层扩展为含职责层的四层（基础 basic / 模块 module / 流程 workflow / 职责边界 division-of-work）；重点是规则治理——只加不减会熵增、从未拦截有效 Bug 的规则应标记删除、按季度审视规则命中率；并把泛化检查纳入审核标准（同类问题清单 + 逐个判定矩阵）。本节是「人机职责边界立法化」的次落点（主落点见 2.1.2）。增量在规则治理之上再加三层：规则可达性——路径写错会让规则被整条跳过，审视命中率之前先查「找不找得到」；机械门禁与判断的分工——能写成一行条件判断的进脚本，需要语义理解的交给模型读原文，即「判断归大模型、机械归脚本」，需要启发式判断的说明它不该是门禁；覆盖面靠矩阵不靠记性——参数 × 族接线矩阵的列是族而不是「有没有」，缺格即阻断、每格须有真实链用例，泛化检查作为独立步骤并入流程（同类清单 + 逐个判定矩阵 + 表驱动测试三件套）。另补改动纪律：保守修复硬规（最小改动只修真实报出的入口、危险修复清单默认不做、本批引入回归则整批回滚再同链修），删除既有成功分支须新旧成功集合等价，审核新增必查性能与内存泄漏两段。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：四层各举一条规则；命中率审视表怎么记；泛化检查矩阵填法；只加不减致熵增的反例]</li>
+<li class=""><strong>图示</strong>：图 6-1 四层编码规则体系图（TODO [需新制]）；表 6-2 规则治理命中率审视表（TODO [需新制]）；表 6-3 人机双方红线表（TODO [可复用：职责边界规则文件]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：四层规则文件（基础 / 模块 / 流程 / 职责边界四类规则文件）；领域专用规则示例；编码铁律（以架构决策记录固化）；泛化检查入审核标准（架构决策记录）；修复传播 / 泛化检查清单；编码哲学；增量：规则可达性；机械门禁与判断分工；保守修复硬规]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=613--任务说明brief的规范与模板>6.1.3  任务说明（Brief）的规范与模板<a href=#613--任务说明brief的规范与模板 class=hash-link aria-label="6.1.3  任务说明（Brief）的规范与模板的直接链接" title="6.1.3  任务说明（Brief）的规范与模板的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：讲 issue 驱动与 issue 模板——用一致的模板把需求落成任务说明。与 5.2.2 呼应：5.2.2 讲 Brief 怎么写（一次性的编写动作），本节讲 Brief 在规范体系里的位置与规范形态（模板化、可复用）。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：issue 模板字段与填写示例；issue 模板与 Brief 三层的对应关系]</li>
+<li class=""><strong>图示</strong>：TODO [图表：issue 模板与 Brief 三层对应待排图]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：issue-tracker v1.1；模板类规则]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=62--建立测试体系>6.2  建立测试体系<a href=#62--建立测试体系 class=hash-link aria-label="6.2  建立测试体系的直接链接" title="6.2  建立测试体系的直接链接" translate=no>​</a></h2>
+<p>测试体系由单元测试 → 集成测试 → 端到端测试构成，其中集成测试即行为驱动开发（Behavior-Driven Development，BDD），端到端测试（End-to-End，E2E）；并给出规格驱动 → 测试驱动 → 验证驱动（VDD，全称见 5.2.4）的三层链。四层测试体系分为 L1 单元（允许对非目标依赖打桩）/ L2 集成（禁对真实消费面打桩）/ L3 代码审核 / L4 端到端，即「三层测试 + 一层审核」；端到端的边界只许三类场景（图形帧输出、真实浏览器能力、冒烟）。</p>
+<ul>
+<li class=""><strong>素材</strong>：TODO [素材锚点：增量：测试分层定稿（L1 / L2 / L3 / L4）；端到端边界三类]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=621--单元测试>6.2.1  单元测试<a href=#621--单元测试 class=hash-link aria-label="6.2.1  单元测试的直接链接" title="6.2.1  单元测试的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：单元测试是测试驱动开发（Test-Driven Development，TDD）循环的入口（RED → GREEN → REFACTOR）；重点是无效断言（恒真断言）的判据——断言值是否等于「实现缺失时的取值」，并给一条硬检查：备份实现 → 改成直通 → 断言必须变红，否则就是假绿。另强调 BDD 断言方向须对照原话，防方向反了。增量把这套硬检查命名为变异验证：把实现故意改成最可能的错误写法（漏否定条件、换排序方向）必红、恢复再绿，首轮「模块不存在」的 RED 只是假 RED、不能证明断言锁住了语义；先 RED 后 GREEN 要求改业务代码之前先跑出失败断言的字面、报告按时间顺序贴 RED → GREEN，只有绿不算数。再补三层假绿（类型层绿但运行时未定义、测试层绿但测试复刻了实现、汇报层报完成但零正文）与假绿两族（静默、检测了不生效），判据不是「结果是绿的吗」，而是「这个结果跑的是目标吗」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：判据逐条例示；备份实现 → 改成直通 → 变红的操作步骤；方向反了的反例；「测试成绿条装饰」的复盘]</li>
+<li class=""><strong>图示</strong>：表 6-4 无效（恒真）断言判据表（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：TDD RED → GREEN 循环；无效断言判据；四层测试标准（测试标准文件）；恒真断言；测试成绿条装饰；增量：变异验证；三层假绿；失败必须出声]</li>
+</ul>
+<blockquote>
+<p><strong>课堂互动</strong>：当场给三条断言，全班判断哪一条是恒真断言，并说出怎么改。</p>
+</blockquote>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=622--集成测试bdd>6.2.2  集成测试（BDD）<a href=#622--集成测试bdd class=hash-link aria-label="6.2.2  集成测试（BDD）的直接链接" title="6.2.2  集成测试（BDD）的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：集成测试是跨项目的一层；用「测试成绿条装饰」案例说明断言未随实现同步的危险，并立「单机禁全量测试」纪律。由此引出规格驱动 → 测试驱动 → 验证驱动的三层链，其中验证驱动（VDD）主场落在此节——以证据收口交付，与 5.2.4 前后呼应。增量补断言归属三件套——端到端用到的验收断言必须下沉到集成测试（对齐采样点而非函数）、断言要打在真实入口与正确对象上、手写替身同样算打桩；并以回归棘轮作为「回归」段的主概念：用回归基线逐条比对，新增失败不许放行、基线只许变少、禁删用例 / 改断言换绿、老债写清归属；基线在隔离工作区切到分叉点逐位对照，两边同一串失败即为预存红。结论是「测试存在 ≠ 防线存在」——长期红着没人管的测试等于零防线。另补断言质量与夹具两条：断言深度分 3 档（调用点 / 数据载体 / 终态），至少一层须落在数据载体或终态，只有调用点的要声明理由；夹具禁读生产数据（禁止读生产数据当测试输入或期望，除显式数据契约，夹具按模型注入）。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：跨项目集成测试的组织方式；绿条装饰案例过程；VDD 与 5.2.4 呼应的写法；全量自报通过、复验全失败的反例]</li>
+<li class=""><strong>图示</strong>：图 6-2 规格驱动 → 测试驱动 → 验证驱动三层链（TODO [需新制]）；图 6-3 四层测试体系图（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：跨项目集成测试体系；测试成绿条装饰；BDD 断言方向反了；全量自报通过复验全失败；单机禁全量测试；全量矩阵复验铁律；增量：断言下沉；回归棘轮；基线逐位对照；断言深度三档；夹具禁读生产数据]</li>
+</ul>
+<blockquote>
+<p><strong>知识链接</strong>：规格驱动（SDD）→ 测试驱动（TDD）→ 验证驱动（VDD）三层链——规格给出可判定口径，测试把口径固定下来，验证以证据收口交付。</p>
+</blockquote>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=623--e2e-自动化测试>6.2.3  E2E 自动化测试<a href=#623--e2e-自动化测试 class=hash-link aria-label="6.2.3  E2E 自动化测试的直接链接" title="6.2.3  E2E 自动化测试的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：讲两层回归编排（集成 → E2E）；给出「复现不了 → 跳过 E2E、改用静态分析出方案」的决策链；先立职责分工——端到端只验证修复成功与兜底定位，集成测试管防回归，端到端红了要回头重写集成测试直到通过（验证环）。增量补 3 条：轮次门槛（同一问题第 1、2 次修复可只用集成测试，第 3 次及以后必须自动端到端且双向跑——撤销修复必红、恢复修复必绿）；场景分两类（回归门禁与标准示例是长期资产，为查某个问题临时写的一次性取证场景用完即删，有复用价值的钩子先提取归位）；测试只许观测不许注入（生产代码禁止读测试开关决定行为），且机械绿不等于视觉通过，机械指标全绿仍要逐张读图。另补每日测试健康检查：每日对集成测试与端到端做一次体检，输出当日体检结论与未落实项，作为测试体系的常设监控。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：两层回归编排顺序；决策链各分支的判据；断言下沉映射示例]</li>
+<li class=""><strong>图示</strong>：TODO [图表：两层回归编排与断言下沉映射表示例待补]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：E2E 相关机制；四层测试标准（测试标准文件）；诊断日志规范；增量：验证环（集成 → 端到端）；轮次门槛；一次性取证场景与长期资产场景；每日测试健康检查]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=624--代码审核code-review>6.2.4  代码审核（Code Review）<a href=#624--代码审核code-review class=hash-link aria-label="6.2.4  代码审核（Code Review）的直接链接" title="6.2.4  代码审核（Code Review）的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：四层测试体系的 L3（L1 单元 / L2 集成 / L3 代码审核 / L4 端到端）；由两层组成——机械门禁（编译与类型检查、门禁脚本、回归棘轮、提交前钩子）与人工审核（问题分级 🐛🔴🟡🟢📋、结论一律全修、修完必复审）。审核者只读不改稿，每条意见带文件与行号证据；机器绿不等于验收通过。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：机械门禁与人工审核的分工表、问题分级判据、复审触发条件]</li>
+<li class=""><strong>图示</strong>：图 6-4 代码审核双层流程（机械门禁 → 人工审核 → 复审）（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：代码审核标准、复审、问题分级、（审核类）技能]；增量：问题分级 / 全修 / 复审</li>
+</ul>
+<blockquote>
+<p><strong>知识链接</strong>：为什么把代码审核算作测试体系的第四层——测试回答「行为对不对」，审核回答「改得对不对」。</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=63--知识管理与记忆>6.3  知识管理与记忆<a href=#63--知识管理与记忆 class=hash-link aria-label="6.3  知识管理与记忆的直接链接" title="6.3  知识管理与记忆的直接链接" translate=no>​</a></h2>
+<p>讲「做完怎么沉淀」——决策、技能、Token / 上下文、记忆架构如何让经验可复用。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=631--决策记录adr>6.3.1  决策记录（ADR）<a href=#631--决策记录adr class=hash-link aria-label="6.3.1  决策记录（ADR）的直接链接" title="6.3.1  决策记录（ADR）的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：先立 All in Files 上位原则（一切决策落文件）与需进入文件的五类内容，作为架构决策记录（Architecture Decision Record，ADR）之前的上位框架；再讲 ADR 的三类用途（重构成因 / 机制决策 / 规则失效记录）与模板（原话 / 背景与实证 / 规则内容 / 落地位置）；第三类用途为增量新增——ADR 不只记「加了什么规则」，也记「哪条规则为什么没生效」（规则在但执行方找不到、脚本替人判断导致同一问题被重复派工），是规则治理的负样本。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：五类内容逐条（大纲未列名）；ADR 模板逐项示例；All in Files 转述与出处]</li>
+<li class=""><strong>图示</strong>：TODO [图表：ADR 三类用途与模板待排图]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：决策记录总库（决策记录目录）；停实现会话 ADR；编码铁律 ADR；All in Files（转述 + 注明出处）；增量：规则失效记录；多轮修复中间错误代码须还原决策；自动修复停用决策]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=632--技能skill固化流程>6.3.2  技能（Skill）固化流程<a href=#632--技能skill固化流程 class=hash-link aria-label="6.3.2  技能（Skill）固化流程的直接链接" title="6.3.2  技能（Skill）固化流程的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：讲技能的 7 项构成与三重固化判断（会不会再发生 / 有无可复用结构 / 结果能否被检查）；给「执行 → 检查 → 定位 → 修正 → 写回 → 复验」循环与四类归因；再讲反思自动落地（何时收紧、何时放手）与胖技能拆分。增量补两条硬规：反思当轮落地（反思列出的每一条都要本轮执行——改技能、建条目、写记忆、改规则，只写「建议后续」即反思未完成）、发现即固化（问题当轮进技能与机制，改了机制脚本必须当轮提交，否则隔离工作区拿不到等于没改）；并补一面反例：机制也会腐化，失效形态有四类——门禁只增不减、同一编号被复用、死引用、扫描盲区（被忽略规则隐藏的配置与钩子对扫描不可见）。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：7 项构成与四类归因逐条（大纲未列名）；反思收紧 / 放手的界线；胖技能拆分判据]</li>
+<li class=""><strong>图示</strong>：图 6-5 技能固化循环（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：技能自我反思；反思升级；反思自动落地；胖技能拆分；技能修改权；规则落地四件套；增量：反思当轮落地；发现即固化；机制腐化四类失效形态]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=633--token-优化>6.3.3  Token 优化<a href=#633--token-优化 class=hash-link aria-label="6.3.3  Token 优化的直接链接" title="6.3.3  Token 优化的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：用渐进式披露（信息不足 → 猜测；信息过量 → 噪声）把本节从「省 Token」升格为上下文工程；讲长会话拆 session，并点明监控本身也是成本（轮询 vs 脚本等待）；反例是记忆压缩脚本的 Bug。增量给出实证：一次轮询会把整个上下文重发（数万 token 量级），故等待只走后台等待加完成通知的唤醒，看护脚本与定时唤醒一律废弃；成本纪律为单回合工具调用设上限、连续同类查询合并成一条、先量后读、优先复用现成脚本、不重派（同会话续推）；记忆侧补「上限可配 + 健康线按生效上限的 80% 计 + 批量写为原子操作 + 压缩前后指针数相等」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：拆 session 的判据；轮询与脚本等待的成本对比；记忆压缩脚本 Bug 的复盘]</li>
+<li class=""><strong>图示</strong>：图 6-6 知识沉淀 / 分层记忆架构图（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：Token 审计；五层记忆架构；记忆检索；记忆压缩脚本 Bug；增量：轮询成本实证；成本纪律；记忆上限与水线治理]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=634--套餐与免费模型的-token-控制>6.3.4  套餐与免费模型的 Token 控制<a href=#634--套餐与免费模型的-token-控制 class=hash-link aria-label="6.3.4  套餐与免费模型的 Token 控制的直接链接" title="6.3.4  套餐与免费模型的 Token 控制的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：本节主持免费模型的状态治理：无响应（俗称「挂」）的判定收紧为有限次重试，状态文件化并限时自动恢复（24 小时窗口）；额度耗尽属硬信号，按关键词识别后立即切换、不等重试，异常或零产出先查余额再判卡死，避免静默失败。3.1.2 只讲何时切换（选型纪律），本节讲怎么判定、怎么恢复。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：状态文件的字段与恢复判定；额度耗尽关键词清单；与 3.1.2 的分工（3.1.2 讲切换判断，本节讲判定与恢复）]</li>
+<li class=""><strong>图示</strong>：TODO [图表：本小节不排图（纯操作说明）；若第二遍需配图，候选为状态文件与恢复判定示意]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：免费模型状态化与 24 小时自恢复；无响应判定收紧；额度耗尽识别（3.1.2 只作选型回指）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=635--资料的自主学习与沉淀>6.3.5  资料的自主学习与沉淀<a href=#635--资料的自主学习与沉淀 class=hash-link aria-label="6.3.5  资料的自主学习与沉淀的直接链接" title="6.3.5  资料的自主学习与沉淀的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：三条子内容——① 把规格 / 资料丢给智能体，让它搭建相关机制、改进工作流（回指 5.2）；② 抓取资料并总结成笔记，便于查阅；③ 作为算法实现的参考资料（对应案例第 7 / 12 章）。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三条路径各给一个操作步骤与产出物形态]</li>
+<li class=""><strong>图示</strong>：TODO [图表：本小节不排图（三条子路径以文字说明即可）；若第二遍需配图，候选为资料 → 笔记 → 机制三路径示意]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：把资料丢给智能体学习]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=64--课堂案例为一个小功能建立规格并完成测试>6.4  课堂案例：为一个小功能建立规格并完成测试<a href=#64--课堂案例为一个小功能建立规格并完成测试 class=hash-link aria-label="6.4  课堂案例：为一个小功能建立规格并完成测试的直接链接" title="6.4  课堂案例：为一个小功能建立规格并完成测试的直接链接" translate=no>​</a></h2>
+<p>以一个小功能为例走一遍「规格 → BDD → 回归」的小闭环，让学生看到规格如何变成测试、测试如何成为交付证据。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=641--功能选择与规格编写>6.4.1  功能选择与规格编写<a href=#641--功能选择与规格编写 class=hash-link aria-label="6.4.1  功能选择与规格编写的直接链接" title="6.4.1  功能选择与规格编写的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：选一个够小的功能，写出可判定的规格（Specs）与验收口径，说明规格为什么必须先写成文件。</li>
+<li class=""><strong>展开方向</strong>：TODO [案例：6.4 课堂案例待兄弟补充真实小功能素材与规格样例]</li>
+<li class=""><strong>图示</strong>：TODO [图表：案例流程图待出稿]</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：6.4 案例素材待兄弟补充]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=642--测试编写与运行>6.4.2  测试编写与运行<a href=#642--测试编写与运行 class=hash-link aria-label="6.4.2  测试编写与运行的直接链接" title="6.4.2  测试编写与运行的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：把规格落成一条集成测试（BDD），按 RED → GREEN 跑通，并让断言对准规格里的验收口径。</li>
+<li class=""><strong>展开方向</strong>：TODO [案例：测试用例与 RED → GREEN 记录待兄弟补充]</li>
+<li class=""><strong>图示</strong>：复用 6.4 流程图（TODO [可复用]）</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：6.4 案例测试记录待兄弟补充]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=643--回归验证与小结>6.4.3  回归验证与小结<a href=#643--回归验证与小结 class=hash-link aria-label="6.4.3  回归验证与小结的直接链接" title="6.4.3  回归验证与小结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：跑一次回归并留下交付证据；小结「规格 → 测试 → 证据」的闭环与可迁移的判据。</li>
+<li class=""><strong>展开方向</strong>：TODO [案例：回归结果与交付证据待兄弟补充]</li>
+<li class=""><strong>图示</strong>：复用 6.4 流程图（TODO [可复用]）</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：6.4 案例回归记录待兄弟补充]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=65--本章小结>6.5  本章小结<a href=#65--本章小结 class=hash-link aria-label="6.5  本章小结的直接链接" title="6.5  本章小结的直接链接" translate=no>​</a></h2>
+<ul>
+<li class="">规范线：规格、编码规则（四层）、任务说明给流程立规矩；规则要治理，只加不减会熵增。</li>
+<li class="">测试线：单元 → 集成（BDD）→ E2E 两层回归，配合规格驱动 → 测试驱动 → 验证驱动三层链，让「做到」可判定。</li>
+<li class="">沉淀线：决策记录、技能固化、Token 与记忆管理让经验可复用，与第 5 章流程咬合成闭环；全章以「自报通过 ≠ 真通过」收束——交付只认证据。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=66--课后练习>6.6  课后练习<a href=#66--课后练习 class=hash-link aria-label="6.6  课后练习的直接链接" title="6.6  课后练习的直接链接" translate=no>​</a></h2>
+<ol>
+<li class="">为一个小功能写一份规格，写到每条都可判定。</li>
+<li class="">据此建一条集成测试（BDD），并做一次回归，留下运行证据。</li>
+<li class="">提交「规格 + 测试 + 证据 + 反思」四件，反思里写清一条可固化成规则或技能的教训。</li>
+</ol>
+<blockquote>
+<p>题面与评分口径：TODO [案例：6.6 课后练习题面待兄弟补充]</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章-todo-与待补清单>本章 TODO 与待补清单<a href=#本章-todo-与待补清单 class=hash-link aria-label="本章 TODO 与待补清单的直接链接" title="本章 TODO 与待补清单的直接链接" translate=no>​</a></h2>
+<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>6.1.1 / 6.3<td>待兄弟确认<td>「Vibe Thinking」二次引用待回溯原始出处（保持待回溯状态）<td>大纲 §五 待确认<tr><td style=text-align:center>2<td>6.3.2<td>素材锚点<td>一项构建引导类技能名未核实（技能库待核实）；同批未核实技能名本章未引用，后续若要引用须先核实<td>大纲 §五 未核实技能名<tr><td style=text-align:center>3<td>6.4<td>案例<td>课堂案例（规格 → BDD → 回归小闭环）待真实小功能素材<td>大纲 §五 待兄弟补充<tr><td style=text-align:center>4<td>6.6<td>案例<td>课后练习题面与评分口径待补<td>大纲 §五 待兄弟补充<tr><td style=text-align:center>5<td>6.3.1<td>数据缺失<td>All in Files 需进入文件的「五类内容」未列名<td>大纲 6.3.1<tr><td style=text-align:center>6<td>6.3.2<td>数据缺失<td>技能 7 项构成、四类归因、反思收紧 / 放手的判据未列条目<td>大纲 6.3.2<tr><td style=text-align:center>7<td>6.1.2<td>数据缺失<td>「按季度审视规则命中率」的审视口径、「从未拦截有效 Bug」的判定方式待补<td>大纲 6.1.2<tr><td style=text-align:center>8<td>6.1.1 / 6.2 / 6.3<td>素材锚点<td>SDD / VDD / All in Files / 渐进式披露 / Harness 一律转述 + 注明出处，出处简称待统一<td>大纲 §五（引用尺度）<tr><td style=text-align:center>9<td>6.1.3<td>素材缺口<td>issue 模板字段与填写示例待补<td>大纲只给「issue 驱动 + 模板」名目<tr><td style=text-align:center>10<td>6.2.3<td>素材缺口<td>两层回归编排顺序表、断言下沉映射示例待补（原「1:1 映射」口径已改写为断言下沉）<td>大纲 6.2.3 + 增量 6.2.3<tr><td style=text-align:center>11<td>6.2.1<td>图表<td>表 6-4 无效（恒真）断言判据表待新制<td>大纲 图表规划<tr><td style=text-align:center>12<td>6.1.2<td>图表<td>图 6-1 四层编码规则体系图、表 6-2 规则治理命中率审视表待新制；表 6-3 人机双方红线表可复用（职责边界规则文件）<td>大纲 图表规划（图号、表号按正文顺序重排）<tr><td style=text-align:center>13<td>6.2.2<td>图表<td>图 6-2 三层驱动链、图 6-3 四层测试体系图待新制<td>大纲 图表规划<tr><td style=text-align:center>14<td>6.2.4 / 6.3.2 / 6.3.3<td>图表<td>图 6-4 代码审核双层流程、图 6-5 技能固化循环、图 6-6 知识沉淀 / 分层记忆架构图待新制<td>大纲 图表规划（图号按正文顺序重排）<tr><td style=text-align:center>15<td>6.3.5<td>案例<td>三条路径各一个操作示例与产出物形态待补<td>大纲 6.3.5<tr><td style=text-align:center>16<td>6.4<td>图表<td>6.4 案例流程图待出稿<td>大纲未给图表<tr><td style=text-align:center>17<td>全文<td>待兄弟确认<td>3 级标题以基线目录为准（6.3.5 已计入正式 3 级编号）<td>大纲 §五 口径提醒<tr><td style=text-align:center>18<td>6.2<td>待兄弟确认<td>L3「代码审核」层命名取自审核侧，第二遍前需与规则文件核对一次<td>机制变更 §二 2.2<tr><td style=text-align:center>19<td>6.2.1<td>数据缺失<td>变异验证的「最可能的错误写法」清单（漏否定条件 / 换排序方向等）与红检探针的还原姿势（备份—改—跑—还原，禁版本库还原）待第二遍展开<td>机制变更 清单 33 / 54（后者标待核）</table>
+<blockquote>
+<p>已确定、无需再补（大纲 §五）：VDD 主场落 6.2（6.2.2 承接）、5.2.4 作实操呼应；6.3.5 已新增并计入正式 3 级编号；SDD / VDD / All in Files / 渐进式披露 / Harness 一律转述 + 注明出处；金句库不替换，本章不自创金句。
+已有结论（原待补清单里的已闭合项）：四层测试体系口径已定为 L1 单元 / L2 集成 / L3 代码审核 / L4 端到端（三层测试 + 一层审核），正文 6.2 引言已写出；端到端边界只许三类场景。</p>
+</blockquote>
+<ul>
+<li class="">素材增量（12-21→12-24）：BDD 当日体检（每日一份，两天各 1）、每日反思滚动窗口（上轮运行时刻 → 本轮）出反思与落实清单</li>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label=文件选项卡><a class="pagination-nav__link pagination-nav__link--prev" href=/VibeCodingBook/docs/ch05><div class=pagination-nav__sublabel>上一页</div><div class=pagination-nav__label>第5章  Vibe Coding 工作流</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/VibeCodingBook/docs/ch07><div class=pagination-nav__sublabel>下一页</div><div class=pagination-nav__label>第7章  Vibe Coding 辅助编程案例</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#本章导读 class="table-of-contents__link toc-highlight">本章导读</a><li><a href=#学习目标 class="table-of-contents__link toc-highlight">学习目标</a><li><a href=#技能目标 class="table-of-contents__link toc-highlight">技能目标</a><li><a href=#61--开发流程规范 class="table-of-contents__link toc-highlight">6.1  开发流程规范</a><ul><li><a href=#611--需求分析与规格specs class="table-of-contents__link toc-highlight">6.1.1  需求分析与规格（Specs）</a><li><a href=#612--编码规则体系 class="table-of-contents__link toc-highlight">6.1.2  编码规则体系</a><li><a href=#613--任务说明brief的规范与模板 class="table-of-contents__link toc-highlight">6.1.3  任务说明（Brief）的规范与模板</a></ul><li><a href=#62--建立测试体系 class="table-of-contents__link toc-highlight">6.2  建立测试体系</a><ul><li><a href=#621--单元测试 class="table-of-contents__link toc-highlight">6.2.1  单元测试</a><li><a href=#622--集成测试bdd class="table-of-contents__link toc-highlight">6.2.2  集成测试（BDD）</a><li><a href=#623--e2e-自动化测试 class="table-of-contents__link toc-highlight">6.2.3  E2E 自动化测试</a><li><a href=#624--代码审核code-review class="table-of-contents__link toc-highlight">6.2.4  代码审核（Code Review）</a></ul><li><a href=#63--知识管理与记忆 class="table-of-contents__link toc-highlight">6.3  知识管理与记忆</a><ul><li><a href=#631--决策记录adr class="table-of-contents__link toc-highlight">6.3.1  决策记录（ADR）</a><li><a href=#632--技能skill固化流程 class="table-of-contents__link toc-highlight">6.3.2  技能（Skill）固化流程</a><li><a href=#633--token-优化 class="table-of-contents__link toc-highlight">6.3.3  Token 优化</a><li><a href=#634--套餐与免费模型的-token-控制 class="table-of-contents__link toc-highlight">6.3.4  套餐与免费模型的 Token 控制</a><li><a href=#635--资料的自主学习与沉淀 class="table-of-contents__link toc-highlight">6.3.5  资料的自主学习与沉淀</a></ul><li><a href=#64--课堂案例为一个小功能建立规格并完成测试 class="table-of-contents__link toc-highlight">6.4  课堂案例：为一个小功能建立规格并完成测试</a><ul><li><a href=#641--功能选择与规格编写 class="table-of-contents__link toc-highlight">6.4.1  功能选择与规格编写</a><li><a href=#642--测试编写与运行 class="table-of-contents__link toc-highlight">6.4.2  测试编写与运行</a><li><a href=#643--回归验证与小结 class="table-of-contents__link toc-highlight">6.4.3  回归验证与小结</a></ul><li><a href=#65--本章小结 class="table-of-contents__link toc-highlight">6.5  本章小结</a><li><a href=#66--课后练习 class="table-of-contents__link toc-highlight">6.6  课后练习</a><li><a href=#本章-todo-与待补清单 class="table-of-contents__link toc-highlight">本章 TODO 与待补清单</a></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>本书</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/VibeCodingBook/docs/>开始阅读</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>作者</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://yangyuanchao.cn/ target=_blank rel="noopener noreferrer" class=footer__link-item>个人站<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class=footer__link-item>3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>© 2026 杨元超</div></div></div></footer></div></body>

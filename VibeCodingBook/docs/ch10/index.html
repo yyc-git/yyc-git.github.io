@@ -1,0 +1,280 @@
+<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch10" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第10章 从零开发骨骼转换工具 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch10 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第10章  从零开发骨骼转换工具 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch10 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch10 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch10 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch10","name":"第10章  从零开发骨骼转换工具","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.1831fa4d.js defer></script><script src=/VibeCodingBook/assets/js/main.7bb57cdc.js defer></script></head><body><svg style="display: none;"><defs>
+<symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding 案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current=page href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发骨骼转换工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从零开发多人联网游戏案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动修复 Bug 工作流案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch15><span class=linkLabel_WmDU>第15章  构建自动写博文工作流案例</span></a></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第10章  从零开发骨骼转换工具</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
+<p>第一遍草稿 · 2026-12-21 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）
+标题来源：<code>contents/目录/目录_2026_12_24_修订版.md</code>（1/2 级标题逐字照抄，编号后空两格，标题末尾无标点；3 级标题按样章（第 9 章）骨架统一为五段式）
+内容来源：<code>contents/第一遍/2026-10-10-案例章大纲.md</code> 第 543~732 行（案例章 → <code>2026-10-10-案例章大纲.md</code>）
+结构：按样章（第 9 章）骨架重组——章首导读 + 学习/技能目标，正文五节，每节「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」，章末小结 + 课后练习 + 本章 TODO
+素材增量：见 笔记/章节笔记/2026-12-21-素材增量索引（10-10至12-21）.md 与 2026-12-21-技能与机制变更.md</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章导读>本章导读<a href=#本章导读 class=hash-link aria-label=本章导读的直接链接 title=本章导读的直接链接 translate=no>​</a></h2>
+<p>本章是全书唯一的「小体量单点工具」从零开发案例：没有后端、没有联网，只有「格式解析 → 骨名映射 → 层级重构 → 结果比对 → 打包分发」一条最短链路。它回答的问题是：当智能体几分钟就能写出算法、而算法对不对肉眼看不出来时，人靠什么让一个小工具可信、可交付。定位上，它承接 2.3.3「使用 Vibe Coding 从零开发项目」与 5.2.1 需求分析与任务拆解，同时是第 11 章的对照面——本章只做正确性与交付，不铺性能优化。</p>
+<p>全章按「需求分析 → 核心实现 → 测试与验证 → 交付与使用 → 持续改进」五节展开，每节沿「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」同一条线索推进。</p>
+<p><strong>表 10-1  本章学习路线图</strong></p>
+<table><thead><tr><th>阶段<th>目标<th>难度<tbody><tr><td>需求分析<td>从手工转换骨骼的痛点收敛出功能范围与最小可用版本边界<td>★★<tr><td>核心实现<td>骨名映射与层级重构的多轮纠偏，以及界面与批量处理<td>★★★<tr><td>测试与验证<td>建立同姿态自动比对，补上编码类与结构类边界<td>★★★<tr><td>交付与使用<td>打包、使用说明与开源化，按真实反馈小步迭代<td>★★★<tr><td>持续改进<td>把判据沉淀为脚本与技能，衔接第 11 章性能深水区<td>★★</table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=学习目标>学习目标<a href=#学习目标 class=hash-link aria-label=学习目标的直接链接 title=学习目标的直接链接 translate=no>​</a></h2>
+<p>（1）理解小体量单点工具的从零闭环：痛点 → 功能边界 → 算法 → 比对验证 → 打包交付，五步缺一不可。</p>
+<p>（2）掌握「转换前后是否等价」的验证思路，理解为什么智能体自报的测试通过不能替代自动比对。</p>
+<p>（3）认识智能体在坐标系约定、骨名约定上的幻觉形态，学会用人的领域知识做纠偏。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=技能目标>技能目标<a href=#技能目标 class=hash-link aria-label=技能目标的直接链接 title=技能目标的直接链接 translate=no>​</a></h2>
+<p>（1）能把一类手工重复操作（格式转换、批量处理）用智能体收敛成带边界的工具功能清单。</p>
+<p>（2）能为「有明确输入输出」的工具搭建可自动运行的比对脚本，并设计编码类、结构类边界用例。</p>
+<p>（3）能把工具打包，并写出能被别人在另一台机器上运行通过的说明文档。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=101--需求分析>10.1  需求分析<a href=#101--需求分析 class=hash-link aria-label="10.1  需求分析的直接链接" title="10.1  需求分析的直接链接" translate=no>​</a></h2>
+<p>从骨骼转换的真实痛点切入，讲如何用智能体把痛点收敛成工具的功能范围与最小可用版本（Minimum Viable Product，MVP）边界（对应 5.2.1 需求分析与任务拆解）。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1011--背景与动机>10.1.1  背景与动机<a href=#1011--背景与动机 class=hash-link aria-label="10.1.1  背景与动机的直接链接" title="10.1.1  背景与动机的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：手工转换骨骼有三类反复出错的点——骨名约定不同、层级结构不同、动画绑定易错；此外还有一条编码硬边界：日文骨名以日文编码（Shift-JIS，SJIS）写入动作文件时有字节上限，写不进去的骨名会变成乱码，改名必须赶在物理恢复之前完成。做这个工具，是因为这类手工重复操作每次都可能出错，而且转换结果对不对肉眼看不出来。做法是先用智能体头脑风暴穷举，再按「真实模型能不能用」收敛。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：手工转换一次要改哪些东西的最小清单（改名 / 改层级 / 改绑定的先后顺序）+ 智能体穷举后被划掉的项]</li>
+<li class=""><strong>图示</strong>：图 10-1 单点工具从零开发闭环图（TODO [需新制]）；编码边界另见表 10-3（10.3 展开）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（转换立项方案、骨名重命名原型）、issue（骨名重命名与基础映射）、记忆时间线（立项与改名过程）、参考资料（项目访谈整理）骨骼转换段]</li>
+</ul>
+<blockquote>
+<p><strong>知识链接</strong>：骨名约定——两套骨架的骨名为什么不能靠字面相等来判断，改名要按语义而非按字符串（矩阵约定另见 10.2 节）。</p>
+</blockquote>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1012--效果与功能>10.1.2  效果与功能<a href=#1012--效果与功能 class=hash-link aria-label="10.1.2  效果与功能的直接链接" title="10.1.2  效果与功能的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：工具最终提供五项功能：格式支持、骨名映射、层级重构、批量处理、结果预览；骨名规范化另加一个条件模式，只对超出编码字节上限的骨名改名，避免无条件改动本来正确的模型。MVP 边界是先做「转换得对 + 能自动比对」，性能优化不做，留给第 11 章。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：功能清单与 MVP 边界表（做什么 / 不做什么 / 各自理由），以及条件改名如何避免过度修改]</li>
+<li class=""><strong>图示</strong>：表 10-2 骨名映射对照表（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（工具功能方案与功能修复）、issue（层级重构修复）、记忆时间线（方案确认过程）、参考资料（项目访谈整理）骨名规范化段]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1013--哪些功能在电子资料中可查>10.1.3  哪些功能在电子资料中可查<a href=#1013--哪些功能在电子资料中可查 class=hash-link aria-label="10.1.3  哪些功能在电子资料中可查的直接链接" title="10.1.3  哪些功能在电子资料中可查的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：工具的长周期改动不止正文展开的几段：抽包重构、骨骼减面方案、骨名归一与轻量压测、蒙皮索引越界修复等改动，连同配套的 issue 与记忆时间线记录一并整理在随书电子资料中，读者可按需查阅。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：电子资料清单与检索方式（changes / issue / 记忆时间线三类来源）]</li>
+<li class=""><strong>图示</strong>：无独立图表</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：电子资料来源名清单（changes / issue / 记忆时间线）待第二遍核对归档位置]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1014--哪些功能接下来展示为什么选它们>10.1.4  哪些功能接下来展示，为什么选它们<a href=#1014--哪些功能接下来展示为什么选它们 class=hash-link aria-label="10.1.4  哪些功能接下来展示，为什么选它们的直接链接" title="10.1.4  哪些功能接下来展示，为什么选它们的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：本章接下来展示四段过程：10.2 核心实现、10.3 测试与验证、10.4 交付与使用、10.5 持续改进。选这四段，是因为它们分别对应单点工具从零闭环里跳不过去的四件事：把转换做对、能自动证明等价、能交给别人运行通过、能长期维护下去。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：四段选段理由与图 10-1 闭环图逐段对应]</li>
+<li class=""><strong>图示</strong>：无独立图表（对应关系见图 10-1）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.2~10.5 各节素材]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=102--核心实现>10.2  核心实现<a href=#102--核心实现 class=hash-link aria-label="10.2  核心实现的直接链接" title="10.2  核心实现的直接链接" translate=no>​</a></h2>
+<p>算法与界面两条实现线：骨名映射与层级重构的多轮纠偏，以及界面与批量处理（对应原大纲 10.2.1 转换功能实现、10.2.2 界面与批量处理）。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1021--背景与动机>10.2.1  背景与动机<a href=#1021--背景与动机 class=hash-link aria-label="10.2.1  背景与动机的直接链接" title="10.2.1  背景与动机的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：核心是实现骨名映射与层级重构两段，二者都不是一次写对：先按映射表改名，再按目标骨架重排父子层级，每轮都由「转换后播放动画看姿态」暴露偏差再收敛。界面一侧要把逐条命令的使用方式改为批量提交后统一查看结果（多文件一次转换、单文件可先预览）。做这两件事的动机是：算法的正确性肉眼难验，而智能体在坐标系约定上会给出看似合理的错误实现，必须由人用领域知识纠偏。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：骨名映射与层级重构两段的分工（哪段先做、交接物是什么）+ 界面与批量为何排在算法之后]</li>
+<li class=""><strong>图示</strong>：图 10-2 骨骼转换前后对照示意（TODO [可截图（工具运行界面）]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（转换实现类方案）、issue（多轮转换验收：姿态、扭曲、四元数用例）、参考资料（项目访谈整理）骨名重命名段、参考资料（行业资料整理）骨骼精简段]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1022--完整实战对话>10.2.2  完整实战对话<a href=#1022--完整实战对话 class=hash-link aria-label="10.2.2  完整实战对话的直接链接" title="10.2.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<p>本轮对话主线（第一遍只列主线，第二遍按样章 §9.2.2「第 X 轮对话」体例展开）：</p>
+<ol>
+<li class="">骨名映射首版：按映射表改名，修正 TWIST 类后缀的匹配规则并校准骨名；骨名重命名从依赖外部路径改为工具自身实现。</li>
+<li class="">层级重构：按目标骨架重排父子层级，暴露并修复层级重构缺陷。</li>
+<li class="">坐标系约定的多轮纠偏：世界矩阵与局部矩阵混用，表现为「骨骼数值全对但蒙皮或动画仍扭曲」，经横躺与 A-pose、手臂扭曲的循环论证、180° 翻转三重确认、网格顶点变换到目标坐标系几轮收敛。</li>
+<li class="">界面改版：参数该露哪几个、错误如何反馈、进度如何显示，第一版在交互细节上偏离，由人使用后收敛。</li>
+<li class="">批量与减骨：多文件一次转换、单文件预览；骨骼减面 worker 化与裙摆安全削减接入批量链路。</li>
+</ol>
+<ul>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：从多轮纠偏里挑两轮还原根因与修正 + 一次界面改版的偏差清单（智能体第一版 → 人改成什么 → 为什么）]</li>
+<li class=""><strong>图示</strong>：图 10-2 骨骼转换前后对照示意（TODO [可截图（工具运行界面）]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（转换实现类方案、骨骼减面、减骨处理）、issue（多轮转换验收、界面与批量相关修复）、参考资料（项目访谈整理）骨名重命名段、参考资料（行业资料整理）骨骼精简段]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<blockquote>
+<p><strong>知识链接</strong>：世界矩阵与局部矩阵的换算关系，以及旋转四元数与位移单位为何必须在两侧统一。</p>
+</blockquote>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1023--小结>10.2.3  小结<a href=#1023--小结 class=hash-link aria-label="10.2.3  小结的直接链接" title="10.2.3  小结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：约定类错误（命名、层级、矩阵）不能靠反复重写解决，靠的是每轮把「看得到的结果」当作唯一判据、单轮只改一处并说明归因；界面偏差同样以实际使用为准收敛。</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：把「单轮只改一处」写成可操作的多轮纠偏步骤]</li>
+<li class=""><strong>图示</strong>：无独立图表（闭环关系见图 10-1）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.2.2 各条素材]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1024--成果展示>10.2.4  成果展示<a href=#1024--成果展示 class=hash-link aria-label="10.2.4  成果展示的直接链接" title="10.2.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：本节产出两项可复用物：一是可重复运行的转换核心（骨名映射 + 层级重构，含条件改名模式），二是命令行工具的界面与批量入口（多文件一次转换、单文件预览）。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：成果截图与可复用物清单（转换前后对照、批量运行结果）]</li>
+<li class=""><strong>图示</strong>：图 10-2 骨骼转换前后对照示意（同 10.2.2，TODO [可截图（工具运行界面）]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（工具功能方案、转换实现类方案）、issue（多轮转换验收）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1025--总结>10.2.5  总结<a href=#1025--总结 class=hash-link aria-label="10.2.5  总结的直接链接" title="10.2.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：迁移判据：凡改动涉及「约定」（坐标系、矩阵、命名、层级），就不能只采信智能体自报，判据是同姿态下看得到的结果，方法是单轮只改一处并说明归因。易错点：TODO [第二遍展开：智能体在约定类问题上的幻觉形态与人的纠偏表述]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节方法流程图（对应样章 §9.2.5 的流程图回顾）]</li>
+<li class=""><strong>图示</strong>：无独立图表（方法流程图待第二遍定）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.2.2 各条素材]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=103--测试与验证>10.3  测试与验证<a href=#103--测试与验证 class=hash-link aria-label="10.3  测试与验证的直接链接" title="10.3  测试与验证的直接链接" translate=no>​</a></h2>
+<p>工具类产品的验证核心是「转换前后是否等价」：建立可自动比对的验证方式，并补上编码类与结构类边界（对应 6.2.3 端到端自动化测试）。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1031--背景与动机>10.3.1  背景与动机<a href=#1031--背景与动机 class=hash-link aria-label="10.3.1  背景与动机的直接链接" title="10.3.1  背景与动机的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：验证方式是「转换前 / 转换后同姿态对照」：同一动作、同一相机角度抓关键帧，比对骨骼姿态与形变是否一致，而不是看骨骼数量对不对。最典型的问题是 BDD（Behavior Driven Development，行为驱动开发）断言全绿、实机却横躺——断言没覆盖渲染后的真实姿态，所以自动比对必须建立在「看得到的结果」上。边界集中在极端骨骼结构与日文骨名编码（SJIS 字节上限）；性能只做「基本达标」的判定，深挖留给第 11 章。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：同姿态对照的输入端（动作、相机、关键帧）如何固定 + 首次假绿的断言写法如何被推翻重写]</li>
+<li class=""><strong>图示</strong>：图 10-3 转换结果端到端（End-to-End，E2E）比对流程（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（转换实现类方案、减骨处理）、issue（播放动画验收、减骨验收）、代码路径（工具仓库测试目录）]</li>
+</ul>
+<blockquote>
+<p><strong>课堂互动</strong>：转换前后的两个模型，你会先比什么、后比什么？试着列 3 个必须相等的量，再和本节的比对清单（表 10-4）对照。</p>
+</blockquote>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1032--完整实战对话>10.3.2  完整实战对话<a href=#1032--完整实战对话 class=hash-link aria-label="10.3.2  完整实战对话的直接链接" title="10.3.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<p>本轮对话主线（第一遍只列主线，第二遍按样章 §9.2.2「第 X 轮对话」体例展开）：</p>
+<ol>
+<li class="">同姿态对照：同一动作、同一相机角度抓关键帧，比对骨骼姿态与形变是否一致。</li>
+<li class="">第一次假绿：BDD 断言全绿而实机横躺，断言被推翻重写，改为验证渲染后的真实姿态。</li>
+<li class="">自动比对脚本：确定判据（哪些量必须相等、容差如何定）与比对流程。</li>
+<li class="">编码边界：SJIS 字节上限导致骨名写不进动作文件，落成编码边界用例与防回归门禁（新增一条规则即不许回退）。</li>
+<li class="">结构边界与性能口径：极端骨骼结构用例；性能「基本达标」的判定口径。</li>
+</ol>
+<ul>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：比对脚本判据与容差的最小做法 + 编码边界用例与门禁脚本的最小写法（含「加一条规则就不许回退」的写法）]</li>
+<li class=""><strong>图示</strong>：图 10-3 转换结果端到端（End-to-End，E2E）比对流程（TODO [需新制]）；表 10-4 转换结果验证 checklist（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（转换实现类方案、骨名编码规范化、减骨处理）、issue（播放动画验收、蒙皮索引越界修复）、记忆时间线（骨名规范化过程）、参考资料（项目访谈整理）编码边界段、代码路径（工具仓库测试目录）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1033--小结>10.3.3  小结<a href=#1033--小结 class=hash-link aria-label="10.3.3  小结的直接链接" title="10.3.3  小结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：判据必须长在「看得到的结果」上；断言只验证中间数据，就会得到全绿却是假的证据。</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：把「假绿」的两种成因（断言未执行 / 断言对象不对）各配一个本节案例]</li>
+<li class=""><strong>图示</strong>：无独立图表</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.3.2 各条素材]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1034--成果展示>10.3.4  成果展示<a href=#1034--成果展示 class=hash-link aria-label="10.3.4  成果展示的直接链接" title="10.3.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：可复用物为转换结果比对脚本与对照表、转换结果验证 checklist、SJIS 骨名编码边界处理表与防回归门禁。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：可复用物清单与使用方式（脚本入口、输入、输出）]</li>
+<li class=""><strong>图示</strong>：图 10-3 转换结果端到端（End-to-End，E2E）比对流程（TODO [需新制]）；表 10-3 SJIS 骨名边界处理表（TODO [需新制，基于参考资料]）；表 10-4 转换结果验证 checklist（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（骨名编码规范化、转换实现类方案）、issue（播放动画验收、减骨验收）、代码路径（工具仓库测试目录）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1035--总结>10.3.5  总结<a href=#1035--总结 class=hash-link aria-label="10.3.5  总结的直接链接" title="10.3.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：迁移判据：先列 3 个必须相等的量与 2 个边界用例，再写断言；只看单一量（例如骨骼数量）全部通过就视为完成，是最常见的假通过。易错点：TODO [第二遍展开：假绿断言的写法与重写后的判据对照]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节方法流程图 + 编码边界门禁如何固化为可回归项]</li>
+<li class=""><strong>图示</strong>：无独立图表（方法流程图待第二遍定）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.3.2 各条素材]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=104--交付与使用>10.4  交付与使用<a href=#104--交付与使用 class=hash-link aria-label="10.4  交付与使用的直接链接" title="10.4  交付与使用的直接链接" translate=no>​</a></h2>
+<p>把工具打包成可分发产物、写使用说明，并进入小步迭代。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1041--背景与动机>10.4.1  背景与动机<a href=#1041--背景与动机 class=hash-link aria-label="10.4.1  背景与动机的直接链接" title="10.4.1  背景与动机的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：交付物 = 打包脚本 + 面向使用者的说明（如何运行、输入输出是什么、依赖什么）；说明文档最容易漏前置依赖和参数含义，必须当成「别人的电脑」照着运行一遍才算交付完成。小工具同样有长期迭代，输入全部来自真实模型的反馈。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：打包产物形态与说明文档漏项实录（漏了哪个依赖、对方怎么失败）]</li>
+<li class=""><strong>图示</strong>：无独立图表（TODO [图表：打包与使用说明是否需要流程图，待第二遍定]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：代码路径（工具仓库根目录：说明文档与打包脚本）、issue（开源许可与打包）、决策记录（工具代码审核清单）、参考资料（行业资料整理）开源段]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1042--完整实战对话>10.4.2  完整实战对话<a href=#1042--完整实战对话 class=hash-link aria-label="10.4.2  完整实战对话的直接链接" title="10.4.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<p>本轮对话主线（第一遍只列主线，第二遍按样章 §9.2.2「第 X 轮对话」体例展开）：</p>
+<ol>
+<li class="">打包形态与脚本：把项目内工具整理为可分发的打包产物。</li>
+<li class="">开源化：从项目内工具转为独立开源仓库，配套许可说明与代码审核 checklist。</li>
+<li class="">使用说明漏项：漏前置依赖、参数不解释导致对方失败，需照说明在陌生环境重跑并补全。</li>
+<li class="">迭代三例：骨名归一、裙摆安全削减、减骨后重新锚定，每次小改动加一条防回归用例。</li>
+</ol>
+<ul>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：3 条真实反馈 → 改动 → 固化用例的最小闭环 + 说明文档漏项实录]</li>
+<li class=""><strong>图示</strong>：无独立图表（TODO [图表：打包与使用说明是否需要流程图，待第二遍定]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（减骨处理、骨名归一）、issue（骨名归一与轻量压测、开源许可与打包）、代码路径（工具仓库根目录）、决策记录（工具代码审核清单）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1043--小结>10.4.3  小结<a href=#1043--小结 class=hash-link aria-label="10.4.3  小结的直接链接" title="10.4.3  小结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：交付是否成立，不取决于打包命令执行成功，而取决于另一台机器上的陌生使用者能否照着说明运行通过。</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：把「陌生机器重跑」写成可执行的交付 checklist]</li>
+<li class=""><strong>图示</strong>：无独立图表</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.4.2 各条素材]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1044--成果展示>10.4.4  成果展示<a href=#1044--成果展示 class=hash-link aria-label="10.4.4  成果展示的直接链接" title="10.4.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：产出为打包产物 + 使用说明 + 独立开源小工具（泛化描述，不写仓库名与协议细节）+ 骨骼转换工具代码审核 checklist。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：成果形态与目录结构（打包脚本、说明文档、示例）]</li>
+<li class=""><strong>图示</strong>：无独立图表（TODO [图表：打包与使用说明是否需要流程图，待第二遍定]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：代码路径（工具仓库根目录）、issue（开源许可与打包）、决策记录（工具代码审核清单）、参考资料（行业资料整理）开源段]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1045--总结>10.4.5  总结<a href=#1045--总结 class=hash-link aria-label="10.4.5  总结的直接链接" title="10.4.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：迁移判据：说明文档以「陌生机器照做一次能运行通过」为验收标准，而不是以「写完了」为标准。易错点：TODO [第二遍展开：说明文档的两类漏项（前置依赖、参数含义）与补法]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节方法流程图]</li>
+<li class=""><strong>图示</strong>：无独立图表（方法流程图待第二遍定）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.4.2 各条素材]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=105--持续改进>10.5  持续改进<a href=#105--持续改进 class=hash-link aria-label="10.5  持续改进的直接链接" title="10.5  持续改进的直接链接" translate=no>​</a></h2>
+<p>总结该工具后续的改进方向与「沉淀为脚本 / 技能」的做法，衔接第 11 章的性能深水区。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1051--背景与动机>10.5.1  背景与动机<a href=#1051--背景与动机 class=hash-link aria-label="10.5.1  背景与动机的直接链接" title="10.5.1  背景与动机的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：把验证判据与重复动作沉淀为脚本和技能（骨骼减面 worker 化、架构文档、固定检查口径），让下一次同类模型接入不再依赖人反复试错。本章不做性能，真正的深水区交给第 11 章。工具交付后被下游消费才算交付：下游编辑器上传时统一走同一转换入口、骨名约定对得上但模型前向轴不一致两类实例，都会反过来要求工具侧收口。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：哪些判据已沉淀为脚本或技能、哪些仍靠人判断]</li>
+<li class=""><strong>图示</strong>：无独立图表</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：项目文档（worker 架构）、变更记录（worker 方案）、issue（动画 worker 化）、素材增量（下游消费两类实例：统一转换入口接入、前向轴不一致）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1052--完整实战对话>10.5.2  完整实战对话<a href=#1052--完整实战对话 class=hash-link aria-label="10.5.2  完整实战对话的直接链接" title="10.5.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<p>本轮对话主线（第一遍只列主线，第二遍按样章 §9.2.2「第 X 轮对话」体例展开）：</p>
+<ol>
+<li class="">骨骼减面 worker 化：把原先在主线程上的计算移出主线程。</li>
+<li class="">骨骼 worker 架构文档：把架构与边界写成可查阅的文档。</li>
+<li class="">固定检查口径：把每次都要人重讲一遍的检查项固化为固定口径。</li>
+<li class="">下游消费：下游编辑器上传时统一走同一转换入口（落槽保存已转换产物）；下游反馈骨名约定对得上、模型前向轴却差 90°（表现为模型「横着走」），需回到工具侧收口判据。</li>
+<li class="">过渡到第 11 章：本章止于正确性与交付，性能与并行处理在第 11 章展开。</li>
+</ol>
+<ul>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：哪些判据已沉淀为脚本或技能、哪些仍靠人；给出衔接第 11 章的一句过渡]</li>
+<li class=""><strong>图示</strong>：无独立图表</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：项目文档（worker 架构）、变更记录（worker 方案）、issue（动画 worker 化）、素材增量（下游消费两类实例：统一转换入口接入、前向轴不一致）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1053--小结>10.5.3  小结<a href=#1053--小结 class=hash-link aria-label="10.5.3  小结的直接链接" title="10.5.3  小结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：沉淀是否成立的判据是：下一个同类任务不再需要人把同一套判据重新讲一遍。</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §9.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：从「人记住的判据」到「脚本 / 技能里的判据」的迁移判据]</li>
+<li class=""><strong>图示</strong>：无独立图表</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.5.2 各条素材]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1054--成果展示>10.5.4  成果展示<a href=#1054--成果展示 class=hash-link aria-label="10.5.4  成果展示的直接链接" title="10.5.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：产出为骨骼 worker 架构文档与可复用的 worker 化方案（把主线程计算移出）。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：文档与方案的可复用部分清单]</li>
+<li class=""><strong>图示</strong>：无独立图表</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：项目文档（worker 架构）、变更记录（worker 方案）、素材增量（下游接入形态）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1055--总结>10.5.5  总结<a href=#1055--总结 class=hash-link aria-label="10.5.5  总结的直接链接" title="10.5.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：迁移判据：一个工具的「可维护性」看判据有没有离开人的记忆、进入脚本与文档。易错点：TODO [第二遍展开：沉淀失败（写了文档仍靠人）的成因]</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节方法流程图 + 与第 11 章的衔接句]</li>
+<li class=""><strong>图示</strong>：无独立图表（方法流程图待第二遍定）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：综合 10.5.2 各条素材]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=106--本章小结>10.6  本章小结<a href=#106--本章小结 class=hash-link aria-label="10.6  本章小结的直接链接" title="10.6  本章小结的直接链接" translate=no>​</a></h2>
+<p>本章用一个「小体量单点工具」的从零开发，走完了需求分析 → 核心实现 → 测试与验证 → 交付与使用 → 持续改进的完整闭环。回头看，可以带走的是「小工具如何做到可信、可交付」这一条判断线。</p>
+<p><strong>本章讲解了哪些知识点</strong></p>
+<ul>
+<li class="">单点工具的最短闭环：痛点穷举 → 功能与 MVP 边界 → 骨名映射与层级重构 → 同姿态自动比对 → 打包交付，体量最小但一步都不能省。</li>
+<li class="">验证要点：工具可不可信取决于能否自动比对「转换前后是否等价」——智能体自报通过不等于真通过。</li>
+<li class="">交付要点：交付的判据是陌生机器上的陌生使用者照着说明运行通过。</li>
+<li class="">体量与复杂度定位：本章只做正确性，第 11 章才进并行与性能深水区，第 12 章进系统复杂度。</li>
+</ul>
+<p>TODO [第二遍：按样章 §9.6 口径，把「本章讲解了哪些知识点」扩写为完整段落]</p>
+<p><strong>3句方法论金句</strong></p>
+<p>（1）「智能体自报通过 ≠ 真通过。」TODO [第二遍：补本章对应说明]
+（2）「AI 不是均衡器，而是放大器。」TODO [第二遍：补本章对应说明]
+（3）「从写代码变成了判断代码。」TODO [第二遍：补本章对应说明]</p>
+<p><strong>核心工作流回顾</strong></p>
+<p>痛点 → 功能边界 → 算法实现 → 同姿态自动比对 → 打包交付。TODO [第二遍：补核心工作流回顾段落与流程图，对应样章 §9.2.5 体例]</p>
+<p><strong>本章电子资料</strong></p>
+<p>工具的长周期改动不止正文展开的几段，其余改动与配套记录一并整理在随书电子资料中。TODO [电子资料位置：条目名与索引口径待补]</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=107--课后练习>10.7  课后练习<a href=#107--课后练习 class=hash-link aria-label="10.7  课后练习的直接链接" title="10.7  课后练习的直接链接" translate=no>​</a></h2>
+<ol>
+<li class="">选一个「有明确输入输出、可自动比对」的小工具（格式转换、批量处理、数据清洗），走完 需求 → 实现 → 自动比对验证 → 打包 四步。</li>
+<li class="">为它写一个同姿态（或同输入）前后对照的比对脚本，并至少设计 2 个编码类或结构类边界用例。</li>
+<li class="">写一份使用说明，请另一个人或另一台机器照着运行通过，记录说明文档漏掉的依赖与参数。</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章-todo-与待补清单>本章 TODO 与待补清单<a href=#本章-todo-与待补清单 class=hash-link aria-label="本章 TODO 与待补清单的直接链接" title="本章 TODO 与待补清单的直接链接" translate=no>​</a></h2>
+<p><strong>表 10-X  本章 TODO 与待补清单</strong></p>
+<p>（表号顺延待第二遍统一：章首第一张表为表 10-1 学习路线图，正文表格按大纲「四、图表规划」顺延为表 10-2~表 10-4；章末本表编号第二遍统一排定。）</p>
+<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>现约 10.7k 字 → 第二遍扩写（开源书，不卡页数）<td>第一遍只给结构<tr><td style=text-align:center>2<td>10.2.2、10.3.2、10.4.2、10.5.2<td>案例<td>各节「完整实战对话」的 AI 交互展示待第二遍按样章 §9.2.2「第 X 轮对话」体例补<td>模板写作约定第 10 条<tr><td style=text-align:center>3<td>10.1.1~10.1.4<td>案例<td>需求分析节（10.1）原属旧 10.1.1/10.1.2 的对话展示，重组后需并入本节（样章 §9.1 口径为叙述式，不设对话轮次）<td>原草稿 10.1.1、10.1.2 的「AI 交互展示」行<tr><td style=text-align:center>4<td>章首 表 10-1<td>图表<td>学习路线图占表 10-1，与大纲图表规划的「表 10-1 骨名映射对照表」撞号，正文已按大纲规划顺延（骨名映射对照表 → 表 10-2），第二遍统一编号<td>大纲「四、图表规划」<tr><td style=text-align:center>5<td>10.1.1、10.1.2、10.2.2、10.3.2、10.4.1<td>素材锚点<td>需从参考资料（项目访谈整理，骨骼转换段）与参考资料（行业资料整理，骨骼 / 减面 / 开源段）抽出可引用原文锚点，正文现仅一句摘要<td>大纲 §五 #1（素材已补齐）<tr><td style=text-align:center>6<td>10.1.1、10.2.2<td>资料<td>骨名约定、世界与局部矩阵的知识链接具体出处待补<td>必备要素「知识链接」<tr><td style=text-align:center>7<td>10.2.2<td>素材缺口<td>多轮纠偏只写到根因层，缺按轮次的最小对话摘录（横躺与 A-pose、手臂扭曲、网格坐标）<td>大纲候选池无逐轮对话素材<tr><td style=text-align:center>8<td>10.2.1、10.2.2<td>图表<td>界面与批量处理是否单独成图待定<td>大纲「四、图表规划」无对应项<tr><td style=text-align:center>9<td>10.4.1<td>图表<td>打包与使用说明是否需要流程图待定<td>大纲「四、图表规划」无对应项<tr><td style=text-align:center>10<td>10.3.2、10.3.4<td>图表<td>图 10-3、表 10-3、表 10-4 待新制；图 10-2 待工具运行界面截图（需工具可运行）<td>大纲「四、图表规划」<tr><td style=text-align:center>11<td>10.4 / 章级<td>待兄弟确认<td>PMX 减面工具归属：在 10.4 提及交付，还是以第 11 章 11.4 为主<td>大纲 §五 #4<tr><td style=text-align:center>12<td>10.4.1<td>待兄弟确认<td>开源仓名称与许可细节（正文按「独立开源小工具」泛化，未写仓名与协议）<td>大纲 §五 #3<tr><td style=text-align:center>13<td>章级<td>待兄弟确认<td>本章由原「模组编辑器」改为「从零开发骨骼转换工具」，模组编辑器案例弃用（其中「无物理数据跳过烘焙」归第 11 章、数据恢复事故归第 8 章反例）<td>大纲 §五 #2<tr><td style=text-align:center>14<td>10.1.3、10.1.4<td>素材锚点<td>电子资料清单（changes / issue / 记忆时间线来源名）与归档位置待核对<td>无素材<tr><td style=text-align:center>15<td>全章 3 级标题<td>待兄弟确认<td>3 级标题已按样章（第 9 章）五段式重排，若 <code>contents/目录/目录_2026_12_24_修订版.md</code> 第 10 章仍为旧 3 级标题，需同步更新目录<td>硬要求「目录结构应与样章一致」<tr><td style=text-align:center>16<td>本章 TODO 表<td>图表<td>正文表号已顺延、章末本表编号第二遍统一排定<td>硬要求「表号按大纲规划顺延」<tr><td style=text-align:center>17<td>10.5.1、10.5.2<td>素材增量<td>下游消费类增量素材两条（下游编辑器上传统一转换入口；骨名约定对得上但模型前向轴差 90°）待第二遍回查原文并落成最小实例<td>素材增量索引 §五 D（第 10 章）<tr><td style=text-align:center>18<td>10.5.4<td>素材增量<td>下游接入形态作为可复用成果的呈现方式待补<td>素材增量索引 §五 D（第 10 章）<tr><td style=text-align:center>19<td>10.6、10.2.3~10.5.3<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）与各主题节「本节知识要点」表待第二遍补齐<td>样章 §9.6、§9.2.3 体例</table>
+<p><strong>本章素材来源（仅来源名，不带日期与编号）</strong></p>
+<ul>
+<li class="">changes：骨骼转换立项方案、骨名重命名原型、动画 v3、骨骼减面方案、V10 方案、V11 修复、V11.1 网格修复、抽包重构、骨骼 worker 方案、减骨裙摆安全削减、骨名 SJIS 规范化、减骨重锚</li>
+<li class="">issue：骨名重命名与基础映射、播放动画验收、多轮转换验收（横躺与 A-pose、手臂扭曲、世界与动画四元数）、层级重构修复、开源许可与打包、蒙皮索引越界修复、骨名归一与轻量压测、骨骼动画 worker 化</li>
+<li class="">记忆时间线：项目开发过程记录（立项、改名、转换方案、验收失败、骨名规范化）</li>
+<li class="">参考资料：项目访谈整理（骨骼转换段）；行业资料整理（骨骼、减面与开源段）</li>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label=文件选项卡><a class="pagination-nav__link pagination-nav__link--prev" href=/VibeCodingBook/docs/ch09><div class=pagination-nav__sublabel>上一页</div><div class=pagination-nav__label>第9章  从零开发论坛案例</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/VibeCodingBook/docs/ch11><div class=pagination-nav__sublabel>下一页</div><div class=pagination-nav__label>第11章  从零开发 VMD 物理烘焙工具</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#本章导读 class="table-of-contents__link toc-highlight">本章导读</a><li><a href=#学习目标 class="table-of-contents__link toc-highlight">学习目标</a><li><a href=#技能目标 class="table-of-contents__link toc-highlight">技能目标</a><li><a href=#101--需求分析 class="table-of-contents__link toc-highlight">10.1  需求分析</a><ul><li><a href=#1011--背景与动机 class="table-of-contents__link toc-highlight">10.1.1  背景与动机</a><li><a href=#1012--效果与功能 class="table-of-contents__link toc-highlight">10.1.2  效果与功能</a><li><a href=#1013--哪些功能在电子资料中可查 class="table-of-contents__link toc-highlight">10.1.3  哪些功能在电子资料中可查</a><li><a href=#1014--哪些功能接下来展示为什么选它们 class="table-of-contents__link toc-highlight">10.1.4  哪些功能接下来展示，为什么选它们</a></ul><li><a href=#102--核心实现 class="table-of-contents__link toc-highlight">10.2  核心实现</a><ul><li><a href=#1021--背景与动机 class="table-of-contents__link toc-highlight">10.2.1  背景与动机</a><li><a href=#1022--完整实战对话 class="table-of-contents__link toc-highlight">10.2.2  完整实战对话</a><li><a href=#1023--小结 class="table-of-contents__link toc-highlight">10.2.3  小结</a><li><a href=#1024--成果展示 class="table-of-contents__link toc-highlight">10.2.4  成果展示</a><li><a href=#1025--总结 class="table-of-contents__link toc-highlight">10.2.5  总结</a></ul><li><a href=#103--测试与验证 class="table-of-contents__link toc-highlight">10.3  测试与验证</a><ul><li><a href=#1031--背景与动机 class="table-of-contents__link toc-highlight">10.3.1  背景与动机</a><li><a href=#1032--完整实战对话 class="table-of-contents__link toc-highlight">10.3.2  完整实战对话</a><li><a href=#1033--小结 class="table-of-contents__link toc-highlight">10.3.3  小结</a><li><a href=#1034--成果展示 class="table-of-contents__link toc-highlight">10.3.4  成果展示</a><li><a href=#1035--总结 class="table-of-contents__link toc-highlight">10.3.5  总结</a></ul><li><a href=#104--交付与使用 class="table-of-contents__link toc-highlight">10.4  交付与使用</a><ul><li><a href=#1041--背景与动机 class="table-of-contents__link toc-highlight">10.4.1  背景与动机</a><li><a href=#1042--完整实战对话 class="table-of-contents__link toc-highlight">10.4.2  完整实战对话</a><li><a href=#1043--小结 class="table-of-contents__link toc-highlight">10.4.3  小结</a><li><a href=#1044--成果展示 class="table-of-contents__link toc-highlight">10.4.4  成果展示</a><li><a href=#1045--总结 class="table-of-contents__link toc-highlight">10.4.5  总结</a></ul><li><a href=#105--持续改进 class="table-of-contents__link toc-highlight">10.5  持续改进</a><ul><li><a href=#1051--背景与动机 class="table-of-contents__link toc-highlight">10.5.1  背景与动机</a><li><a href=#1052--完整实战对话 class="table-of-contents__link toc-highlight">10.5.2  完整实战对话</a><li><a href=#1053--小结 class="table-of-contents__link toc-highlight">10.5.3  小结</a><li><a href=#1054--成果展示 class="table-of-contents__link toc-highlight">10.5.4  成果展示</a><li><a href=#1055--总结 class="table-of-contents__link toc-highlight">10.5.5  总结</a></ul><li><a href=#106--本章小结 class="table-of-contents__link toc-highlight">10.6  本章小结</a><li><a href=#107--课后练习 class="table-of-contents__link toc-highlight">10.7  课后练习</a><li><a href=#本章-todo-与待补清单 class="table-of-contents__link toc-highlight">本章 TODO 与待补清单</a></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>本书</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/VibeCodingBook/docs/>开始阅读</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>作者</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://yangyuanchao.cn/ target=_blank rel="noopener noreferrer" class=footer__link-item>个人站<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class=footer__link-item>3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>© 2026 杨元超</div></div></div></footer></div></body>

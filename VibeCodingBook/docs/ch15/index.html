@@ -1,0 +1,231 @@
+<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch15" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第15章 构建自动写博文工作流案例 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch15 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第15章  构建自动写博文工作流案例 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-24 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-24 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch15 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch15 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch15 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch15","name":"第15章  构建自动写博文工作流案例","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.1831fa4d.js defer></script><script src=/VibeCodingBook/assets/js/main.7bb57cdc.js defer></script></head><body><svg style="display: none;"><defs>
+<symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding 案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发骨骼转换工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从零开发多人联网游戏案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动修复 Bug 工作流案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current=page href=/VibeCodingBook/docs/ch15><span class=linkLabel_WmDU>第15章  构建自动写博文工作流案例</span></a></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第15章  构建自动写博文工作流案例</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
+<p>第一遍草稿 · 2026-12-24 · 第一遍只看结构不看篇幅（开源书，不统计学时/页数）
+标题来源：<code>contents/目录/目录_2026_12_24_修订版.md</code>（1/2 级标题逐字照抄，编号后空两格，标题末尾无标点；3 级标题按样章（第 9 章）骨架统一为五段式）
+内容来源：新增章节（2026-12-24 兄弟追加）—— 素材来自「把每天干过的事写成零基础读者能懂的文章」这条流水线的实际记录（见章末「本章素材来源」）
+结构：按样章（第 9 章）骨架重组——章首导读 + 学习/技能目标，正文五节，每节「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」，章末小结 + 课后练习 + 本章 TODO
+定位：<strong>教读者照着搭</strong>自己的工作流——重点是「怎么建、怎么驱动、怎么判断成了」，不是实现细节</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章导读>本章导读<a href=#本章导读 class=hash-link aria-label=本章导读的直接链接 title=本章导读的直接链接 translate=no>​</a></h2>
+<p>每天做的事很多，能写成文章的很少：素材散在提交记录与会话里，写一篇要重新翻一遍，写出来还常常「读起来顺、却查不到出处」。本章要回答的问题是：能不能把「把每天干过的事写成零基础读者能懂的文章」也做成一条流水线——素材只从真实记录里取、骨架全类统一、机器先判合格、发布后去线上核对一次。同上一章一样，本章不追求「一键生成」，而是教读者按同一套思路，在自己项目里搭一条同类的内容生产工作流。</p>
+<p>全章按「案例背景与整体流程 → 素材层：从真实记录中取素材 → 骨架与读者口径 → 判据层：让机器先判合格 → 发布与线上核对」五节展开，每节沿「背景与动机 → 完整实战对话 → 小结 → 成果展示 → 总结」同一条线索推进。</p>
+<p><strong>表 15-1  本章学习路线图</strong></p>
+<table><thead><tr><th>阶段<th>目标<th>难度<tbody><tr><td>案例背景与整体流程<td>看清「素材 → 骨架 → 判据 → 发布 → 核对」五步各自解决什么<td>★★<tr><td>素材层<td>从真实记录里捞出可回查的素材，缺关键一轮就不开写<td>★★★<tr><td>骨架与读者口径<td>用固定节序与读者表，让每篇文章的结构一致<td>★★★<tr><td>判据层<td>让机器先用退出码判断「能不能发」<td>★★★★<tr><td>发布与线上核对<td>发布之后去线上对一次，才算真的发出去<td>★★★</table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=学习目标>学习目标<a href=#学习目标 class=hash-link aria-label=学习目标的直接链接 title=学习目标的直接链接 translate=no>​</a></h2>
+<p>（1）理解内容流水线的三段判断链：素材谁提供、骨架谁定、谁来验收。</p>
+<p>（2）掌握「素材必须可回查」的纪律：只取真实发言、缺关键轮次就重捞、不拿整理过的示例冒充原话。</p>
+<p>（3）认识「机器先判、人只判两件」的分工：判据跑退出码，人只判主题高度与汇报能否自证。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=技能目标>技能目标<a href=#技能目标 class=hash-link aria-label=技能目标的直接链接 title=技能目标的直接链接 translate=no>​</a></h2>
+<p>（1）能在自己的会话或工单记录里，按关键词与主题链筛出一组可写成文章的候选素材。</p>
+<p>（2）能为一类文章定一套固定骨架（每节有职能），并让「缺节」由脚本报错。</p>
+<p>（3）能为发布前设一组判据命令，并能说出每条判据的退出码含义；发布后能说清怎么核对线上真实状态。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=151--案例背景与整体流程>15.1  案例背景与整体流程<a href=#151--案例背景与整体流程 class=hash-link aria-label="15.1  案例背景与整体流程的直接链接" title="15.1  案例背景与整体流程的直接链接" translate=no>​</a></h2>
+<p>讲清这条内容工作流的整体形态：五步各解决什么问题、每一步的失败态长什么样。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1511--背景与动机>15.1.1  背景与动机<a href=#1511--背景与动机 class=hash-link aria-label="15.1.1  背景与动机的直接链接" title="15.1.1  背景与动机的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：持续输出技术文章，瓶颈通常不在「打字」，而在可信：素材会失真（写出来的对话没人说过）、主题会太矮（写成流水账）、判据会假绿（「检查全过」但线上打不开）、骨架会各写一套（读者每次重新找结构）。这条流水线就是针对这四类问题的回答。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：四类问题的真实形态各一句 + 试过的三条路里为什么前两条不可行（靠回忆、放任模型自由写）]</li>
+<li class=""><strong>图示</strong>：图 15-1 自动写博文工作流全景图（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（个人站搭建与改版、博文生成流水线落地）、技能（博文生成、每日发布）、记忆时间线（博文流水线推进过程）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1512--效果与功能>15.1.2  效果与功能<a href=#1512--效果与功能 class=hash-link aria-label="15.1.2  效果与功能的直接链接" title="15.1.2  效果与功能的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：整条流水线提供五步能力——① 从真实记录里捞素材（含「最初提需求」那一轮）；② 定主题与读者；③ 按固定骨架写稿；④ 机器先判合格（四条判据命令）；⑤ 发布并做线上核对。人只判两件事：主题够不够高、汇报里那一段能不能自证。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：五步各自的输入 / 产出 / 怎么算成功 / 怎么算失败 一张表]</li>
+<li class=""><strong>图示</strong>：表 15-2 五步的输入产出与成败判据（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线落地、个人站 SEO 与站内搜索）、技能（博文生成、每日发布）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1513--哪些功能在电子资料中可查>15.1.3  哪些功能在电子资料中可查<a href=#1513--哪些功能在电子资料中可查 class=hash-link aria-label="15.1.3  哪些功能在电子资料中可查的直接链接" title="15.1.3  哪些功能在电子资料中可查的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：本案例涉及的素材检索方式、骨架清单、四条判据命令、发布与核对流程，都能在随书电子资料中找到对应记录与原始代码；正文只讲搭建步骤与判断依据，具体实现交给读者自己的智能体。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：电子资料里能查到的条目分类（方案、判据脚本、变化记录、发布记录）与读者可跳过的深度]</li>
+<li class=""><strong>图示</strong>：无（以文字清单为主）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（个人站系列）、技能（博文生成与每日发布）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1514--哪些功能接下来展示为什么选它们>15.1.4  哪些功能接下来展示，为什么选它们<a href=#1514--哪些功能接下来展示为什么选它们 class=hash-link aria-label="15.1.4  哪些功能接下来展示，为什么选它们的直接链接" title="15.1.4  哪些功能接下来展示，为什么选它们的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：接下来按四段展开——素材层、骨架与读者口径、判据层、发布与线上核对。选这四段的理由是它们正对应四类失真：素材层防「编」、骨架层防「散」、判据层防「假绿」、发布核对防「没发出去」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：每段「防的是哪一类失真」的边界句，说明与其他章（第 5 章工作流、第 6 章测试体系、第 14 章自动修复）的分工]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线落地）]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=152--素材层从真实记录中取素材>15.2  素材层：从真实记录中取素材<a href=#152--素材层从真实记录中取素材 class=hash-link aria-label="15.2  素材层：从真实记录中取素材的直接链接" title="15.2  素材层：从真实记录中取素材的直接链接" translate=no>​</a></h2>
+<p>讲这条工作流的第一段：素材从哪来、怎么算真、缺了怎么办。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1521--背景与动机>15.2.1  背景与动机<a href=#1521--背景与动机 class=hash-link aria-label="15.2.1  背景与动机的直接链接" title="15.2.1  背景与动机的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：最早一版让模型按当天改动「编一段对话」，读起来很顺，但里面的话没人说过。素材层的动机是把「素材来源」变成可回查的东西：只取真实的用户发言、标注日期与时刻、并且必须能找到「最初提需求」的那一轮；找不到就换关键词重捞，仍然找不到就不开写。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一条候选素材必须带的字段（时间、来源会话、正文、是否「建任务那一轮」）+ 噪声过滤（系统通知、压缩摘要）]</li>
+<li class=""><strong>图示</strong>：图 15-2 素材筛选与判定链路（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线落地、素材检索口径修正）、技能（博文生成）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1522--完整实战对话>15.2.2  完整实战对话<a href=#1522--完整实战对话 class=hash-link aria-label="15.2.2  完整实战对话的直接链接" title="15.2.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：这一节展示人怎么把素材口径讲清楚：先指出「这个对话不是真实对话」，再定「以我开口为分轮依据」，最后定「找不到建任务那一轮就重捞、不允许拿整理过的示例凑」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三轮对话（指出对话是编的 → 回归真实轮次 → 定「缺轮次就重捞」的硬规则）与每轮结论]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线落地）、技能（博文生成）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1523--小结>15.2.3  小结<a href=#1523--小结 class=hash-link aria-label="15.2.3  小结的直接链接" title="15.2.3  小结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：素材层的判据是「这一句话说得出是哪一天、哪一次会话里说的」；说不出就不许进正文。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与判据句]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线落地）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1524--成果展示>15.2.4  成果展示<a href=#1524--成果展示 class=hash-link aria-label="15.2.4  成果展示的直接链接" title="15.2.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：这一段做完，得到一份候选轮次清单：每条带日期、时刻、来源会话，并标出哪一轮是「最初提需求」；拼不成「提出 → 修正 → 追问」的链就直接判定素材不够。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一份真实候选清单的样子（脱敏）+ 拼链成功的判据]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线落地）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1525--总结>15.2.5  总结<a href=#1525--总结 class=hash-link aria-label="15.2.5  总结的直接链接" title="15.2.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：素材层决定文章的「可信上限」——后面写得再好，素材是编的，这篇文章就要重写。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句过渡，引出下一节「骨架与读者口径」]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线落地）]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=153--骨架与读者口径>15.3  骨架与读者口径<a href=#153--骨架与读者口径 class=hash-link aria-label="15.3  骨架与读者口径的直接链接" title="15.3  骨架与读者口径的直接链接" translate=no>​</a></h2>
+<p>讲第二段：文章的固定节序与读者表，为什么必须全类一套。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1531--背景与动机>15.3.1  背景与动机<a href=#1531--背景与动机 class=hash-link aria-label="15.3.1  背景与动机的直接链接" title="15.3.1  背景与动机的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：同一批文章，有的有对话节、有的没有，读者每次都要重新找「这节讲什么」；读者表也只写人、不写智能体。骨架层的动机是把「结构」变成固定物：每节有职能、缺哪节由脚本报错，读者表明确写到「智能体读者」这一行。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：固定节序的职能说明（每节回答什么问题）+ 为什么读者表要含「人用的智能体」一档]</li>
+<li class=""><strong>图示</strong>：表 15-3 固定骨架与各节职能（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线结构定型）、技能（博文生成）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1532--完整实战对话>15.3.2  完整实战对话<a href=#1532--完整实战对话 class=hash-link aria-label="15.3.2  完整实战对话的直接链接" title="15.3.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：这一节展示人怎么把骨架定型：先指出「重复的节要删」「读者为什么都是人、没有智能体」，再定「全类一套骨架」，最后把「缺节报错」写成脚本判据。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三轮对话（删重复节 → 补智能体读者行 → 骨架固定 + 缺节报错）与每轮结论]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线结构定型）、技能（博文生成）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1533--小结>15.3.3  小结<a href=#1533--小结 class=hash-link aria-label="15.3.3  小结的直接链接" title="15.3.3  小结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：骨架层的判据是「读者每篇都能在同一个位置找到同一类内容」；缺节不得静默跳过，要报出缺的是哪一节。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与判据句]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线结构定型）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1534--成果展示>15.3.4  成果展示<a href=#1534--成果展示 class=hash-link aria-label="15.3.4  成果展示的直接链接" title="15.3.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：这一段做完，每篇文章的节序一致，缺节会被脚本点名，读者表里三类读者各自能看到「什么时候翻到这篇、照做什么」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一篇文章的目录骨架（脱敏）+ 缺节报错的样子]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线结构定型）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1535--总结>15.3.5  总结<a href=#1535--总结 class=hash-link aria-label="15.3.5  总结的直接链接" title="15.3.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：骨架层把「写作」从每次重新设计结构，变成在一套结构里填内容。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句过渡，引出下一节「判据层」]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文生成流水线结构定型）]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=154--判据层让机器先判合格>15.4  判据层：让机器先判合格<a href=#154--判据层让机器先判合格 class=hash-link aria-label="15.4  判据层：让机器先判合格的直接链接" title="15.4  判据层：让机器先判合格的直接链接" translate=no>​</a></h2>
+<p>讲第三段：发布前的四条判据命令，以及为什么它们必须是「能跑出退出码」的东西。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1541--背景与动机>15.4.1  背景与动机<a href=#1541--背景与动机 class=hash-link aria-label="15.4.1  背景与动机的直接链接" title="15.4.1  背景与动机的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：规则写成六十多条清单让模型遵守，模型仍然挑着遵守——判据必须能跑出退出码，不能只是文档里的一句话。判据层的动机，是把「能发」的条件变成四条可执行的命令，任一非 0 就不许发。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：四条判据各管什么（文章规范 / 渲染体检 / 图表语法 / 发布干跑）、各自退出码含义、为什么少了任何一条都会有假绿]</li>
+<li class=""><strong>图示</strong>：表 15-4 四条判据与退出码含义（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文体检与发布门禁）、技能（博文生成）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1542--完整实战对话>15.4.2  完整实战对话<a href=#1542--完整实战对话 class=hash-link aria-label="15.4.2  完整实战对话的直接链接" title="15.4.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：这一节展示人怎么设「闸门」：先指出「检查全过但线上是坏的」，再把判据从「只验脚本」扩展到「验发布后的真实状态」，最后定「任一判据非 0 不许发、不删判据只改稿」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三轮对话（假绿现象 → 判据扩到线上 → 定「不删判据」的纪律）与每轮结论]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文体检与发布门禁）、技能（博文生成）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1543--小结>15.4.3  小结<a href=#1543--小结 class=hash-link aria-label="15.4.3  小结的直接链接" title="15.4.3  小结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：判据层的判据是「判据本身真的被执行了吗」——没有执行时机的判据等于不存在。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与判据句]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文体检与发布门禁）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1544--成果展示>15.4.4  成果展示<a href=#1544--成果展示 class=hash-link aria-label="15.4.4  成果展示的直接链接" title="15.4.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：这一段做完，一篇文章要发之前先跑四条命令，四条全 0 才进发布；出问题时打印的是「缺哪条、哪一行」，不是一句「检查通过」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：四条命令的实跑输出（脱敏）+ 一次被拦下的例子]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文体检与发布门禁）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1545--总结>15.4.5  总结<a href=#1545--总结 class=hash-link aria-label="15.4.5  总结的直接链接" title="15.4.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：判据层把「能不能发」从人的心情变成四个退出码。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句过渡，引出下一节「发布与线上核对」]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（博文体检与发布门禁）]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=155--发布与线上核对>15.5  发布与线上核对<a href=#155--发布与线上核对 class=hash-link aria-label="15.5  发布与线上核对的直接链接" title="15.5  发布与线上核对的直接链接" translate=no>​</a></h2>
+<p>讲第四段：发布之后必须去线上对一次，才算真的发出去。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1551--背景与动机>15.5.1  背景与动机<a href=#1551--背景与动机 class=hash-link aria-label="15.5.1  背景与动机的直接链接" title="15.5.1  背景与动机的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：脚本报「发布成功」只代表文件传上去了，不代表读者能打开：曾经同一周里有一篇稿子的检查全绿、发布脚本报成功，线上封面却是白的、链接打不开。这一节的动机是把验收落到线上：封面能取到、链接返回正常、线上字节与本地一致。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：发布后的核对顺序（落库 → 构建 → 上传与目录核对 → 刷新缓存与推送 → 线上巡检）与每一步的失败态]</li>
+<li class=""><strong>图示</strong>：图 15-3 发布与线上核对链路（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（个人站发布与线上核对）、记忆时间线（发布后白图与链接打不开的排查）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1552--完整实战对话>15.5.2  完整实战对话<a href=#1552--完整实战对话 class=hash-link aria-label="15.5.2  完整实战对话的直接链接" title="15.5.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：这一节展示人怎么要求「验到线上」：先指出「封面显示不了、链接访问不了」，再定「发布后要抓线上字节和本地比对」，最后定「目录逐个核对、404 先重试再判失败」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：三轮对话（发布后坏了 → 定线上核对 → 定重试口径）与每轮结论]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（个人站发布与线上核对）、记忆时间线（发布后白图与链接打不开的排查）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §9.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1553--小结>15.5.3  小结<a href=#1553--小结 class=hash-link aria-label="15.5.3  小结的直接链接" title="15.5.3  小结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：发布核对的判据是「线上看到的和本地写的是同一个东西」；脚本报成功不算成功。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：本节知识要点表（TODO [本节知识要点表待第二遍补]）与判据句]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（个人站发布与线上核对）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1554--成果展示>15.5.4  成果展示<a href=#1554--成果展示 class=hash-link aria-label="15.5.4  成果展示的直接链接" title="15.5.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：这一段做完，每篇文章发布后有可核对的结果：文章页可访问、字节数与本地一致、目录列表里能找到、站点地图与列表页同时含这篇。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一次核对的实际数字（脱敏，如库内篇数、线上目录数、字节一致）+ 核对脚本的输出形态]</li>
+<li class=""><strong>图示</strong>：表 15-5 发布核对项与判定（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（个人站发布与线上核对）]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=1555--总结>15.5.5  总结<a href=#1555--总结 class=hash-link aria-label="15.5.5  总结的直接链接" title="15.5.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：发布核对是这条流水线的最后一道闸：它把「我以为发了」变成「线上真的能打开」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：一句收束，把读者从「内容流水线」拉到「可迁移到任何对外输出」]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录（个人站发布与线上核对）]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=156--本章小结>15.6  本章小结<a href=#156--本章小结 class=hash-link aria-label="15.6  本章小结的直接链接" title="15.6  本章小结的直接链接" translate=no>​</a></h2>
+<ul>
+<li class=""><strong>要点</strong>：本章讲了一条「素材 → 骨架 → 判据 → 发布 → 线上核对」的内容生产工作流；四段各防一类失真，核心是让不可信的地方变成可回查的地方：素材能回到某一天某一句话，骨架能让读者每次都找到同一节，判据能用退出码说话，发布能在线上对一次字节。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：四块（本章讲解了哪些知识点 / 3 句方法论金句（TODO [从 6 句金句库选，选不到留 TODO]）/ 核心工作流回顾 / 本章电子资料）]</li>
+<li class=""><strong>图示</strong>：无</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：全章（博文流水线系列记录）]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=157--课后练习>15.7  课后练习<a href=#157--课后练习 class=hash-link aria-label="15.7  课后练习的直接链接" title="15.7  课后练习的直接链接" translate=no>​</a></h2>
+<ol>
+<li class="">在你自己的记录里（会话、工单、提交信息）按一个主题搜出候选素材，标出哪一条是「最初提需求」的那一轮。</li>
+<li class="">为一类你常写的文章定一套固定骨架（每节一句话职能），并写一个小脚本检查「缺节」。</li>
+<li class="">为发布前设计至少两条判据命令，并写出每条判据的退出码含义与失败时打印什么。</li>
+<li class="">发布一篇文章后，去线上做一次核对：链接是否可访问、内容与本地是否一致，记下核对结果。</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章-todo-与待补清单>本章 TODO 与待补清单<a href=#本章-todo-与待补清单 class=hash-link aria-label="本章 TODO 与待补清单的直接链接" title="本章 TODO 与待补清单的直接链接" translate=no>​</a></h2>
+<p><strong>表 15-X  本章 TODO 与待补清单</strong></p>
+<p>（表号顺延待第二遍统一：章首第一张表为表 15-1 学习路线图，正文表格按本节规划顺延为表 15-2~表 15-5；章末本表编号第二遍统一排定。）</p>
+<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅<td>第一遍只给结构（摘要级），第二遍扩写（开源书，不卡页数）<td>第一遍只给结构<tr><td style=text-align:center>2<td>15.2.2、15.3.2、15.4.2、15.5.2<td>案例<td>各节「完整实战对话」的 AI 交互展示待第二遍按样章 §9.2.2「第 X 轮对话」体例补<td>模板写作约定第 10 条<tr><td style=text-align:center>3<td>全章<td>素材缺口<td>素材锚点仅到「来源类别」一级，第二遍需回查原始记录并落成最小实例（脱敏）<td>新增章节无大纲<tr><td style=text-align:center>4<td>15.1、15.2、15.4、15.5<td>图表<td>图 15-1<del>15-3、表 15-2</del>15-5 待新制<td>本节图表规划<tr><td style=text-align:center>5<td>15.1.4、15.4.1<td>待兄弟确认<td>与第 5 章（工作流）、第 6 章（测试体系）、第 14 章（自动修复）的边界句需第二遍核定，避免跨章重复主讲<td>跨章去重口径<tr><td style=text-align:center>6<td>15.6<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）待第二遍补齐；各主题节「本节知识要点」表待第二遍补<td>样章 §9.6、§9.2.3 体例<tr><td style=text-align:center>7<td>章末 表 15-X<td>图表<td>章首表 15-1 已被学习路线图占用，正文表号按规划顺延，章末本表编号第二遍统一排定<td>表号口径（学习路线图固定占表 X-1）<tr><td style=text-align:center>8<td>全章<td>待兄弟确认<td>新增章节：3 级标题由最新目录新定（五段式），第二遍写作前需再核一遍目录与草稿逐字一致<td>目录修订（12-24）</table>
+<p><strong>本章素材来源（仅来源名，不带日期与编号）</strong></p>
+<ul>
+<li class="">变更记录：个人站搭建、个人站改版、个人站 SEO 与可索引性、个人站视频板块、个人站站内搜索、博文生成流水线落地与结构定型、博文体检与发布门禁、个人站发布与线上核对</li>
+<li class="">记忆时间线：博文流水线推进过程、发布后白图与链接打不开的排查</li>
+<li class="">技能：博文生成、每日发布</li>
+<li class="">外部参考：作者本人「让技术博客自动日更」一文（作为本案例素材来源之一）</li>
+<li class="">素材增量（12-21→12-24）：线上 SEO 链接 404 复审收口（发布成功但链接 404 → 复审修复、独立复跑 139 通过 0 失败）</li>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label=文件选项卡><a class="pagination-nav__link pagination-nav__link--prev" href=/VibeCodingBook/docs/ch14><div class=pagination-nav__sublabel>上一页</div><div class=pagination-nav__label>第14章  构建自动修复 Bug 工作流案例</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#本章导读 class="table-of-contents__link toc-highlight">本章导读</a><li><a href=#学习目标 class="table-of-contents__link toc-highlight">学习目标</a><li><a href=#技能目标 class="table-of-contents__link toc-highlight">技能目标</a><li><a href=#151--案例背景与整体流程 class="table-of-contents__link toc-highlight">15.1  案例背景与整体流程</a><ul><li><a href=#1511--背景与动机 class="table-of-contents__link toc-highlight">15.1.1  背景与动机</a><li><a href=#1512--效果与功能 class="table-of-contents__link toc-highlight">15.1.2  效果与功能</a><li><a href=#1513--哪些功能在电子资料中可查 class="table-of-contents__link toc-highlight">15.1.3  哪些功能在电子资料中可查</a><li><a href=#1514--哪些功能接下来展示为什么选它们 class="table-of-contents__link toc-highlight">15.1.4  哪些功能接下来展示，为什么选它们</a></ul><li><a href=#152--素材层从真实记录中取素材 class="table-of-contents__link toc-highlight">15.2  素材层：从真实记录中取素材</a><ul><li><a href=#1521--背景与动机 class="table-of-contents__link toc-highlight">15.2.1  背景与动机</a><li><a href=#1522--完整实战对话 class="table-of-contents__link toc-highlight">15.2.2  完整实战对话</a><li><a href=#1523--小结 class="table-of-contents__link toc-highlight">15.2.3  小结</a><li><a href=#1524--成果展示 class="table-of-contents__link toc-highlight">15.2.4  成果展示</a><li><a href=#1525--总结 class="table-of-contents__link toc-highlight">15.2.5  总结</a></ul><li><a href=#153--骨架与读者口径 class="table-of-contents__link toc-highlight">15.3  骨架与读者口径</a><ul><li><a href=#1531--背景与动机 class="table-of-contents__link toc-highlight">15.3.1  背景与动机</a><li><a href=#1532--完整实战对话 class="table-of-contents__link toc-highlight">15.3.2  完整实战对话</a><li><a href=#1533--小结 class="table-of-contents__link toc-highlight">15.3.3  小结</a><li><a href=#1534--成果展示 class="table-of-contents__link toc-highlight">15.3.4  成果展示</a><li><a href=#1535--总结 class="table-of-contents__link toc-highlight">15.3.5  总结</a></ul><li><a href=#154--判据层让机器先判合格 class="table-of-contents__link toc-highlight">15.4  判据层：让机器先判合格</a><ul><li><a href=#1541--背景与动机 class="table-of-contents__link toc-highlight">15.4.1  背景与动机</a><li><a href=#1542--完整实战对话 class="table-of-contents__link toc-highlight">15.4.2  完整实战对话</a><li><a href=#1543--小结 class="table-of-contents__link toc-highlight">15.4.3  小结</a><li><a href=#1544--成果展示 class="table-of-contents__link toc-highlight">15.4.4  成果展示</a><li><a href=#1545--总结 class="table-of-contents__link toc-highlight">15.4.5  总结</a></ul><li><a href=#155--发布与线上核对 class="table-of-contents__link toc-highlight">15.5  发布与线上核对</a><ul><li><a href=#1551--背景与动机 class="table-of-contents__link toc-highlight">15.5.1  背景与动机</a><li><a href=#1552--完整实战对话 class="table-of-contents__link toc-highlight">15.5.2  完整实战对话</a><li><a href=#1553--小结 class="table-of-contents__link toc-highlight">15.5.3  小结</a><li><a href=#1554--成果展示 class="table-of-contents__link toc-highlight">15.5.4  成果展示</a><li><a href=#1555--总结 class="table-of-contents__link toc-highlight">15.5.5  总结</a></ul><li><a href=#156--本章小结 class="table-of-contents__link toc-highlight">15.6  本章小结</a><li><a href=#157--课后练习 class="table-of-contents__link toc-highlight">15.7  课后练习</a><li><a href=#本章-todo-与待补清单 class="table-of-contents__link toc-highlight">本章 TODO 与待补清单</a></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>本书</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/VibeCodingBook/docs/>开始阅读</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>作者</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://yangyuanchao.cn/ target=_blank rel="noopener noreferrer" class=footer__link-item>个人站<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class=footer__link-item>3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>© 2026 杨元超</div></div></div></footer></div></body>

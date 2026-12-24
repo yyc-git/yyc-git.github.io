@@ -1,0 +1,281 @@
+<!doctype html><html lang=zh-Hans dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-ch07" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>第7章 Vibe Coding 辅助编程案例 | Vibe Coding开发与应用</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:url content=https://yyc-git.github.io/VibeCodingBook/docs/ch07 /><meta data-rh=true property=og:locale content=zh_Hans /><meta data-rh=true name=docusaurus_locale content=zh-Hans /><meta data-rh=true name=docsearch:language content=zh-Hans /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="第7章  Vibe Coding 辅助编程案例 | Vibe Coding开发与应用"/><meta data-rh=true name=description content="第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）"/><meta data-rh=true property=og:description content="第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）"/><link data-rh=true rel=icon href=/VibeCodingBook/img/favicon.ico /><link data-rh=true rel=canonical href=https://yyc-git.github.io/VibeCodingBook/docs/ch07 /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch07 hreflang=zh-Hans /><link data-rh=true rel=alternate href=https://yyc-git.github.io/VibeCodingBook/docs/ch07 hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://yyc-git.github.io/VibeCodingBook/docs/ch07","name":"第7章  Vibe Coding 辅助编程案例","position":1}]}</script><link rel=stylesheet href=/VibeCodingBook/assets/css/styles.7b46e46c.css /><script src=/VibeCodingBook/assets/js/runtime~main.1831fa4d.js defer></script><script src=/VibeCodingBook/assets/js/main.7bb57cdc.js defer></script></head><body><svg style="display: none;"><defs>
+<symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-fc3")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><div role=region aria-label=跳到主要内容><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>跳到主要内容</a></div><nav aria-label=主导航 class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label=切换导航栏 aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/VibeCodingBook/><b class="navbar__title text--truncate">Vibe Coding开发与应用</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/VibeCodingBook/docs/>全书目录</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">另一本书：3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="切换浅色/暗黑模式（当前为system mode）"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label=回到顶部 class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label=文档侧边栏 class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/><span class=linkLabel_WmDU>前言</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch01><span class=linkLabel_WmDU>第1章  Vibe Coding 基础知识</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch02><span class=linkLabel_WmDU>第2章  Vibe Coding 的核心理念与工作模式</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch03><span class=linkLabel_WmDU>第3章  大模型与网页对话工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch04><span class=linkLabel_WmDU>第4章  AI 编程工具与环境搭建</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch05><span class=linkLabel_WmDU>第5章  Vibe Coding 工作流</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch06><span class=linkLabel_WmDU>第6章  工程化规范与测试体系</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current=page href=/VibeCodingBook/docs/ch07><span class=linkLabel_WmDU>第7章  Vibe Coding 辅助编程案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch08><span class=linkLabel_WmDU>第8章  在成熟项目中使用 Vibe Coding 案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch09><span class=linkLabel_WmDU>第9章  从零开发论坛案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch10><span class=linkLabel_WmDU>第10章  从零开发骨骼转换工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch11><span class=linkLabel_WmDU>第11章  从零开发 VMD 物理烘焙工具</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch12><span class=linkLabel_WmDU>第12章  从零开发多人联网游戏案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch13><span class=linkLabel_WmDU>第13章  从多人联网游戏中提出网络框架</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch14><span class=linkLabel_WmDU>第14章  构建自动修复 Bug 工作流案例</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/VibeCodingBook/docs/ch15><span class=linkLabel_WmDU>第15章  构建自动写博文工作流案例</span></a></ul></nav></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=页面路径><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=主页面 class=breadcrumbs__link href=/VibeCodingBook/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>第7章  Vibe Coding 辅助编程案例</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">本页总览</button></div><div class="theme-doc-markdown markdown"><blockquote>
+<p>第一遍草稿 · 2026-12-21 · 4 学时（目标 ≥30 页，第一遍只看结构不看篇幅）
+标题来源：<code>contents/目录/目录_2026_12_21_修订版.md</code>（1/2/3 级标题逐字照抄，编号后空两格，标题末尾无标点）
+内容来源：<code>contents/第一遍/2026-10-10-案例章大纲.md</code> 第 34<del>163 行（第 7 章）；第 17</del>33 行为全书案例章差异化总览
+小节结构：按样章（第 10 章）三级小节体例重排（2026-12-21）</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章导读>本章导读<a href=#本章导读 class=hash-link aria-label=本章导读的直接链接 title=本章导读的直接链接 translate=no>​</a></h2>
+<p>本章是全书唯一以「AI 不接触代码库、只靠网页对话工具」为前提的案例章：用 AI 完成算法实现与方案调研，全程人肉往返。它的价值不在产出，而在把「人肉往返」的三大痛点立成全书工作流的问题起点——第 8~14 章的智能体工作流，都是对这些痛点的回答。</p>
+<p><strong>表 7-1  本章学习路线图</strong></p>
+<table><thead><tr><th>阶段<th>目标<th style=text-align:center>难度<tbody><tr><td>案例背景与整体流程<td>认清「只有对话框」的前提与固定节奏<td style=text-align:center>★<tr><td>AI 辅助实现算法<td>会说清需求、会给上下文、会识别幻觉<td style=text-align:center>★★<tr><td>AI 辅助方案调研<td>会把模糊诉求变成问题、会对结论做取舍核验<td style=text-align:center>★★<tr><td>痛点与边界<td>讲出三大边界，判断何时该升级到智能体<td style=text-align:center>★★★</table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=学习目标>学习目标<a href=#学习目标 class=hash-link aria-label=学习目标的直接链接 title=学习目标的直接链接 translate=no>​</a></h2>
+<p>（1）说明辅助编程（2.3.1）的前提、定位与人机往返流程，知道它「做不到什么」。</p>
+<p>（2）能独立完成一次算法实现与一次方案调研，并说清三大痛点各自对应哪一章的解法。</p>
+<p>（3）理解「多轮人肉往返」与 TDD（测试驱动开发）自动闭环的差别，能判断何时该升级到智能体工作流。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=技能目标>技能目标<a href=#技能目标 class=hash-link aria-label=技能目标的直接链接 title=技能目标的直接链接 translate=no>​</a></h2>
+<p>（1）会把算法需求用自然语言讲清并补足边界与约束，能识别 AI 编造 API 这类幻觉。</p>
+<p>（2）会把模糊诉求拆成可回答的调研问题，并对 AI 汇总的结论做取舍与出处核验。</p>
+<p>（3）能按「对话式辅助编程操作建议清单」的口径组织一次对话（贴什么上下文、怎么问、怎么验证）。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=71--案例背景与整体流程>7.1  案例背景与整体流程<a href=#71--案例背景与整体流程 class=hash-link aria-label="7.1  案例背景与整体流程的直接链接" title="7.1  案例背景与整体流程的直接链接" translate=no>​</a></h2>
+<p>从「手里没有专用编程工具、只有网页对话框」的痛点场景切入，给出辅助编程（2.3.1）的定位与本章整体流程，是全书对「人肉往返」问题的起点。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=711--背景与动机>7.1.1  背景与动机<a href=#711--背景与动机 class=hash-link aria-label="7.1.1  背景与动机的直接链接" title="7.1.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>本节交代案例的前提与性质：开发者手里没有专用编程工具，只有网页对话框，AI 全程看不到代码库，只靠人贴上下文。先讲清这一前提，才能理解后面所有「人肉往返」的做法与代价。</p>
+<ul>
+<li class=""><strong>要点</strong>：案例的任务类型只有两类——算法实现与方案调研；本章只讲「怎么用对话工具指挥 AI」，不讲具体项目怎么做。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补辅助编程期的真实任务场景、被辅佐的开发环境，以及本章在全书案例章中的位置]</li>
+<li class=""><strong>图示</strong>：表 7-2 本章与其他案例章差异点（TODO [可复用大纲「一」表，需转成正文表]）</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：大纲 §五 标注 7.1 / 7.1.1 待兄弟补充；辅助编程期无智能体记忆，变更记录 / issue / 记忆时间线三类来源无命中]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=712--效果与功能>7.1.2  效果与功能<a href=#712--效果与功能 class=hash-link aria-label="7.1.2  效果与功能的直接链接" title="7.1.2  效果与功能的直接链接" translate=no>​</a></h3>
+<p>辅助编程的整体节奏是固定的五步，本节把这条流程完整展示出来，作为读者对照自己使用方式的基线。</p>
+<ul>
+<li class=""><strong>要点</strong>：固定节奏为五步——需求描述 → 人准备并提供上下文 → 索取实现或方案 → 人工验证 → 再对话；执行之外的搬运与验证全在人身上，这是本章与后续智能体工作流的根本差别。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：逐步骤补口令样例与常见卡点，并与第 8~14 章的智能体工作流做一句对照，埋下「为什么需要进化」的伏笔]</li>
+<li class=""><strong>图示</strong>：图 7-1 辅助编程工作流程图（人准备上下文 → 对话 → AI 产出 → 人带回项目 → 反馈）（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：大纲 §五 标注 7.1.2 待兄弟补充]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=713--哪些功能在电子资料中可查>7.1.3  哪些功能在电子资料中可查<a href=#713--哪些功能在电子资料中可查 class=hash-link aria-label="7.1.3  哪些功能在电子资料中可查的直接链接" title="7.1.3  哪些功能在电子资料中可查的直接链接" translate=no>​</a></h3>
+<p>本节交代本章素材的可得范围：辅助编程期未使用智能体，缺少可归档的工程记录，可查资料因此远少于后续各章。</p>
+<ul>
+<li class=""><strong>要点</strong>：辅助编程期的任务未经过智能体，变更记录、issue 与记忆时间线三类来源均无留痕；本章落入正文的案例证据仅 7.4 的 3 条使用记录（来自作者的使用记录），其余条目待补。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：列出可查电子资料的条目名与索引口径，并按样章 §10.1.3 的口径说明「只挑最有教学价值的几段展开」的取舍]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补「本章电子资料索引」表]</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：大纲 §五 第 2 条（7.1~7.3、7.5、7.6 待兄弟补充）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=714--哪些功能接下来展示为什么选它们>7.1.4  哪些功能接下来展示，为什么选它们<a href=#714--哪些功能接下来展示为什么选它们 class=hash-link aria-label="7.1.4  哪些功能接下来展示，为什么选它们的直接链接" title="7.1.4  哪些功能接下来展示，为什么选它们的直接链接" translate=no>​</a></h3>
+<p>本章接下来深入展示三段过程：7.2 算法实现、7.3 方案调研、7.4 痛点与边界。</p>
+<ul>
+<li class=""><strong>要点</strong>：7.2 与 7.3 分别对应对话工具的两类典型产出——「给实现」与「给方案」；7.4 提炼三大痛点，是本章「必要性」的核心，也是第 8~14 章智能体工作流的问题起点。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：按样章 §10.1.4 口径，为每段各写一句「展示什么方法」，并补「为什么选它们」的完整理由]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补「展示段落与选择理由」对照表]</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：7.1.4 待兄弟补充]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=72--ai-辅助实现算法>7.2  AI 辅助实现算法<a href=#72--ai-辅助实现算法 class=hash-link aria-label="7.2  AI 辅助实现算法的直接链接" title="7.2  AI 辅助实现算法的直接链接" translate=no>​</a></h2>
+<p>本章第一个实操：让 AI 完成一个算法类功能，重点是「怎么把需求讲清楚、要给 AI 什么上下文、怎么识别幻觉」。第 3 章 3.3 是缩小版的课堂演示（在课堂上完成一次算法实现），本节是完整案例：只做引子，不重复演示，补的是把需求讲清、把上下文给全、识别幻觉这 3 件事。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=721--背景与动机>7.2.1  背景与动机<a href=#721--背景与动机 class=hash-link aria-label="7.2.1  背景与动机的直接链接" title="7.2.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>难点不在「AI 会不会写」，而在三件事：需求讲不清时它会自行脑补、上下文给不全时它会答偏、产出里可能混入编造的 API。本节把这三件事立成待验证的问题，后续对话都围绕它们展开。</p>
+<ul>
+<li class=""><strong>要点</strong>：AI 看不到代码库，需求与上下文全靠人给；自然语言描述算法需求之后，边界与约束必须由人补足，需求没讲清时 AI 会自行脑补，这正是多层反馈与检查机制（2.2.2）缺失时的典型现象。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补「需求描述应包含哪些要素」（输入、输出、边界、约束、验收口径）的清单]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补「算法类任务的三件难事（需求 / 上下文 / 幻觉）」示意]</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：7.2 / 7.2.1 待兄弟补充（大纲注：算法实现类案例在兄弟记忆中更完整）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=722--完整实战对话>7.2.2  完整实战对话<a href=#722--完整实战对话 class=hash-link aria-label="7.2.2  完整实战对话的直接链接" title="7.2.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<p>本轮对话主线 4 条（原大纲 7.2.1 / 7.2.2 要点归入）：</p>
+<ul>
+<li class="">
+<p><strong>主线一 需求描述</strong>：用自然语言描述算法需求，再由人补足边界与约束；需求没讲清时 AI 会自行脑补，需标出脑补位置并要求它先复述理解再动手。</p>
+</li>
+<li class="">
+<p><strong>主线二 多轮人肉往返</strong>：实现阶段的真实节奏是「AI 出码 → 人贴回运行结果或报错 → AI 修正」，一轮一轮收敛。</p>
+</li>
+<li class="">
+<p><strong>主线三 幻觉识别</strong>：典型幻觉是编造不存在的 API；识别手段是把 AI 给的每个接口都拿到官方文档或运行环境中核一遍。</p>
+</li>
+<li class="">
+<p><strong>主线四 人工验证</strong>：验证只能靠人肉运行，没有自动化判红判绿，也没有回归兜底。</p>
+</li>
+<li class="">
+<p><strong>展开方向</strong>：TODO [第二遍展开：补「同一需求，讲清 / 没讲清」两版问答对照，标出 AI 脑补的位置；补多轮对话实例与幻觉识别清单（对应 3.2.2 用对话工具辅助编程），并点明人肉验证的低效]</p>
+</li>
+<li class="">
+<p><strong>图示</strong>：表 7-3 对话式提问「好坏对照」表（TODO [需新制，待素材补充]）；TODO [图表：需补「多轮人肉往返」对话轮次示意]</p>
+</li>
+<li class="">
+<p><strong>素材</strong>：TODO [素材缺口：7.2.2 待兄弟补充]</p>
+</li>
+<li class="">
+<p><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>知识链接</strong>：AI 幻觉的常见形态与识别方法（编造的 API、编造的出处、口头答应但不可验证）。</p>
+</blockquote>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=723--小结>7.2.3  小结<a href=#723--小结 class=hash-link aria-label="7.2.3  小结的直接链接" title="7.2.3  小结的直接链接" translate=no>​</a></h3>
+<p>一句话：在人肉往返的前提下，让 AI 写出可用代码的办法是「讲清需求、喂足上下文、逐轮回灌报错」。</p>
+<ul>
+<li class=""><strong>要点</strong>：需求不清 → AI 脑补，上下文不全 → AI 答偏，产出不核 → 幻觉落地；三者都是人这一侧的功课，不是换一个模型能解决的。</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §10.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=724--成果展示>7.2.4  成果展示<a href=#724--成果展示 class=hash-link aria-label="7.2.4  成果展示的直接链接" title="7.2.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：一段可运行的算法实现、一份幻觉识别清单，以及「对话式辅助编程操作建议清单」中关于「怎么问、怎么验证」的条款。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补算法实现成果的截图或产物清单（本章不贴代码，只看效果）]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补算法实现成果展示图]</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：算法实现成果待兄弟补充真实案例后回填]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=725--总结>7.2.5  总结<a href=#725--总结 class=hash-link aria-label="7.2.5  总结的直接链接" title="7.2.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：迁移判据——任务只需「一次实现 + 人工验证」、上下文能由人手工贴全时，对话工具的往返成本可以接受；一旦需要反复读多份源码、跑命令、跑测试，就应换工作方式。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补常见问题（需求没讲清 → 脑补；编造 API；上下文不全 → 答偏）与迁移判据的完整对照]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补「对话工具适用 / 不适用」判据]</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：7.2.5 常见问题待兄弟补充]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=73--ai-辅助方案调研>7.3  AI 辅助方案调研<a href=#73--ai-辅助方案调研 class=hash-link aria-label="7.3  AI 辅助方案调研的直接链接" title="7.3  AI 辅助方案调研的直接链接" translate=no>​</a></h2>
+<p>本章第二个实操：让 AI 做技术与方案调研（选型、可行性、对比），人负责收敛与决策。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=731--背景与动机>7.3.1  背景与动机<a href=#731--背景与动机 class=hash-link aria-label="7.3.1  背景与动机的直接链接" title="7.3.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>调研的输出是「判断」而不是「代码」，AI 更容易在其中凑结论、编来源，因此需要单独一节讲清「问什么」与「怎么核」。</p>
+<ul>
+<li class=""><strong>要点</strong>：把模糊诉求转成一组可回答的调研问题，是调研质量的前提——提问质量决定调研质量；人的职责是收敛与决策，不是把判断一起外包。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补一次「模糊诉求 → 问题清单」的改写过程，并复用表 7-3 的对照口径]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补「模糊诉求 → 可回答的问题组」示意]</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：7.3 / 7.3.1 待兄弟补充]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=732--完整实战对话>7.3.2  完整实战对话<a href=#732--完整实战对话 class=hash-link aria-label="7.3.2  完整实战对话的直接链接" title="7.3.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<p>本轮对话主线 3 条（原大纲 7.3.1 / 7.3.2 要点归入）：</p>
+<ul>
+<li class="">
+<p><strong>主线一 调研问题设计</strong>：把模糊诉求改写为一组可回答的调研问题，并按比较维度（可行性、成本、限制、风险）列出问题组。</p>
+</li>
+<li class="">
+<p><strong>主线二 结论整理</strong>：AI 负责汇总、对比、列表化，输出结论清单。</p>
+</li>
+<li class="">
+<p><strong>主线三 取舍与核验</strong>：人负责取舍；要提防 AI 凑结论、编来源，结论与出处必须人工核验。</p>
+</li>
+<li class="">
+<p><strong>展开方向</strong>：TODO [第二遍展开：补一份调研结论汇总样例 + 人工核验记录（标出被核掉或改写的结论），并复用表 7-3 的对照口径]</p>
+</li>
+<li class="">
+<p><strong>图示</strong>：TODO [图表：需补「AI 汇总 → 人取舍」分工示意]</p>
+</li>
+<li class="">
+<p><strong>素材</strong>：TODO [素材缺口：7.3.2 待兄弟补充]</p>
+</li>
+<li class="">
+<p><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=733--小结>7.3.3  小结<a href=#733--小结 class=hash-link aria-label="7.3.3  小结的直接链接" title="7.3.3  小结的直接链接" translate=no>​</a></h3>
+<p>一句话：调研类任务里 AI 是汇总器，判断权必须留在人手里。</p>
+<ul>
+<li class=""><strong>要点</strong>：问题组由人定、结论由 AI 列、取舍由人做；出处不核的结论不得进入决策。</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §10.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=734--成果展示>7.3.4  成果展示<a href=#734--成果展示 class=hash-link aria-label="7.3.4  成果展示的直接链接" title="7.3.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：一份可复用的调研问题组、一份含出处与核验标记的结论清单。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补调研结论汇总样例与人工核验记录的成果形态]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补调研成果展示图]</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：方案调研成果待兄弟补充真实案例后回填]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=735--总结>7.3.5  总结<a href=#735--总结 class=hash-link aria-label="7.3.5  总结的直接链接" title="7.3.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：迁移判据——当需要「多方案对比 + 人做取舍」时适合用对话工具调研；当下一个问题的答案依赖仓库现状（依赖版本、现有实现、调用点）时，人贴的上下文必然不全，应改用能读仓库的工作方式。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补调研类任务的常见问题（凑结论、编来源、问题问得太宽）与判据对照]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补「调研任务适用 / 不适用」判据]</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：7.3.5 常见问题待兄弟补充]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=74--ai-辅助编程的痛点与边界>7.4  AI 辅助编程的痛点与边界<a href=#74--ai-辅助编程的痛点与边界 class=hash-link aria-label="7.4  AI 辅助编程的痛点与边界的直接链接" title="7.4  AI 辅助编程的痛点与边界的直接链接" translate=no>​</a></h2>
+<p>本章「必要性」的核心：从真实使用中提炼辅助编程的三大边界，反证智能体与工程体系的必要性（对应 2.4.2 适用场景与局限）。三大痛点总览见图 7-2。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=741--背景与动机>7.4.1  背景与动机<a href=#741--背景与动机 class=hash-link aria-label="7.4.1  背景与动机的直接链接" title="7.4.1  背景与动机的直接链接" translate=no>​</a></h3>
+<p>前两节展示的是「对话工具能做什么」，本节回答「它做不到什么」。以下三条边界来自真实使用中的反复碰壁，不是用法问题：只要 AI 不接触代码库、不能执行命令、不能自动跑测试，这三条边界就绕不过去，也正是第 4<del>6 章与第 8</del>14 章要回答的问题。</p>
+<ul>
+<li class=""><strong>要点</strong>：三大痛点为——人肉测试与日志抓取、无法直接调用工具与访问代码、无法自动化 TDD 迭代；三者分别指向诊断通道设计、智能体工作流与自动化测试体系。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：为三大痛点各给一条「一句话结论 + 对应第几章的解法」]</li>
+<li class=""><strong>图示</strong>：图 7-2 三大痛点示意（人肉测试 / 无法调工具 / 无法自动 TDD）（TODO [需新制]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（排查与诊断记录：截图定死问题、真机日志优先、诊断插桩可见通道、读源码写方案的分工边界、回归无自动化闭环），详见 7.4.2 各主线]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<blockquote>
+<p><strong>课堂互动</strong>：请读者列出 3 个自己遇到过、但只靠网页对话框做不出来的任务（例如需要读多份源码定位、需要反复跑命令验证），再对照本节的三大痛点说出它卡在哪一条。</p>
+</blockquote>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=742--完整实战对话>7.4.2  完整实战对话<a href=#742--完整实战对话 class=hash-link aria-label="7.4.2  完整实战对话的直接链接" title="7.4.2  完整实战对话的直接链接" translate=no>​</a></h3>
+<p>本轮对话主线 3 条（原大纲 7.4.1~7.4.3 要点归入）：</p>
+<ul>
+<li class="">
+<p><strong>主线一 人肉测试与日志抓取</strong>：AI 无法运行代码，只能由人反复运行、把报错与日志复制回灌，形成「人肉测试」循环，这是效率的第一瓶颈。对应的要求是「诊断通道设计」——插桩必须让信息真正到达人。3 条案例证据：一张截图定死「哪个资源、哪一步、什么事件」；真机日志优先于自写复现；打日志揭示「第一次点击根本没到达按钮」而推翻两轮方案。做法上要求插桩走可见通道（错误面板 + 尾串结构化标记）、做探针误报防护，并把诊断当产品对待。</p>
+<ul>
+<li class=""><strong>图示</strong>：图 7-3 「诊断通道设计」示意（玩家截图 → 错误面板 → 尾串诊断标记）（TODO [需新制，基于大纲 §7.4.1]）</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（排查记录：截图定死问题、真机日志优先、插桩走可见通道）、变更记录与检查清单（打日志推翻既有方案的记录）、作者笔记（诊断插桩捕获方法，待核验是否入正文）]</li>
+</ul>
+</li>
+<li class="">
+<p><strong>主线二 无法直接调用工具、主动访问代码</strong>：AI 不能主动读代码库、跑命令、查文件，上下文全靠人贴；上下文不全就会答偏。这为第 4 章（编程助手与多智能体）与第 5 章（工作流）立因。</p>
+<ul>
+<li class=""><strong>图示</strong>：TODO [图表：需补「AI 只看得到人贴出来的那部分」上下文缺口示意]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：记忆时间线（读源码写方案的分工记录、打日志类插桩任务的分工记录）]</li>
+</ul>
+</li>
+<li class="">
+<p><strong>主线三 无法自动化 TDD 迭代</strong>：形不成「写测试—跑测试—自动修复」的闭环，每一轮都要人工触发，与 TDD（测试驱动开发）的自动化理想形成落差，由此引出自动化测试体系（第 6 章）。反证是测试全绿但真实问题依旧：模型减面算法优化五轮，合成测试数据复现不了真实模型复杂度、单向（≤ 型）断言放过了数值漂移；修复类流程同样没有自动化闭环（大厅状态回归、自动就绪回归）。</p>
+<ul>
+<li class=""><strong>图示</strong>：TODO [图表：需补「TDD 闭环缺少自动触发」示意]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：变更记录与关联 issue（算法优化五轮「测试全绿但视觉问题依旧」）、记忆时间线（回归记录：修复类流程无自动化闭环）]</li>
+</ul>
+</li>
+<li class="">
+<p><strong>展开方向</strong>：TODO [第二遍展开：把主线一的 3 条案例证据各写成一个排查小故事，并给诊断通道设计与探针误报防护的做法；主线二补「上下文不全 → 答偏」实例，并对照后来确立的分工边界（读源码写方案归智能体、打日志类插桩可直接做）；主线三补「测试全绿但视觉问题依旧」的五轮案例与修复类流程无自动化闭环的反例]</p>
+</li>
+<li class="">
+<p><strong>素材</strong>：TODO [素材锚点：见上三条主线各自素材行]</p>
+</li>
+<li class="">
+<p><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=743--小结>7.4.3  小结<a href=#743--小结 class=hash-link aria-label="7.4.3  小结的直接链接" title="7.4.3  小结的直接链接" translate=no>​</a></h3>
+<p>一句话：这三条是硬边界，不是用法问题——只要 AI 看不见代码、不能执行、不能自动跑测试，人肉往返的成本就无法再降。</p>
+<ul>
+<li class=""><strong>要点</strong>：人肉测试 → 需要诊断通道设计；看不到代码 → 需要能读仓库的智能体；无自动闭环 → 需要自动化测试体系。</li>
+<li class=""><strong>本节知识要点</strong>：TODO [第二遍按样章 §10.2.3 体例补「本节知识要点」表（你学到了什么 / 说明 两列），「一句话」降为表前导语]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=744--成果展示>7.4.4  成果展示<a href=#744--成果展示 class=hash-link aria-label="7.4.4  成果展示的直接链接" title="7.4.4  成果展示的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：可复用物两件——「诊断通道设计」模板（可见通道 + 尾串结构化标记 + 探针误报防护 + 诊断即产品）与「对话式辅助编程操作建议清单」。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补诊断通道设计模板的条款形态，以及 诊断插桩捕获方法是否入正文的核验结论]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补诊断通道设计模板与操作建议清单的成品形态]</li>
+<li class=""><strong>素材</strong>：TODO [素材锚点：作者笔记（诊断插桩捕获方法，待核验是否入正文）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=745--总结>7.4.5  总结<a href=#745--总结 class=hash-link aria-label="7.4.5  总结的直接链接" title="7.4.5  总结的直接链接" translate=no>​</a></h3>
+<ul>
+<li class=""><strong>要点</strong>：迁移判据——任务需要反复读多份源码、需要跑命令与跑测试、需要多轮自动迭代时，就该换工作方式；仅需一次性产出且人能贴全上下文的场合，对话工具仍然够用（承上启下，接第 8 章）。</li>
+<li class=""><strong>展开方向</strong>：TODO [第二遍展开：补「何时升级到智能体」的判据清单与常见问题]</li>
+<li class=""><strong>图示</strong>：TODO [图表：需补「何时升级到智能体」判据]</li>
+<li class=""><strong>素材</strong>：TODO [素材缺口：7.4.5 判据清单待兄弟补充（小结金句可从统一金句库选用）]</li>
+<li class=""><strong>AI 交互展示</strong>：TODO [第二遍按样章 §10.2.2「第 X 轮对话」体例补]</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=75--本章小结>7.5  本章小结<a href=#75--本章小结 class=hash-link aria-label="7.5  本章小结的直接链接" title="7.5  本章小结的直接链接" translate=no>​</a></h2>
+<p>本章在「AI 不接触代码库、只靠网页对话框」的前提下，走完了算法实现与方案调研两类任务。回头看，可以带走的不只是「怎么问」，还有 3 条方法边界。</p>
+<p><strong>本章讲解了哪些知识点</strong></p>
+<ul>
+<li class="">辅助编程能拿到「算法实现 + 方案调研」两类产出，代价是全程人肉往返：人贴上下文、人跑代码、人判对错。</li>
+<li class="">三大痛点是硬边界：人肉测试与日志抓取（7.4.2 主线一）、无法调用工具与读代码（7.4.2 主线二）、无法自动化 TDD 迭代（7.4.2 主线三）；三者分别指向诊断通道设计、智能体工作流与自动化测试体系。</li>
+<li class="">判断「何时升级到智能体」：任务需要反复读多份源码、需要跑命令与跑测试、需要多轮自动迭代时，就该换工作方式（承上启下，接第 8 章）。</li>
+</ul>
+<p>TODO [第二遍：按样章 §10.6 口径，把「本章讲解了哪些知识点」扩写为完整段落]</p>
+<p><strong>3句方法论金句</strong></p>
+<p>（1）「AI 是发动机，方向盘在驾驶员手里。」TODO [第二遍：补本章对应说明]
+（2）「AI 不是均衡器，而是放大器。」TODO [第二遍：补本章对应说明]
+（3）「从写代码变成了判断代码。」TODO [第二遍：补本章对应说明]</p>
+<p><strong>核心工作流回顾</strong></p>
+<p>需求描述 → 人准备并提供上下文 → 索取实现或方案 → 人工验证 → 再对话。TODO [第二遍：补核心工作流回顾段落与流程图，对应样章 §10.2.5 体例]</p>
+<p><strong>本章电子资料</strong></p>
+<p>辅助编程期没有可归档的智能体工程记录，可查资料少于后续各章。TODO [电子资料位置：条目名与索引口径待补]</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=76--课后练习>7.6  课后练习<a href=#76--课后练习 class=hash-link aria-label="7.6  课后练习的直接链接" title="7.6  课后练习的直接链接" translate=no>​</a></h2>
+<ol>
+<li class="">用任意网页对话工具完成一个小算法 + 一次方案调研，记录「AI 答偏」与「必须人肉验证」各发生了几次、分别卡在哪一步（练习要记录过程，第二遍补评分要点）。</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=本章-todo-与待补清单>本章 TODO 与待补清单<a href=#本章-todo-与待补清单 class=hash-link aria-label="本章 TODO 与待补清单的直接链接" title="本章 TODO 与待补清单的直接链接" translate=no>​</a></h2>
+<table><thead><tr><th style=text-align:center>#<th>位置<th>类型<th>待补内容<th>依据 / 现状<tbody><tr><td style=text-align:center>1<td>全章<td>篇幅缺口<td>现约 10.1k 字 → 目标互学时 ≥30 页，第二遍扩写量待排<td>第一遍只给结构不看篇幅<tr><td style=text-align:center>2<td>7.1.1<td>素材缺口<td>辅助编程期的真实任务场景、被辅佐的开发环境<td>大纲 §五 第 2 条（待兄弟补充）<tr><td style=text-align:center>3<td>7.1.2<td>素材缺口<td>五步流程的完整示例与真实对话轮次<td>大纲 §五 第 2 条<tr><td style=text-align:center>4<td>7.1.3 / 7.1.4<td>素材缺口<td>可查电子资料的条目名与索引口径；展示段落与选择理由<td>大纲 §五 第 2 条<tr><td style=text-align:center>5<td>7.2 / 7.2.1 / 7.2.2<td>素材缺口 / 案例<td>算法实现类的真实辅助编程案例（需求描述、多轮对话、幻觉实例）<td>大纲 §五 第 2 条；三源无命中<tr><td style=text-align:center>6<td>7.3 / 7.3.1 / 7.3.2<td>素材缺口 / 案例<td>方案调研的真实案例（问题清单、结论汇总、人工核验）<td>大纲 §五 第 2 条<tr><td style=text-align:center>7<td>7.2.4 / 7.2.5 / 7.3.4 / 7.3.5 / 7.4.5<td>素材缺口<td>各节成果展示与常见问题、迁移判据的实例支撑<td>大纲 §五 第 2 条<tr><td style=text-align:center>8<td>7.5 / 7.6<td>素材缺口<td>小结素材与练习评分要点<td>大纲 §五 第 2 条<tr><td style=text-align:center>9<td>7.1.2<td>图表<td>图 7-1 辅助编程工作流程图<td>大纲图表规划（需新制）<tr><td style=text-align:center>10<td>7.1.1<td>图表<td>表 7-2 本章与其他案例章差异点<td>大纲图表规划（可复用大纲「一」表）<tr><td style=text-align:center>11<td>7.2.2<td>图表<td>表 7-3 对话式提问「好坏对照」表<td>大纲图表规划（需新制，待素材补充）<tr><td style=text-align:center>12<td>7.4.1<td>图表<td>图 7-2 三大痛点示意（人肉测试 / 无法调工具 / 无法自动 TDD）<td>大纲图表规划（需新制）<tr><td style=text-align:center>13<td>7.4.2<td>图表<td>图 7-3 「诊断通道设计」示意<td>大纲图表规划（需新制）<tr><td style=text-align:center>14<td>7.1.3 / 7.1.4 / 7.2.1 / 7.2.2 / 7.2.4 / 7.2.5 / 7.3.1 / 7.3.2 / 7.3.4 / 7.3.5 / 7.4.2 / 7.4.4 / 7.4.5<td>图表<td>各小节第一遍补记的示意图与判据表（电子资料索引、展示段落与选择理由、三件难事、多轮往返轮次、成果展示、适用判据、问题组改写、汇总与取舍分工、上下文缺口、TDD 闭环缺自动触发、升级判据）<td>大纲图表规划未列，第一遍补记<tr><td style=text-align:center>15<td>7.4.2<td>素材锚点<td>笔记「诊断插桩捕获方法」是否入正文<td>全量候选池条目，待核验<tr><td style=text-align:center>16<td>全章<td>素材缺口<td>整章无变更记录 / issue / 记忆时间线留痕；仅 7.4 有 3 条使用记录<td>大纲「第 7 章 素材索引」缺省说明（辅助编程期无智能体记忆）<tr><td style=text-align:center>17<td>全章<td>待兄弟确认<td>可复用成果物（对话式操作建议清单 + 诊断通道设计模板）定稿<td>大纲 §五 第 3 条<tr><td style=text-align:center>18<td>全章<td>案例<td>每节「完整实战对话」的对话体例（7.1~7.4 已留位）<td>模板写作约定第 10 条<tr><td style=text-align:center>19<td>全章<td>图表<td>表号顺延：表 7-1 已被学习路线图占用，原大纲表 7-1（对话式提问「好坏对照」表）顺延为表 7-3，原大纲表 7-2（差异点）为表 7-2；图号与表号顺序待第二遍统一<td>表号顺延待第二遍统一<tr><td style=text-align:center>20<td>7.2、7.2.2<td>案例<td>7.2 与 3.3 课堂演示的分工已在引言声明（3.3 为缩小版演示、7.2 为完整案例，只做引子、不重复演示），第二遍补对话轮次<td>审核报告 Y1<tr><td style=text-align:center>21<td>7.4.1<td>教学模块<td>课堂互动已占位（哪些任务是对话工具做不了的），第二遍补参考口径<td>大纲 §二 必备要素 7<tr><td style=text-align:center>22<td>7.5、7.2.3、7.3.3、7.4.3<td>图表<td>本章小结四块（知识点 / 3 句金句 / 核心工作流回顾 / 本章电子资料）与各主题节「本节知识要点」表待第二遍补齐<td>样章 §10.6、§10.2.3 体例</table>
+<p><strong>本章素材来源（泛化，不带真实日期 / 编号）</strong></p>
+<ul>
+<li class="">变更记录与 issue（内容级）：角色选择确认弹窗排查、模型减面算法优化五轮</li>
+<li class="">记忆时间线（内容级）：玩家截图定死问题、真机打日志优先、诊断插桩可见通道与探针误报防护、读源码写方案铁律与分工边界、大厅状态回归与自动就绪回归</li>
+<li class="">作者笔记：诊断插桩捕获方法与范式（待核验是否入正文）</li>
+<li class="">7.1~7.3、7.5、7.6：TODO [素材缺口]（大纲 §五 待兄弟补充）</li>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label=文件选项卡><a class="pagination-nav__link pagination-nav__link--prev" href=/VibeCodingBook/docs/ch06><div class=pagination-nav__sublabel>上一页</div><div class=pagination-nav__label>第6章  工程化规范与测试体系</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/VibeCodingBook/docs/ch08><div class=pagination-nav__sublabel>下一页</div><div class=pagination-nav__label>第8章  在成熟项目中使用 Vibe Coding 案例</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#本章导读 class="table-of-contents__link toc-highlight">本章导读</a><li><a href=#学习目标 class="table-of-contents__link toc-highlight">学习目标</a><li><a href=#技能目标 class="table-of-contents__link toc-highlight">技能目标</a><li><a href=#71--案例背景与整体流程 class="table-of-contents__link toc-highlight">7.1  案例背景与整体流程</a><ul><li><a href=#711--背景与动机 class="table-of-contents__link toc-highlight">7.1.1  背景与动机</a><li><a href=#712--效果与功能 class="table-of-contents__link toc-highlight">7.1.2  效果与功能</a><li><a href=#713--哪些功能在电子资料中可查 class="table-of-contents__link toc-highlight">7.1.3  哪些功能在电子资料中可查</a><li><a href=#714--哪些功能接下来展示为什么选它们 class="table-of-contents__link toc-highlight">7.1.4  哪些功能接下来展示，为什么选它们</a></ul><li><a href=#72--ai-辅助实现算法 class="table-of-contents__link toc-highlight">7.2  AI 辅助实现算法</a><ul><li><a href=#721--背景与动机 class="table-of-contents__link toc-highlight">7.2.1  背景与动机</a><li><a href=#722--完整实战对话 class="table-of-contents__link toc-highlight">7.2.2  完整实战对话</a><li><a href=#723--小结 class="table-of-contents__link toc-highlight">7.2.3  小结</a><li><a href=#724--成果展示 class="table-of-contents__link toc-highlight">7.2.4  成果展示</a><li><a href=#725--总结 class="table-of-contents__link toc-highlight">7.2.5  总结</a></ul><li><a href=#73--ai-辅助方案调研 class="table-of-contents__link toc-highlight">7.3  AI 辅助方案调研</a><ul><li><a href=#731--背景与动机 class="table-of-contents__link toc-highlight">7.3.1  背景与动机</a><li><a href=#732--完整实战对话 class="table-of-contents__link toc-highlight">7.3.2  完整实战对话</a><li><a href=#733--小结 class="table-of-contents__link toc-highlight">7.3.3  小结</a><li><a href=#734--成果展示 class="table-of-contents__link toc-highlight">7.3.4  成果展示</a><li><a href=#735--总结 class="table-of-contents__link toc-highlight">7.3.5  总结</a></ul><li><a href=#74--ai-辅助编程的痛点与边界 class="table-of-contents__link toc-highlight">7.4  AI 辅助编程的痛点与边界</a><ul><li><a href=#741--背景与动机 class="table-of-contents__link toc-highlight">7.4.1  背景与动机</a><li><a href=#742--完整实战对话 class="table-of-contents__link toc-highlight">7.4.2  完整实战对话</a><li><a href=#743--小结 class="table-of-contents__link toc-highlight">7.4.3  小结</a><li><a href=#744--成果展示 class="table-of-contents__link toc-highlight">7.4.4  成果展示</a><li><a href=#745--总结 class="table-of-contents__link toc-highlight">7.4.5  总结</a></ul><li><a href=#75--本章小结 class="table-of-contents__link toc-highlight">7.5  本章小结</a><li><a href=#76--课后练习 class="table-of-contents__link toc-highlight">7.6  课后练习</a><li><a href=#本章-todo-与待补清单 class="table-of-contents__link toc-highlight">本章 TODO 与待补清单</a></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>本书</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/VibeCodingBook/docs/>开始阅读</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>作者</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://yangyuanchao.cn/ target=_blank rel="noopener noreferrer" class=footer__link-item>个人站<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><li class=footer__item><a href=https://yyc-git.github.io/3dProgramPattern/docs/%E5%89%8D%E8%A8%80/ target=_blank rel="noopener noreferrer" class=footer__link-item>3D编程模式<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>© 2026 杨元超</div></div></div></footer></div></body>
